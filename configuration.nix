@@ -19,6 +19,18 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
+  # Mainline, not the LTS. Without this NixOS defaults to `linuxPackages`, which
+  # is the 6.18 LTS -- tracking nixos-unstable everywhere else and then quietly
+  # taking the conservative kernel is an inconsistency, not a decision. Arch
+  # shipped mainline and this is meant to match it.
+  #
+  # Carried over from the installer's /etc/nixos/configuration.nix, which set
+  # this and was missed when the boot section was ported: the first flake
+  # generation dropped from 7.2.6 to 6.18.50 as a result.
+  #
+  # Costs a reboot to take effect, so it is a `just boot` change, not a switch.
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+
   # Every generation copies a kernel and initrd into the ESP. The partition is
   # 2 GiB, which is a few dozen generations at best -- without a cap, rebuilds
   # eventually fail partway through with a full /boot, which is a far more
