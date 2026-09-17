@@ -1,4 +1,9 @@
-{ pkgs, ... }:
+{
+  pkgs,
+  zen-browser,
+  system,
+  ...
+}:
 
 {
   home.username = "dsrojo";
@@ -15,6 +20,21 @@
   # Desktop, drivers, fonts and the bootstrap toolchain are in configuration.nix;
   # everything a shell session reaches for is here.
   home.packages = with pkgs; [
+    # --- Desktop apps --------------------------------------------------------
+    # GUI, but still the user's rather than the machine's. home-manager is wired
+    # with useUserPackages, so desktop entries land in
+    # /etc/profiles/per-user/dsrojo/share/applications and COSMIC's launcher
+    # finds them without anything going in environment.systemPackages.
+
+    # Zen comes from its own flake input, not nixpkgs -- see the note in
+    # flake.nix.
+    #
+    # `.default` is an alias for `.beta`, which despite the name is Zen's
+    # general release channel; the flake has no separate "stable". The
+    # alternative is `.twilight`, upstream's nightly. Both the binary and the
+    # desktop entry are called zen-beta, not zen.
+    zen-browser.packages.${system}.default
+
     # --- Shell & navigation ------------------------------------------------
     atuin # nixpkgs is at 18.21.0, the same version pacman shipped -- the
     # history-DB downgrade that kept this on pacman is no longer a risk
