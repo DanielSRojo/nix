@@ -32,7 +32,7 @@ generations:
 fmt:
     nix fmt
 
-# Remove generations older than 30 days, collect garbage, refresh boot entries
+# Remove generations older than 90 days, collect garbage, refresh boot entries
 gc:
-    sudo nix-collect-garbage --delete-older-than 30d
+    sudo nix-collect-garbage --delete-older-than 90d
     sudo nixos-rebuild boot --flake .#{{host}}
