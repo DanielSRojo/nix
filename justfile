@@ -1,12 +1,20 @@
-host := "dsrojo@bluebox"
+host := "bluebox"
 
 # Apply the configuration
 switch:
-    nix run .#home-manager -- switch --flake .#{{host}}
+    sudo nixos-rebuild switch --flake .#{{host}}
 
-# Show what would change without activating
+# Apply on next boot only -- use when a change touches the kernel or drivers
+boot:
+    sudo nixos-rebuild boot --flake .#{{host}}
+
+# Activate without making it the boot default; reverts on reboot
+test:
+    sudo nixos-rebuild test --flake .#{{host}}
+
+# Evaluate and build without activating
 build:
-    nix build .#homeConfigurations.{{host}}.activationPackage
+    nixos-rebuild build --flake .#{{host}}
 
 # Update all flake inputs (nixpkgs, home-manager)
 update:
@@ -18,13 +26,13 @@ update-pkgs:
 
 # List installed generations
 generations:
-    nix run .#home-manager -- generations
+    nixos-rebuild list-generations
 
 # Format the nix files
 fmt:
     nix fmt
 
-# Remove old generations and collect garbage
+# Remove generations older than 30 days, collect garbage, refresh boot entries
 gc:
-    nix run .#home-manager -- expire-generations '-30 days'
-    nix store gc
+    sudo nix-collect-garbage --delete-older-than 30d
+    sudo nixos-rebuild boot --flake .#{{host}}

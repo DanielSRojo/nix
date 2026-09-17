@@ -8,24 +8,16 @@
   # versions. See the home-manager manual before changing it.
   home.stateVersion = "25.05";
 
-  # Non-NixOS host: wires up XDG_DATA_DIRS, locales and .desktop files so
-  # nix-installed programs integrate with Omarchy.
-  targets.genericLinux.enable = true;
-
-  # Let home-manager manage itself, so `home-manager` is on PATH.
-  programs.home-manager.enable = true;
-
   # Dotfiles still live in ~/.dotfiles under stow. Only packages here.
   #
-  # Scope: CLI and developer tooling. Anything that hooks into the desktop
-  # (hyprland, portals, fonts, GUI apps, drivers) stays on pacman, where
-  # Omarchy expects to find it.
+  # The Arch-era scope note is gone: there is no pacman to divide work with, so
+  # the only split left is "does this belong to the machine or to the user".
+  # Desktop, drivers, fonts and the bootstrap toolchain are in configuration.nix;
+  # everything a shell session reaches for is here.
   home.packages = with pkgs; [
     # --- Shell & navigation ------------------------------------------------
-    # atuin stays on pacman: extra/atuin tracks upstream faster than
-    # nixos-unstable, which still ships 18.19.0. That version cannot open a
-    # history DB already migrated by 18.21.0, so installing it here downgrades
-    # atuin into a broken state. Revisit once nixpkgs catches up.
+    atuin # nixpkgs is at 18.21.0, the same version pacman shipped -- the
+    # history-DB downgrade that kept this on pacman is no longer a risk
     starship
     zoxide
     direnv
@@ -40,12 +32,13 @@
     ripgrep
     fzf
     tree
-    dua # arch: dua-cli
+    dua
 
     # --- Git & version control ---------------------------------------------
-    delta # arch: git-delta
+    delta
     jujutsu
     lazygit
+    gh
 
     # --- System info & monitoring ------------------------------------------
     btop
@@ -59,9 +52,89 @@
     # --- Build & misc tooling ----------------------------------------------
     just
     stow
-    tealdeer # arch: tldr
-    tree-sitter # arch: tree-sitter-cli
+    tealdeer
+    tree-sitter
     qrencode
     yt-dlp
+
+    # --- Agents -------------------------------------------------------------
+    # Were mise-managed on Arch. mise is gone: it existed to pin runtimes and
+    # CLIs that nixpkgs now pins for us, through flake.lock, with rollback.
+    claude-code
+    codex
+
+    # --- Language toolchains -------------------------------------------------
+    go
+    python3
+
+    # --- Language servers, formatters, linters ------------------------------
+    # Mason is disabled in ~/.dotfiles/nvim/lua/plugins/mason.lua; LazyVim
+    # configures whatever it finds on PATH, so this list replaces it verbatim.
+    #
+    # Why bother: Mason's downloads are mutable state in ~/.local/share/nvim
+    # that no config describes, and half of them are prebuilt binaries that
+    # need nix-ld to run at all. Declared here they are pinned by flake.lock
+    # and roll back with the system generation.
+    #
+    # Grouped by the lazyvim.json extra that pulls each one in.
+
+    # core / lua
+    lua-language-server
+    stylua
+
+    # shell
+    bash-language-server
+    shellcheck
+    shfmt
+
+    # lang.go
+    gopls
+    gofumpt
+    gotools # provides goimports
+    golangci-lint
+
+    # lang.docker
+    dockerfile-language-server
+    docker-compose-language-service
+    hadolint
+
+    # lang.helm
+    helm-ls
+
+    # lang.json
+    vscode-langservers-extracted # provides vscode-json-language-server
+
+    # lang.markdown
+    marksman
+    markdownlint-cli2
+    markdown-toc
+
+    # lang.nix
+    nil # swap for `nixd` if you want better flake awareness; LazyVim's
+    # nix extra defaults to nil, so this needs no config change
+
+    # lang.prisma
+    prisma-language-server
+
+    # lang.python
+    pyright
+    ruff
+
+    # lang.rust
+    # No codelldb: it is only packaged as a VS Code extension, and pulling an
+    # editor extension in to get one debug adapter is not worth it. This drops
+    # rustaceanvim's `:RustLsp debuggables`; add `lldb` for its lldb-dap if
+    # stepping through Rust ever actually comes up.
+    rust-analyzer
+
+    # lang.terraform
+    terraform-ls
+    tflint
+
+    # lang.toml
+    taplo
+
+    # lang.yaml
+    yaml-language-server
   ];
 }
