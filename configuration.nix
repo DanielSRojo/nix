@@ -58,6 +58,27 @@
   # 32-bit userland, required by Steam itself and by most Proton prefixes.
   hardware.graphics.enable32Bit = true;
 
+  # --- Bluetooth -------------------------------------------------------------
+
+  # COSMIC's bluetooth panel drives bluez directly over D-Bus, so no separate
+  # tray applet (blueman and friends) is needed.
+  hardware.bluetooth.enable = true;
+  hardware.bluetooth.powerOnBoot = true;
+
+  # --- Printing --------------------------------------------------------------
+
+  services.printing.enable = true;
+
+  # No printer is configured on the machine this replaces, so nothing here pins
+  # a driver. Avahi gives CUPS driverless (IPP Everywhere) discovery, which is
+  # what any printer built in the last decade advertises; add to
+  # services.printing.drivers only if a specific model turns out to need one.
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    openFirewall = true; # mDNS is UDP 5353 -- without this, discovery finds nothing
+  };
+
   # --- Steam -----------------------------------------------------------------
 
   programs.steam.enable = true;

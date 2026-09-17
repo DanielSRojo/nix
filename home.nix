@@ -67,6 +67,15 @@
     go
     python3
 
+    # nixpkgs' Rust rather than rustup: with no per-project toolchains wanted,
+    # rustup's whole purpose is gone, and this pins the compiler in flake.lock
+    # alongside everything else. ~/.rustup and ~/.cargo (3.1 GiB between them
+    # on the old machine) stop existing.
+    rustc
+    cargo
+    clippy
+    rustfmt
+
     # --- Language servers, formatters, linters ------------------------------
     # Mason is disabled in ~/.dotfiles/nvim/lua/plugins/mason.lua; LazyVim
     # configures whatever it finds on PATH, so this list replaces it verbatim.
