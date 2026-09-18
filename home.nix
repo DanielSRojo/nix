@@ -20,11 +20,21 @@
   # Desktop, drivers, fonts and the bootstrap toolchain are in configuration.nix;
   # everything a shell session reaches for is here.
   home.packages = with pkgs; [
+    # --- Editor -------------------------------------------------------------
+    # The config is LazyVim, stowed from ~/.dotfiles/nvim. Everything in the
+    # language-server block below exists to serve it.
+    neovim
+
     # --- Desktop apps --------------------------------------------------------
     # GUI, but still the user's rather than the machine's. home-manager is wired
     # with useUserPackages, so desktop entries land in
     # /etc/profiles/per-user/dsrojo/share/applications and COSMIC's launcher
     # finds them without anything going in environment.systemPackages.
+    #
+    # ghostty's config is stowed from ~/.dotfiles/ghostty. It asks for
+    # "MonaspiceAr Nerd Font" and "MonaspiceRn Nerd Font", both of which
+    # configuration.nix already installs via nerd-fonts.monaspace.
+    ghostty
 
     # Zen comes from its own flake input, not nixpkgs -- see the note in
     # flake.nix.
@@ -36,8 +46,7 @@
     zen-browser.packages.${system}.default
 
     # --- Shell & navigation ------------------------------------------------
-    atuin # nixpkgs is at 18.21.0, the same version pacman shipped -- the
-    # history-DB downgrade that kept this on pacman is no longer a risk
+    atuin
     starship
     zoxide
     direnv
@@ -57,12 +66,10 @@
     # --- Git & version control ---------------------------------------------
     delta
     jujutsu
-    lazygit
     gh
 
     # --- System info & monitoring ------------------------------------------
     btop
-    fastfetch
 
     # --- Network ------------------------------------------------------------
     wget
@@ -81,7 +88,6 @@
     # Were mise-managed on Arch. mise is gone: it existed to pin runtimes and
     # CLIs that nixpkgs now pins for us, through flake.lock, with rollback.
     claude-code
-    codex
 
     # --- Language toolchains -------------------------------------------------
     go
@@ -130,20 +136,13 @@
     # lang.helm
     helm-ls
 
-    # lang.json
-    vscode-langservers-extracted # provides vscode-json-language-server
-
     # lang.markdown
     marksman
     markdownlint-cli2
     markdown-toc
 
     # lang.nix
-    nil # swap for `nixd` if you want better flake awareness; LazyVim's
-    # nix extra defaults to nil, so this needs no config change
-
-    # lang.prisma
-    prisma-language-server
+    nixd
 
     # lang.python
     pyright
