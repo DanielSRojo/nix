@@ -22,6 +22,12 @@
   # everywhere else. Takes effect on reboot, so it is a `just boot` change.
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
+  # Without this the GPU is still initialising when greetd starts and the
+  # compositor exits with "Backend initialized without output". The greeter
+  # survives by being respawned; an autologin session, which is not respawned,
+  # does not -- so this is what makes the session below safe.
+  boot.initrd.kernelModules = [ "amdgpu" ];
+
   # Every generation copies a kernel and initrd into the 2 GiB ESP. Without a
   # cap, rebuilds eventually fail partway through on a full /boot.
   boot.loader.systemd-boot.configurationLimit = 10;
@@ -46,6 +52,21 @@
   # and file pickers need no extra portal config.
   services.desktopManager.cosmic.enable = true;
   services.displayManager.cosmic-greeter.enable = true;
+
+  # The cosmic-greeter module turns these two options into greetd's
+  # `initial_session`; the greeter is still used for every login after the first.
+  # Single-user desktop with no disk encryption, so the boot prompt was not
+  # protecting anything at rest -- the account keeps its password for the lock
+  # screen and sudo.
+  #
+  # The sharp edge: greetd drops `Restart=on-success` when initial_session is
+  # set, so a session that fails to start leaves a black screen and no greeter.
+  # That is why amdgpu is in the initrd above, and why this is a `just boot`
+  # change -- applying it without the new initrd has no way to recover.
+  services.displayManager.autoLogin = {
+    enable = true;
+    user = "dsrojo";
+  };
 
   # --- Graphics --------------------------------------------------------------
 
