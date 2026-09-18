@@ -9,17 +9,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Zen is not in nixpkgs, and this is the only third-party input here. It
-    # repackages upstream's binary release rather than building from source, so
-    # browser updates come from whoever maintains this flake -- a wider trust
-    # boundary than everything else in this file. The pin in flake.lock is what
-    # keeps that bounded: updates arrive on `just update`, never on their own.
+    # Zen is not in nixpkgs. This input repackages upstream's binary release
+    # rather than building from source -- a wider trust boundary than anything
+    # else here, bounded by the pin in flake.lock.
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
-      # It pins its own home-manager too; without this the lock carries a
-      # second copy at a different revision than the one actually activating
-      # this system.
+      # It pins its own home-manager too; without this the lock carries a second
+      # copy at a different revision than the one activating this system.
       inputs.home-manager.follows = "home-manager";
     };
   };
@@ -41,19 +38,16 @@
           ./hardware-configuration.nix
           ./configuration.nix
 
-          # home-manager as a NixOS module rather than standalone: one
-          # `nixos-rebuild switch` now applies system and user config together,
-          # and the two can never be activated against different generations.
+          # As a NixOS module rather than standalone, so one `nixos-rebuild
+          # switch` applies system and user config against the same generation.
           home-manager.nixosModules.home-manager
           {
-            # Share the system nixpkgs instead of instantiating a second one.
-            # Without this, home.nix evaluates its own pkgs and the closure is
-            # built twice from the same lock.
+            # Share the system nixpkgs; without this home.nix evaluates its own
+            # and the closure is built twice from the same lock.
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
 
-            # Flake inputs are not in scope inside home.nix on their own; only
-            # what is named here reaches it.
+            # Flake inputs are not in scope inside home.nix unless named here.
             home-manager.extraSpecialArgs = { inherit zen-browser system; };
 
             home-manager.users.dsrojo = import ./home.nix;

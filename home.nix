@@ -9,16 +9,12 @@
   home.username = "dsrojo";
   home.homeDirectory = "/home/dsrojo";
 
-  # Do not bump casually: this pins state-migration behaviour, not package
-  # versions. See the home-manager manual before changing it.
+  # Pins state-migration behaviour, not package versions. Do not bump casually.
   home.stateVersion = "25.05";
 
-  # Dotfiles still live in ~/.dotfiles under stow. Only packages here.
-  #
-  # The Arch-era scope note is gone: there is no pacman to divide work with, so
-  # the only split left is "does this belong to the machine or to the user".
-  # Desktop, drivers, fonts and the bootstrap toolchain are in configuration.nix;
-  # everything a shell session reaches for is here.
+  # Dotfiles still live in ~/.dotfiles under stow. Only packages here, and only
+  # the user's: desktop, drivers, fonts and the bootstrap toolchain are in
+  # configuration.nix.
   home.packages = with pkgs; [
     # --- Editor -------------------------------------------------------------
     # The config is LazyVim, stowed from ~/.dotfiles/nvim. Everything in the
@@ -26,23 +22,17 @@
     neovim
 
     # --- Desktop apps --------------------------------------------------------
-    # GUI, but still the user's rather than the machine's. home-manager is wired
-    # with useUserPackages, so desktop entries land in
-    # /etc/profiles/per-user/dsrojo/share/applications and COSMIC's launcher
-    # finds them without anything going in environment.systemPackages.
+    # GUI, but still the user's rather than the machine's. useUserPackages puts
+    # desktop entries under /etc/profiles/per-user/dsrojo/share/applications,
+    # which is where COSMIC's launcher looks.
     #
-    # ghostty's config is stowed from ~/.dotfiles/ghostty. It asks for
-    # "MonaspiceAr Nerd Font" and "MonaspiceRn Nerd Font", both of which
-    # configuration.nix already installs via nerd-fonts.monaspace.
+    # ghostty's config is stowed from ~/.dotfiles/ghostty and asks for the
+    # Monaspace Nerd Font variants configuration.nix installs.
     ghostty
 
-    # Zen comes from its own flake input, not nixpkgs -- see the note in
-    # flake.nix.
-    #
-    # `.default` is an alias for `.beta`, which despite the name is Zen's
-    # general release channel; the flake has no separate "stable". The
-    # alternative is `.twilight`, upstream's nightly. Both the binary and the
-    # desktop entry are called zen-beta, not zen.
+    # From its own flake input, not nixpkgs -- see the note in flake.nix.
+    # `.default` aliases `.beta`, which despite the name is Zen's general
+    # release channel; the binary and desktop entry are called zen-beta.
     zen-browser.packages.${system}.default
 
     # --- Shell & navigation ------------------------------------------------
@@ -85,18 +75,14 @@
     yt-dlp
 
     # --- Agents -------------------------------------------------------------
-    # Were mise-managed on Arch. mise is gone: it existed to pin runtimes and
-    # CLIs that nixpkgs now pins for us, through flake.lock, with rollback.
     claude-code
 
     # --- Language toolchains -------------------------------------------------
     go
     python3
 
-    # nixpkgs' Rust rather than rustup: with no per-project toolchains wanted,
-    # rustup's whole purpose is gone, and this pins the compiler in flake.lock
-    # alongside everything else. ~/.rustup and ~/.cargo (3.1 GiB between them
-    # on the old machine) stop existing.
+    # nixpkgs' Rust rather than rustup: no per-project toolchains are wanted,
+    # and this pins the compiler in flake.lock alongside everything else.
     rustc
     cargo
     clippy
@@ -104,12 +90,8 @@
 
     # --- Language servers, formatters, linters ------------------------------
     # Mason is disabled in ~/.dotfiles/nvim/lua/plugins/mason.lua; LazyVim
-    # configures whatever it finds on PATH, so this list replaces it verbatim.
-    #
-    # Why bother: Mason's downloads are mutable state in ~/.local/share/nvim
-    # that no config describes, and half of them are prebuilt binaries that
-    # need nix-ld to run at all. Declared here they are pinned by flake.lock
-    # and roll back with the system generation.
+    # configures whatever it finds on PATH, so this list replaces it and is
+    # pinned by flake.lock rather than living as mutable state in ~/.local.
     #
     # Grouped by the lazyvim.json extra that pulls each one in.
 
@@ -149,10 +131,8 @@
     ruff
 
     # lang.rust
-    # No codelldb: it is only packaged as a VS Code extension, and pulling an
-    # editor extension in to get one debug adapter is not worth it. This drops
-    # rustaceanvim's `:RustLsp debuggables`; add `lldb` for its lldb-dap if
-    # stepping through Rust ever actually comes up.
+    # No codelldb: it is only packaged as a VS Code extension. Add `lldb` for
+    # its lldb-dap if stepping through Rust ever comes up.
     rust-analyzer
 
     # lang.terraform
