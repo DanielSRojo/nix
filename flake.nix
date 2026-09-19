@@ -1,5 +1,5 @@
 {
-  description = "danielsrojo's NixOS configuration for bluebox";
+  description = "My NixOS configuration";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -9,14 +9,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Zen is not in nixpkgs. This input repackages upstream's binary release
-    # rather than building from source -- a wider trust boundary than anything
-    # else here, bounded by the pin in flake.lock.
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
-      # It pins its own home-manager too; without this the lock carries a second
-      # copy at a different revision than the one activating this system.
+      # Pins its own home-manager to follow the same revision as this system
       inputs.home-manager.follows = "home-manager";
     };
   };
@@ -38,16 +34,15 @@
           ./hardware-configuration.nix
           ./configuration.nix
 
-          # As a NixOS module rather than standalone, so one `nixos-rebuild
-          # switch` applies system and user config against the same generation.
+          # As a NixOS module rather than standalone, so rebuilds
+          # apply system and user config against the same generation.
           home-manager.nixosModules.home-manager
           {
-            # Share the system nixpkgs; without this home.nix evaluates its own
-            # and the closure is built twice from the same lock.
+            # Share the system nixpkgs
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
 
-            # Flake inputs are not in scope inside home.nix unless named here.
+            # Make flake input into home.nix' scope
             home-manager.extraSpecialArgs = { inherit zen-browser system; };
 
             home-manager.users.dsrojo = import ./home.nix;
@@ -55,8 +50,7 @@
         ];
       };
 
-      # nixfmt-tree wraps nixfmt for `nix fmt`; the bare nixfmt binary
-      # reads stdin when given no paths and would hang.
+      # nixfmt-tree wraps nixfmt for `nix fmt` to avoid hangs.
       formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;
     };
 }
