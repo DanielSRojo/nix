@@ -21,6 +21,9 @@
 
       # --- Desktop apps --------------------------------------------------------
       ghostty
+      calibre
+      obsidian
+      telegram-desktop
 
       # From its own flake input
       zen-browser.packages.${system}.default
@@ -115,6 +118,8 @@
 
       # lang.nix
       nixd
+      nixfmt
+      statix
 
       # lang.python
       pyright
