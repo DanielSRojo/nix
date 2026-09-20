@@ -56,6 +56,8 @@
       nssmdns4 = true;
       openFirewall = true; # mDNS is UDP 5353 -- without this, discovery finds nothing
     };
+
+    gnome.gnome-keyring.enable = false;
   };
 
   hardware = {

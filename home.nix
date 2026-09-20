@@ -137,6 +137,30 @@
 
       # lang.yaml
       yaml-language-server
+
+      # --- Lock screen, disabled ------------------------------------------------
+      # cosmic-session starts a second cosmic-greeter inside the session, next to
+      # the panel and launcher. That one is the lock screen: it takes a `delay`
+      # inhibitor on sleep and waits for logind's PrepareForSleep, so it locks on
+      # the way into suspend and is already up on resume. cosmic-greeter 1.8.0
+      # takes that inhibitor unconditionally -- no cosmic config key, no toggle in
+      # cosmic-settings -- so the only way out is to keep the process from
+      # starting.
+      #
+      # cosmic-session resolves it off PATH, and useUserPackages puts this ahead
+      # of /run/current-system/sw/bin, so this shim wins the lookup. greetd is
+      # unaffected: it runs the greeter as the cosmic-greeter system user from an
+      # absolute store path, which never sees this profile.
+      #
+      # This is all-or-nothing. It also drops lock on lid close, lock on idle and
+      # Super+Escape. With autologin and no disk encryption, nothing now stands
+      # between a powered-on machine and the session.
+      #
+      # Blocks rather than exits so cosmic-session's launch_pad does not treat it
+      # as a crash and restart it in a loop.
+      (writeShellScriptBin "cosmic-greeter" ''
+        exec ${coreutils}/bin/sleep infinity
+      '')
     ];
 
     # Pins state-migration behaviour. Do not bump!
