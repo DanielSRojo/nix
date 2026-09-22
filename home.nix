@@ -32,7 +32,6 @@
       atuin
       starship
       zoxide
-      direnv
       nushell
       zellij
       tmux
@@ -165,5 +164,11 @@
 
     # Pins state-migration behaviour. Do not bump!
     stateVersion = "25.05";
+  };
+
+  # --- direnv ------------------------------------------------------------------
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
   };
 }

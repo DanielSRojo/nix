@@ -78,6 +78,18 @@ or directory` naming a file that plainly exists -- the missing piece is the
 ELF interpreter at `/lib64/ld-linux-x86-64.so.2`, which NixOS has no reason
 to provide.
 
+## direnv
+
+`programs.direnv` in `home.nix`, not a bare package, so that **nix-direnv**
+comes with it. nix-direnv caches the evaluated devshell and registers a GC
+root for it; without that, `just gc` collects every project's shell each week
+and the next `cd` rebuilds it from scratch.
+
+The shell hook is not from home-manager. `~/.dotfiles/fish/config.fish`
+already runs `direnv hook fish`, and home-manager's fish integration would
+require `programs.fish.enable`, which would fight stow over
+`~/.config/fish` — that path is a stow symlink into `~/.dotfiles/fish`.
+
 ## Finding packages
 
 `nix-index-database` is a flake input carrying a prebuilt index, so
