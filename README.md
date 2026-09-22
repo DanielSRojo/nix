@@ -112,6 +112,12 @@ suggests the package that would provide it.
 same ext4 filesystem and the same registered Steam library that Arch used;
 the migration does not touch it. Steam is native, via `programs.steam.enable`.
 
+`gamemode` is a system daemon (it needs polkit rules to renice), so it is in
+`configuration.nix`. Nothing uses it until a title asks: set the launch
+option to `gamemoderun %command%`, or `mangohud gamemoderun %command%` to get
+the overlay too. `protontricks` is for the titles that need a DLL dropped
+into their Proton prefix.
+
 ## Containers
 
 podman only. Workloads are Quadlets in `~/.config/containers/systemd/`,

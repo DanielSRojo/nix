@@ -78,6 +78,9 @@
     # Opens the ports Remote Play needs. Harmless when unused.
     steam.remotePlay.openFirewall = true;
 
+    # Needs the system daemon and its polkit rules, so it cannot live in home.nix.
+    gamemode.enable = true;
+
     # --- Command lookup --------------------------------------------------------
     # `,` runs a program without installing it
     nix-index-database.comma.enable = true;
