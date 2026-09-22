@@ -58,6 +58,10 @@
     };
 
     gnome.gnome-keyring.enable = false;
+
+    # --- Audio -----------------------------------------------------------------
+    # Required by Guitarix, Carla, and other guitar software
+    pipewire.jack.enable = true;
   };
 
   hardware = {

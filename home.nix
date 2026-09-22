@@ -71,6 +71,31 @@
       mangohud # frame times and sensors on an overlay; needs a per-title launch option
       protontricks # winetricks that knows about Proton prefixes
 
+      # --- Guitar ---------------------------------------------------------------
+      tuxguitar # Guitar Pro files
+      lingot # chromatic tuner
+
+      # Required by TuxGuitar
+      fluidsynth
+      soundfont-fluid
+
+      guitarix # standalone amp and cab modeller
+      carla # plugin host
+      neural-amp-modeler-lv2 # amp captures
+      qpwgraph # patchbay
+
+      # --- Practice-along --------------------------------------------------------
+      mpv
+      klick # metronome
+      sonic-visualiser # spectrogram and pitch track
+
+      # Source separation
+      demucs-rs
+
+      # --- Theory ----------------------------------------------------------------
+      musescore # notation
+      solfege # ear training
+
       # --- Agents -------------------------------------------------------------
       claude-code
 
