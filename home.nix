@@ -24,6 +24,8 @@
       calibre
       obsidian
       telegram-desktop
+      zathura # PDF viewer
+      brave-origin
 
       # From its own flake input
       zen-browser.packages.${system}.default
@@ -35,6 +37,7 @@
       nushell
       zellij
       tmux
+      wl-clipboard
 
       # --- File & text search ------------------------------------------------
       bat
@@ -44,11 +47,18 @@
       fzf
       tree
       dua
+      dust
+      sd
+
+      # --- Data ----------------------------------------------------------------
+      jq
+      yq-go
 
       # --- Git & version control ---------------------------------------------
       delta
       jujutsu
       gh
+      difftastic
 
       # --- System info & monitoring ------------------------------------------
       btop
@@ -65,6 +75,7 @@
       tree-sitter
       qrencode
       yt-dlp
+      hyperfine
 
       # --- Gaming ---------------------------------------------------------------
       # Steam itself and the gamemode daemon are in configuration.nix.
@@ -139,6 +150,9 @@
 
       # lang.helm
       helm-ls
+
+      # lang.json -- also carries the html, css and eslint servers
+      vscode-langservers-extracted
 
       # lang.markdown
       marksman
