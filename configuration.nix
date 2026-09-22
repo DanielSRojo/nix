@@ -78,6 +78,10 @@
     # Opens the ports Remote Play needs. Harmless when unused.
     steam.remotePlay.openFirewall = true;
 
+    # --- Command lookup --------------------------------------------------------
+    # `,` runs a program without installing it
+    nix-index-database.comma.enable = true;
+
     # --- nix-ld ----------------------------------------------------------------
     # Required for prebuilt binaries downloaded by hand
     nix-ld.enable = true;

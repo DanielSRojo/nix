@@ -78,6 +78,22 @@ or directory` naming a file that plainly exists -- the missing piece is the
 ELF interpreter at `/lib64/ld-linux-x86-64.so.2`, which NixOS has no reason
 to provide.
 
+## Finding packages
+
+`nix-index-database` is a flake input carrying a prebuilt index, so
+`nix-index` never has to be run locally. It arrives as the **NixOS** module
+rather than the home-manager one, for the same stow reason as direnv: the
+fish handler has to go through NixOS' `programs.fish.interactiveShellInit`.
+
+```sh
+nix-locate bin/ffmpeg   # which package provides a file
+, cowsay hello          # run a program once without installing it
+```
+
+It also sets `programs.command-not-found.enable = false`. That one is
+channel-based and can only error on a flakes system; a mistyped command now
+suggests the package that would provide it.
+
 ## Games
 
 `/mnt/games` is the secondary SSD, mounted by UUID with `nofail`. It is the

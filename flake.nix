@@ -15,6 +15,12 @@
       # Pins its own home-manager to follow the same revision as this system
       inputs.home-manager.follows = "home-manager";
     };
+
+    # Ships a prebuilt nix-index database, so `nix-index` never has to be run
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -22,6 +28,7 @@
       nixpkgs,
       home-manager,
       zen-browser,
+      nix-index-database,
       ...
     }:
     let
@@ -33,6 +40,11 @@
         modules = [
           ./hardware-configuration.nix
           ./configuration.nix
+
+          # The NixOS module rather than the home-manager one: it hooks fish
+          # through `programs.fish.interactiveShellInit`, and home-manager's
+          # fish module is off here because stow owns ~/.config/fish.
+          nix-index-database.nixosModules.nix-index
 
           # As a NixOS module rather than standalone, so rebuilds
           # apply system and user config against the same generation.
