@@ -40,7 +40,7 @@ just update       # bump all flake inputs
 just update-pkgs  # bump nixpkgs only
 just generations  # list system generations
 just fmt          # format the nix files
-just gc           # expire generations older than 30 days, collect garbage
+just gc           # expire generations older than 90 days, collect garbage
 ```
 
 Adding a package: put it in `home.packages` (user tooling) or
@@ -52,8 +52,8 @@ Rolling back: pick the previous entry in the systemd-boot menu, or
 
 ## Neovim
 
-Mason is **disabled**, in `~/.dotfiles/nvim/lua/plugins/mason.lua`. Of the 26
-servers, formatters and linters it managed, 25 come from `home.nix` instead;
+Mason is **disabled**, in `~/.dotfiles/nvim/lua/plugins/mason.lua`. The
+servers, formatters and linters it managed come from `home.nix` instead;
 LazyVim configures whatever it finds on `PATH`, so `lazyvim.json` needs no
 changes.
 
