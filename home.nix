@@ -50,6 +50,59 @@
       wl-clip-persist # see the service below
       # fuzzel, the --dmenu picker for the above, comes from programs.fuzzel
 
+      # --- Audio device switching ------------------------------------------------
+      # Bound to Super+VolumeUp and Super+VolumeDown in the COSMIC shortcuts.
+      # cosmic-applet-audio can switch devices, but it is a panel click and two
+      # dropdowns, and with the 2i2, the Arctis and HDMI all connected that is a
+      # daily move.
+      #
+      # pactl rather than wpctl: it reports node names and descriptions as data,
+      # where `wpctl status` only prints a tree meant for reading. Setting the
+      # default is enough on its own -- PipeWire follows it for any stream that
+      # was not pinned to a specific device, which is every ordinary app.
+      (writeShellApplication {
+        name = "pick-audio-output";
+        runtimeInputs = [
+          pulseaudio # pactl; the daemon is never started
+          jq
+          fuzzel
+        ];
+        text = ''
+          current=$(pactl get-default-sink)
+          # Two tab-separated columns: the description is shown, the node name is
+          # what comes back out.
+          choice=$(pactl -f json list sinks |
+            jq -r --arg current "$current" \
+              '.[] | [(if .name == $current then "* " else "  " end) + .description, .name] | @tsv' |
+            fuzzel --dmenu --with-nth=1 --accept-nth=2 --prompt="output> ") || exit 0
+          if [ -n "$choice" ]; then
+            pactl set-default-sink "$choice"
+          fi
+        '';
+      })
+
+      (writeShellApplication {
+        name = "pick-audio-input";
+        runtimeInputs = [
+          pulseaudio
+          jq
+          fuzzel
+        ];
+        text = ''
+          current=$(pactl get-default-source)
+          # Every sink also has a .monitor source, which is a loopback of what is
+          # playing, not an input. Only the real captures belong in the list.
+          choice=$(pactl -f json list sources |
+            jq -r --arg current "$current" \
+              '.[] | select(.name | endswith(".monitor") | not)
+                   | [(if .name == $current then "* " else "  " end) + .description, .name] | @tsv' |
+            fuzzel --dmenu --with-nth=1 --accept-nth=2 --prompt="input> ") || exit 0
+          if [ -n "$choice" ]; then
+            pactl set-default-source "$choice"
+          fi
+        '';
+      })
+
       # --- File & text search ------------------------------------------------
       bat
       eza
