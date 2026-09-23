@@ -158,6 +158,10 @@
       carla # plugin host
       neural-amp-modeler-lv2 # amp captures
       qpwgraph # patchbay
+
+      # Neural captures too, but a separate model format from NAM's: RTNeural
+      # .json rather than .nam. Built here because it is not in nixpkgs.
+      (callPackage ./pkgs/aida-x.nix { })
       alsa-scarlett-gui # 48V, Air and Inst switches on the 2i2, without amixer
 
       # --- Recording --------------------------------------------------------------
