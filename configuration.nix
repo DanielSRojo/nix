@@ -62,6 +62,14 @@
     # --- Audio -----------------------------------------------------------------
     # Required by Guitarix, Carla, and other guitar software
     pipewire.jack.enable = true;
+
+    # The stock 1024-frame quantum is ~21ms each way, which is audible when
+    # playing through an amp sim. 256 is ~5ms and still safe for desktop audio.
+    # Clients that want tighter buffers can negotiate down to min-quantum.
+    pipewire.extraConfig.pipewire."92-low-latency"."context.properties" = {
+      "default.clock.quantum" = 256;
+      "default.clock.min-quantum" = 64;
+    };
   };
 
   hardware = {
@@ -74,6 +82,28 @@
     bluetooth.enable = true;
     bluetooth.powerOnBoot = true;
   };
+
+  # --- Realtime audio ----------------------------------------------------------
+
+  # rtkit grants RT on request, but PipeWire's data loop does not keep it --
+  # it was observed back on SCHED_OTHER a few minutes after boot, which is
+  # what turns into xruns while playing. Real rlimits let PipeWire take RT
+  # directly instead of asking for it. Applies at login, not at rebuild.
+  security.rtkit.enable = true;
+  security.pam.loginLimits = [
+    {
+      domain = "@audio";
+      item = "rtprio";
+      type = "-";
+      value = "95";
+    }
+    {
+      domain = "@audio";
+      item = "memlock";
+      type = "-";
+      value = "unlimited";
+    }
+  ];
 
   programs = {
 
@@ -131,6 +161,7 @@
     extraGroups = [
       "wheel"
       "networkmanager"
+      "audio" # picks up the rtprio and memlock limits above
     ];
   };
 
