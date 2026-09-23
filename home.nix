@@ -158,6 +158,11 @@
       carla # plugin host
       neural-amp-modeler-lv2 # amp captures
       qpwgraph # patchbay
+      alsa-scarlett-gui # 48V, Air and Inst switches on the 2i2, without amixer
+
+      # --- Recording --------------------------------------------------------------
+      ardour # DAW; native JACK, so it lands on PipeWire's JACK layer directly
+      reaper # DAW; unfree, see the predicate in configuration.nix
 
       # --- Practice-along --------------------------------------------------------
       mpv
