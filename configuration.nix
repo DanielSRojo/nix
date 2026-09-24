@@ -201,6 +201,20 @@
     "/run/current-system/sw/lib/lv2"
   ];
 
+  # The TONE3000 plugin draws its UI in a WebKitGTK webview and talks to
+  # tone3000.com over libsoup, which finds its TLS backend by scanning this
+  # path for glib-networking's GIO module. Without it every https call fails
+  # with "Couldn't make a secure connection to TONE3000" -- a message that
+  # blames the clock or a firewall rather than the real cause.
+  #
+  # The standalone wraps itself (see pkgs/tone3000.nix), but a plugin .so has
+  # no wrapper: it inherits whatever Ardour or Reaper was started with, so the
+  # variable has to be set for the session. The list merges with the entries
+  # dconf and gvfs contribute rather than replacing them.
+  environment.sessionVariables.GIO_EXTRA_MODULES = [
+    "${pkgs.glib-networking}/lib/gio/modules"
+  ];
+
   # --- Nix --------------------------------------------------------------------
 
   nix = {
