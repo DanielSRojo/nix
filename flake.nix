@@ -50,14 +50,17 @@
           # apply system and user config against the same generation.
           home-manager.nixosModules.home-manager
           {
-            # Share the system nixpkgs
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
+            home-manager = {
+              # Share the system nixpkgs
+              useGlobalPkgs = true;
+              useUserPackages = true;
 
-            # Make flake input into home.nix' scope
-            home-manager.extraSpecialArgs = { inherit zen-browser system; };
+              # Make flake input into home.nix' scope
+              extraSpecialArgs = { inherit zen-browser system; };
 
-            home-manager.users.dsrojo = import ./home.nix;
+              users.dsrojo = import ./home.nix;
+
+            };
           }
         ];
       };
