@@ -148,7 +148,6 @@
     steam.enable = true;
     # Opens the ports Remote Play needs. Harmless when unused.
     steam.remotePlay.openFirewall = true;
-
     # Shows up as a compatibility tool in each game's Properties > Compatibility.
     # Usually ahead of Valve's Proton on fixes and codecs, and it uses ntsync
     # (see boot.kernelModules) when the device is there.

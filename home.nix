@@ -48,30 +48,14 @@ in
       tmux
 
       # --- Clipboard -----------------------------------------------------------
-      # COSMIC 1.8 ships no clipboard manager -- there is no applet for it in
-      # cosmic-applets and no section in cosmic-settings. cosmic-comp does
-      # implement both zwlr_data_control_manager_v1 and ext_data_control_manager_v1,
-      # so an external one works. Super+V in the COSMIC shortcuts already runs
-      # the cliphist/fuzzel pipeline; these are the pieces it calls, plus the
-      # watchers under systemd.user below.
       wl-clipboard # wl-copy and wl-paste, also the watcher for cliphist
       cliphist # the history store itself
       wl-clip-persist # see the service below
-      # fuzzel, the --dmenu picker for the above, comes from programs.fuzzel
 
       # Bound to Super+V in the COSMIC shortcuts.
       scripts.pick-clipboard
 
       # --- Audio device switching ------------------------------------------------
-      # Bound to Super+VolumeUp and Super+VolumeDown in the COSMIC shortcuts.
-      # cosmic-applet-audio can switch devices, but it is a panel click and two
-      # dropdowns, and with the 2i2, the Arctis and HDMI all connected that is a
-      # daily move.
-      #
-      # pactl rather than wpctl: it reports node names and descriptions as data,
-      # where `wpctl status` only prints a tree meant for reading. Setting the
-      # default is enough on its own -- PipeWire follows it for any stream that
-      # was not pinned to a specific device, which is every ordinary app.
       scripts.pick-audio-output
       scripts.pick-audio-input
 
@@ -250,25 +234,6 @@ in
       yaml-language-server
 
       # --- Lock screen, disabled ------------------------------------------------
-      # cosmic-session starts a second cosmic-greeter inside the session, next to
-      # the panel and launcher. That one is the lock screen: it takes a `delay`
-      # inhibitor on sleep and waits for logind's PrepareForSleep, so it locks on
-      # the way into suspend and is already up on resume. cosmic-greeter 1.8.0
-      # takes that inhibitor unconditionally -- no cosmic config key, no toggle in
-      # cosmic-settings -- so the only way out is to keep the process from
-      # starting.
-      #
-      # cosmic-session resolves it off PATH, and useUserPackages puts this ahead
-      # of /run/current-system/sw/bin, so this shim wins the lookup. greetd is
-      # unaffected: it runs the greeter as the cosmic-greeter system user from an
-      # absolute store path, which never sees this profile.
-      #
-      # This is all-or-nothing. It also drops lock on lid close, lock on idle and
-      # Super+Escape. With autologin and no disk encryption, nothing now stands
-      # between a powered-on machine and the session.
-      #
-      # Blocks rather than exits so cosmic-session's launch_pad does not treat it
-      # as a crash and restart it in a loop.
       scripts.cosmic-greeter
     ];
 
@@ -289,9 +254,6 @@ in
   };
 
   # --- fuzzel ---------------------------------------------------------------------
-  # Only ever invoked as the --dmenu picker for cliphist, so it is configured for
-  # that: the default 30-character window truncates almost every entry, and
-  # cliphist previews run to 100 characters.
   programs.fuzzel = {
     enable = true;
     settings.main.width = 80;
