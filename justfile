@@ -16,6 +16,10 @@ test:
 build:
     nixos-rebuild build --flake .#{{host}}
 
+# Build, then show which packages the current system would gain, lose or bump
+diff: build
+    nix store diff-closures /run/current-system ./result
+
 # Update all flake inputs (nixpkgs, home-manager)
 update:
     nix flake update

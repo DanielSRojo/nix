@@ -36,6 +36,7 @@ just switch       # apply
 just boot         # apply on next boot (kernel or driver changes)
 just test         # activate without making it the boot default
 just build        # evaluate without activating
+just diff         # build, then list the package changes vs. the running system
 just update       # bump all flake inputs
 just update-pkgs  # bump nixpkgs only
 just generations  # list system generations
