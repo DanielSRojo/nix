@@ -25,6 +25,12 @@
 
     # Required for autologin race condition (greetd before GPU)
     initrd.kernelModules = [ "amdgpu" ];
+
+    # The kernel defaults to lazy preemption, which holds off preempting a
+    # running task until the next tick. system76-scheduler used to switch to
+    # full on AC; with it disabled (see below) this keeps that behaviour, so
+    # an audio thread that wakes up gets the CPU right away.
+    kernelParams = [ "preempt=full" ];
   };
 
   # --- Networking ------------------------------------------------------------
@@ -93,10 +99,8 @@
 
   # --- Realtime audio ----------------------------------------------------------
 
-  # rtkit grants RT on request, but PipeWire's data loop does not keep it --
-  # it was observed back on SCHED_OTHER a few minutes after boot, which is
-  # what turns into xruns while playing. Real rlimits let PipeWire take RT
-  # directly instead of asking for it. Applies at login, not at rebuild.
+  # Real rlimits let PipeWire take RT directly instead of asking rtkit for it.
+  # Applies at login, not at rebuild.
   security.rtkit.enable = true;
   security.pam.loginLimits = [
     {
@@ -113,6 +117,16 @@
     }
   ];
 
+  # The COSMIC module turns this on. It re-applies a nice/ionice profile to
+  # every matching process on exec and again every 60s, and applying one also
+  # resets the scheduling policy to SCHED_OTHER. That is what kept knocking
+  # PipeWire's data loop out of RT a few minutes after boot, and it does the
+  # same to any thread rtkit promotes -- DAW and plugin-host audio threads, a
+  # browser's audio thread -- since "pipewire" in its config means every
+  # PipeWire client. Games lose its small nice boost; gamemode renices them
+  # instead, below.
+  services.system76-scheduler.enable = false;
+
   programs = {
 
     # --- Steam -----------------------------------------------------------------
@@ -122,6 +136,9 @@
 
     # Needs the system daemon and its polkit rules, so it cannot live in home.nix.
     gamemode.enable = true;
+    # gamemode leaves priorities alone unless told how far to go; this is
+    # nice -10, which also replaces what system76-scheduler used to give games.
+    gamemode.settings.general.renice = 10;
 
     # --- Command lookup --------------------------------------------------------
     # `,` runs a program without installing it
