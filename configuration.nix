@@ -77,6 +77,16 @@
       "default.clock.quantum" = 256;
       "default.clock.min-quantum" = 64;
     };
+
+    # WirePlumber suspends an ALSA device after 5s idle. Waking the 2i2 back
+    # up takes a noticeable moment and can pop, so the first note after a
+    # pause got lost or clicked. The Scarlett stays open; nothing else changes.
+    pipewire.wireplumber.extraConfig."51-scarlett-no-suspend"."monitor.alsa.rules" = [
+      {
+        matches = [ { "node.name" = "~alsa_.*Focusrite_Scarlett.*"; } ];
+        actions.update-props."session.suspend-timeout-seconds" = 0;
+      }
+    ];
   };
 
   hardware = {
