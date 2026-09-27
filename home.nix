@@ -8,6 +8,7 @@
 let
   # Bound once: referenced both as a package and for its factory presets below.
   tone3000 = pkgs.callPackage ./pkgs/tone3000.nix { };
+  scripts = import ./scripts { inherit pkgs; };
 in
 {
   home = {
@@ -66,48 +67,8 @@ in
       # where `wpctl status` only prints a tree meant for reading. Setting the
       # default is enough on its own -- PipeWire follows it for any stream that
       # was not pinned to a specific device, which is every ordinary app.
-      (writeShellApplication {
-        name = "pick-audio-output";
-        runtimeInputs = [
-          pulseaudio # pactl; the daemon is never started
-          jq
-          fuzzel
-        ];
-        text = ''
-          current=$(pactl get-default-sink)
-          # Two tab-separated columns: the description is shown, the node name is
-          # what comes back out.
-          choice=$(pactl -f json list sinks |
-            jq -r --arg current "$current" \
-              '.[] | [(if .name == $current then "* " else "  " end) + .description, .name] | @tsv' |
-            fuzzel --dmenu --with-nth=1 --accept-nth=2 --prompt="output> ") || exit 0
-          if [ -n "$choice" ]; then
-            pactl set-default-sink "$choice"
-          fi
-        '';
-      })
-
-      (writeShellApplication {
-        name = "pick-audio-input";
-        runtimeInputs = [
-          pulseaudio
-          jq
-          fuzzel
-        ];
-        text = ''
-          current=$(pactl get-default-source)
-          # Every sink also has a .monitor source, which is a loopback of what is
-          # playing, not an input. Only the real captures belong in the list.
-          choice=$(pactl -f json list sources |
-            jq -r --arg current "$current" \
-              '.[] | select(.name | endswith(".monitor") | not)
-                   | [(if .name == $current then "* " else "  " end) + .description, .name] | @tsv' |
-            fuzzel --dmenu --with-nth=1 --accept-nth=2 --prompt="input> ") || exit 0
-          if [ -n "$choice" ]; then
-            pactl set-default-source "$choice"
-          fi
-        '';
-      })
+      scripts.pick-audio-output
+      scripts.pick-audio-input
 
       # --- File & text search ------------------------------------------------
       bat
@@ -301,9 +262,7 @@ in
       #
       # Blocks rather than exits so cosmic-session's launch_pad does not treat it
       # as a crash and restart it in a loop.
-      (writeShellScriptBin "cosmic-greeter" ''
-        exec ${coreutils}/bin/sleep infinity
-      '')
+      scripts.cosmic-greeter
     ];
 
     # Pins state-migration behaviour. Do not bump!
