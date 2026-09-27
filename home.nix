@@ -31,6 +31,8 @@ in
       telegram-desktop
       zathura # PDF viewer
       brave-origin
+      bitwarden-desktop
+      bitwarden-cli # bw
       rbw # unofficial Bitwarden CLI, with an agent
       pinentry-gnome3 # rbw's master-password prompt
 
