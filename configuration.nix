@@ -26,6 +26,11 @@
     # Required for autologin race condition (greetd before GPU)
     initrd.kernelModules = [ "amdgpu" ];
 
+    # NT sync primitives in the kernel rather than emulated by wineserver.
+    # Proton picks it up on its own when /dev/ntsync exists; it cuts CPU
+    # overhead and stutter in games that lean on those locks.
+    kernelModules = [ "ntsync" ];
+
     # The kernel defaults to lazy preemption, which holds off preempting a
     # running task until the next tick. system76-scheduler used to switch to
     # full on AC; with it disabled (see below) this keeps that behaviour, so
@@ -143,6 +148,16 @@
     steam.enable = true;
     # Opens the ports Remote Play needs. Harmless when unused.
     steam.remotePlay.openFirewall = true;
+
+    # Shows up as a compatibility tool in each game's Properties > Compatibility.
+    # Usually ahead of Valve's Proton on fixes and codecs, and it uses ntsync
+    # (see boot.kernelModules) when the device is there.
+    steam.extraCompatPackages = [ pkgs.proton-ge-bin ];
+
+    # For `gamescope -W 2560 -H 1440 -f -- %command%` as a launch option: fixes
+    # games that pick the wrong resolution or monitor, and adds a frame limiter
+    # and FSR upscaling.
+    gamescope.enable = true;
 
     # Needs the system daemon and its polkit rules, so it cannot live in home.nix.
     gamemode.enable = true;
