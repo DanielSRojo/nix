@@ -84,6 +84,13 @@
     bluetooth.powerOnBoot = true;
   };
 
+  # --- Headset -----------------------------------------------------------------
+
+  # headsetcontrol talks to the Arctis 7+ over hidraw, which is root-only by
+  # default -- without these rules it finds the headset and then fails with
+  # "Could not open device". The binary itself is in home.nix.
+  services.udev.packages = [ pkgs.headsetcontrol ];
+
   # --- Realtime audio ----------------------------------------------------------
 
   # rtkit grants RT on request, but PipeWire's data loop does not keep it --
