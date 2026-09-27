@@ -30,6 +30,8 @@ in
       telegram-desktop
       zathura # PDF viewer
       brave-origin
+      rbw # unofficial Bitwarden CLI, with an agent
+      pinentry-gnome3 # rbw's master-password prompt
 
       # From its own flake input
       zen-browser.packages.${system}.default
