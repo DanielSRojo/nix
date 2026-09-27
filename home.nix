@@ -59,6 +59,9 @@ in
       wl-clip-persist # see the service below
       # fuzzel, the --dmenu picker for the above, comes from programs.fuzzel
 
+      # Bound to Super+V in the COSMIC shortcuts.
+      scripts.pick-clipboard
+
       # --- Audio device switching ------------------------------------------------
       # Bound to Super+VolumeUp and Super+VolumeDown in the COSMIC shortcuts.
       # cosmic-applet-audio can switch devices, but it is a panel click and two

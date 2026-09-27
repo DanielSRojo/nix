@@ -14,6 +14,12 @@ let
 in
 with pkgs;
 {
+  pick-clipboard = script "pick-clipboard" [
+    cliphist
+    wl-clipboard
+    fuzzel
+  ];
+
   pick-audio-output = script "pick-audio-output" [
     pulseaudio # pactl; the daemon is never started
     jq
