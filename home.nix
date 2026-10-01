@@ -29,6 +29,7 @@ in
       calibre
       obsidian
       telegram-desktop
+      rustdesk-flutter # plain rustdesk needs the unfree sciter UI
       zathura # PDF viewer
       brave-origin
       bitwarden-desktop
