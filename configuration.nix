@@ -42,6 +42,9 @@
 
   networking.hostName = "bluebox";
   networking.networkmanager.enable = true;
+  networking.firewall.trustedInterfaces = [ "tailscale0" ];
+
+  services.tailscale.enable = true;
 
   # --- Locale ----------------------------------------------------------------
 
