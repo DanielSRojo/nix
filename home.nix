@@ -297,6 +297,11 @@ in
       wl-clip-persist = sessionService "Keep the Wayland clipboard after the source window exits" "${pkgs.wl-clip-persist}/bin/wl-clip-persist --clipboard regular";
     };
 
+  # --- Reading time ---------------------------------------------------------------
+  # Weekly timer that pulls KOReader's stats off the Kindle over SSH and fills
+  # `read:` in the Obsidian daily notes. Module and options live in ../reader.
+  services.koreader-sync.enable = true;
+
   # --- zellij at shutdown ---------------------------------------------------------
   # zellij 0.45.1 registers a SIGTERM handler each time a pane's process exits
   # (handle_command_exit in zellij-server/src/os_input_output_unix.rs runs only

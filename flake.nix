@@ -21,6 +21,12 @@
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # KOReader -> Obsidian reading-time sync
+    reader = {
+      url = "git+file:///home/dsrojo/code/github.com/danielsrojo/reader";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -29,6 +35,7 @@
       home-manager,
       zen-browser,
       nix-index-database,
+      reader,
       ...
     }:
     let
@@ -57,6 +64,8 @@
 
               # Make flake input into home.nix' scope
               extraSpecialArgs = { inherit zen-browser system; };
+
+              sharedModules = [ reader.homeManagerModules.default ];
 
               users.dsrojo = import ./home.nix;
 
