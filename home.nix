@@ -37,6 +37,7 @@ in
       bitwarden-cli # bw
       rbw # unofficial Bitwarden CLI, with an agent
       pinentry-gnome3 # rbw's master-password prompt
+      onlyoffice-desktopeditors # offimatic suite
 
       # From its own flake input
       zen-browser.packages.${system}.default
