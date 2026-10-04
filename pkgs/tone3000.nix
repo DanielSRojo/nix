@@ -3,22 +3,17 @@
   stdenv,
   fetchurl,
   autoPatchelfHook,
-  makeWrapper,
   makeDesktopItem,
   copyDesktopItems,
   alsa-lib,
   fontconfig,
-  freetype,
   libX11,
   curl,
-  glib-networking,
-  gtk3,
-  libsoup_3,
-  webkitgtk_4_1,
+  glib,
 }:
 
 # Not in nixpkgs. Upstream ships only prebuilt release tarballs -- the source is
-# MIT on GitHub, but building it means pulling JUCE plus a bundled web UI, so
+# MIT on GitHub, but building it means pulling JUCE and its submodules, so
 # this repackages the official x86_64 binaries instead.
 #
 # The draw over neural-amp-modeler-lv2 is the browser: this one fetches captures
@@ -26,34 +21,32 @@
 # while playing rather than by downloading .nam files by hand beforehand.
 stdenv.mkDerivation (finalAttrs: {
   pname = "tone3000";
-  version = "0.0.9";
+  version = "0.0.11";
 
   src = fetchurl {
     url = "https://github.com/tone-3000/tone3000-plugin/releases/download/v${finalAttrs.version}/TONE3000-v${finalAttrs.version}-linux-x64.tar.gz";
-    hash = "sha256-PiP7Y5ZfMQg0CQwcrgNX6gsnnPwU1pgOO+sLe1pUtUY=";
+    hash = "sha256-0W38+KAHdJ9nItgqnN2FNeETSQLq53P5LDOcgT79kYU=";
   };
 
   nativeBuildInputs = [
     autoPatchelfHook
     copyDesktopItems
-    makeWrapper
   ];
 
   # Only what the ELFs actually declare as NEEDED; everything else is dlopened.
+  # FreeType is linked statically since 0.0.11, so it no longer appears here.
   buildInputs = [
     alsa-lib
     fontconfig
-    freetype
     libX11
     stdenv.cc.cc.lib
   ];
 
-  # JUCE dlopens the UI and networking stack by soname rather than linking it,
-  # so none of this appears in NEEDED and autoPatchelf cannot infer it. glibc
-  # resolves a dlopen against the RUNPATH of the object that calls it, so these
-  # have to land on the plugin .so files too -- without them the plugin loads,
-  # runs audio, and paints a black window, the exact failure upstream's README
-  # warns about.
+  # JUCE dlopens libcurl (and, from the standalone and CLAP, libgio) by soname
+  # rather than linking it, so neither appears in NEEDED and autoPatchelf
+  # cannot infer them. glibc resolves a dlopen against the RUNPATH of the
+  # object that calls it, so these have to land on the plugin .so files too --
+  # without curl the plugin loads and plays audio but cannot download tones.
   #
   # appendRunpaths rather than runtimeDependencies: the latter is applied only
   # when the ELF is a dynamic executable (auto-patchelf.py gates it on
@@ -63,14 +56,12 @@ stdenv.mkDerivation (finalAttrs: {
   # getLib because several of these default to a non-library output: plain
   # ${curl} is the -bin output, which has no lib/ at all.
   #
-  # webkitgtk_4_1 is the only option left: the plugin falls back to the 4.0 ABI,
-  # but nixpkgs removed webkitgtk_4_0 in favour of the libsoup3 build.
+  # Before 0.0.11 the UI was a WebKitGTK webview and this also needed gtk3,
+  # libsoup_3, webkitgtk_4_1 and glib-networking (plus GIO_EXTRA_MODULES);
+  # the native JUCE UI port dropped all of that.
   appendRunpaths = map (p: "${lib.getLib p}/lib") [
     curl # native HTTPS for the tone downloads
-    glib-networking # GIO TLS backend behind libsoup
-    gtk3
-    libsoup_3
-    webkitgtk_4_1
+    glib
   ];
 
   dontBuild = true;
@@ -97,26 +88,6 @@ stdenv.mkDerivation (finalAttrs: {
     cp factory-presets/*.t3kpreset $out/share/tone3000/presets/
 
     runHook postInstall
-  '';
-
-  # glib-networking supplies the GIO TLS backend that libsoup -- and so every
-  # https call the webview makes -- resolves through. It is loaded as a module
-  # from a directory rather than by soname, so RUNPATH does not reach it and it
-  # has to arrive through the environment.
-  #
-  # --prefix, not --set-default: a desktop session normally sets
-  # GIO_EXTRA_MODULES already (dconf and gvfs under COSMIC), and --set-default
-  # is a no-op whenever the variable is non-empty. That leaves libsoup with no
-  # TLS backend and the UI reports "Couldn't make a secure connection to
-  # TONE3000", which looks like a network or clock fault rather than a missing
-  # module. Prefixing keeps the session's own modules working.
-  #
-  # Only the standalone can be wrapped. Hosted in a DAW the plugin inherits the
-  # host's environment, so the same variable has to reach the host -- see the
-  # GIO_EXTRA_MODULES session variable in configuration.nix.
-  postFixup = ''
-    wrapProgram $out/bin/TONE3000 \
-      --prefix GIO_EXTRA_MODULES : ${glib-networking}/lib/gio/modules
   '';
 
   desktopItems = [
