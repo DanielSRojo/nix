@@ -109,6 +109,7 @@ in
       # --- Guitar ---------------------------------------------------------------
       tuxguitar # Guitar Pro files
       lingot # chromatic tuner
+      hydrogen # drum machine for backing beats
 
       # Required by TuxGuitar
       fluidsynth
