@@ -165,6 +165,7 @@ in
       # --- Agents -------------------------------------------------------------
       claude-code
       openspec
+      (callPackage ./pkgs/omp.nix { }) # oh-my-pi
 
       # --- Language toolchains -------------------------------------------------
       go
