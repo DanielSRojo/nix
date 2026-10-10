@@ -22,11 +22,11 @@ diff: build
 
 # Update all flake inputs (nixpkgs, home-manager)
 update:
-    nix flake update
+    nix flake update --refresh
 
 # Update only nixpkgs
 update-pkgs:
-    nix flake update nixpkgs
+    nix flake update --refresh nixpkgs
 
 # List installed generations
 generations:
