@@ -215,6 +215,7 @@ in
       marksman
       markdownlint-cli2
       markdown-toc
+      prettier
 
       # lang.nix
       nixd
