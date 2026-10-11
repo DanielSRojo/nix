@@ -253,15 +253,23 @@ in
   xdg.configFile."TONE3000/Presets/Factory".source = "${tone3000}/share/tone3000/presets";
 
   # --- direnv ------------------------------------------------------------------
-  programs.direnv = {
-    enable = true;
-    nix-direnv.enable = true;
-  };
+  programs = {
+    direnv = {
+      enable = true;
+      nix-direnv.enable = true;
+    };
 
-  # --- fuzzel ---------------------------------------------------------------------
-  programs.fuzzel = {
-    enable = true;
-    settings.main.width = 80;
+    # --- fuzzel ---------------------------------------------------------------------
+    fuzzel = {
+      enable = true;
+      settings.main.width = 80;
+    };
+
+    # --- vicinae --------------------------------------------------------------------
+    vicinae = {
+      enable = true;
+      systemd.enable = true;
+    };
   };
 
   # --- Clipboard daemons ---------------------------------------------------------
@@ -286,10 +294,7 @@ in
       };
     in
     {
-      # Two watchers because wl-paste --watch takes a single MIME class. Without
-      # the image one, screenshots and copied images never reach the history.
       cliphist-text = sessionService "Store text clipboard entries in cliphist" "${pkgs.wl-clipboard}/bin/wl-paste --type text --watch ${pkgs.cliphist}/bin/cliphist store";
-
       cliphist-image = sessionService "Store image clipboard entries in cliphist" "${pkgs.wl-clipboard}/bin/wl-paste --type image --watch ${pkgs.cliphist}/bin/cliphist store";
 
       # Wayland hands the clipboard to the source window, not to the compositor,
@@ -301,8 +306,6 @@ in
     };
 
   # --- Reading time ---------------------------------------------------------------
-  # Weekly timer that pulls KOReader's stats off the Kindle over SSH and fills
-  # `read:` in the Obsidian daily notes. Module and options live in ../reader.
   services.koreader-sync.enable = true;
 
   # --- zellij at shutdown ---------------------------------------------------------
