@@ -236,7 +236,22 @@
     nerd-fonts.monaspace
     noto-fonts
     noto-fonts-color-emoji
+    libre-baskerville # open revival of Baskerville; the Apple one isn't packaged
+    # Open serifs for writing
+    eb-garamond
+    literata
+    lora
+    merriweather
+    source-serif
   ];
+
+  # Let apps asking for plain "Baskerville" (e.g. Obsidian) get Libre Baskerville.
+  fonts.fontconfig.localConf = ''
+    <alias binding="same">
+      <family>Baskerville</family>
+      <prefer><family>Libre Baskerville</family></prefer>
+    </alias>
+  '';
 
   # --- System toolchain ------------------------------------------------------
 
