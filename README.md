@@ -51,6 +51,29 @@ Adding a package: put it in `home.packages` (user tooling) or
 Rolling back: pick the previous entry in the systemd-boot menu, or
 `just generations` and `sudo nixos-rebuild switch --rollback`.
 
+## nh
+
+`nh` is in `home.packages`. It wraps `nixos-rebuild` and adds build progress
+(nix-output-monitor), a package diff against the running system after every
+build (nvd), and an optional confirmation before activating (`--ask`). It
+calls `sudo` itself, only for the activation step, so it is run as the normal
+user.
+
+```sh
+nh os switch .                  # build, show the diff, activate
+nh os switch . --ask            # same, but confirm before activating
+nh os boot .                    # activate on next boot
+nh os test .                    # activate without making it the boot default
+nh os build .                   # build and diff only
+nh os switch . --update         # bump all flake inputs, then switch
+nh clean all --keep-since 90d   # expire old generations, collect garbage
+nh search <term>                # search nixpkgs
+```
+
+`.` is the flake, so run these from the repo root. The host defaults to the
+hostname (`bluebox`), so `#bluebox` is not needed; `-H bluebox` pins it
+explicitly.
+
 ## Neovim
 
 Mason is **disabled**, in `~/.dotfiles/nvim/lua/plugins/mason.lua`. The

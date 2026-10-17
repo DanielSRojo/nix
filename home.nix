@@ -93,6 +93,7 @@ in
 
       # --- Build & misc tooling ----------------------------------------------
       just
+      nh # nixos-rebuild front-end: build progress, package diffs, cleanup
       stow
       tealdeer
       tree-sitter
