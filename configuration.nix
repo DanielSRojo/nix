@@ -52,6 +52,9 @@
   i18n.defaultLocale = "en_US.UTF-8";
   console.keyMap = "us";
 
+  # Enable accents for GTK4 on Cosmic
+  environment.sessionVariables.GTK_IM_MODULE = "simple";
+
   services = {
 
     # --- Desktop ---------------------------------------------------------------
