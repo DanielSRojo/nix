@@ -202,6 +202,25 @@
     ];
   };
 
+  # WD My Cloud on the LAN, `Public` share, guest access. Automounted on first
+  # access rather than at boot, so a sleeping or unplugged drive never holds
+  # up boot or wifi, and released again after 10 idle minutes.
+  fileSystems."/mnt/mycloud" = {
+    device = "//192.168.0.25/Public";
+    fsType = "cifs";
+    options = [
+      "guest"
+      "uid=1000"
+      "gid=100"
+      "noauto"
+      "nofail"
+      "_netdev"
+      "x-systemd.automount"
+      "x-systemd.idle-timeout=600"
+      "x-systemd.mount-timeout=10s"
+    ];
+  };
+
   # No swap partition: compressed swap in RAM, never touching the SSD.
   zramSwap.enable = true;
 
