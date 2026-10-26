@@ -27,7 +27,9 @@ in
       # --- Desktop apps --------------------------------------------------------
       ghostty
       calibre
-      obsidian
+      # Electron 43.8.3 leaves the window blank grey ("webFrame[t] is not a
+      # function"); drop the pin once nixpkgs ships a fixed electron_43.
+      (obsidian.override { electron = electron_42; })
       telegram-desktop
       qbittorrent
       rustdesk-flutter # plain rustdesk needs the unfree sciter UI
