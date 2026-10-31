@@ -171,6 +171,7 @@ in
 
       # --- Agents -------------------------------------------------------------
       claude-code
+      opencode
       openspec
       (callPackage ./pkgs/omp.nix { }) # oh-my-pi
       (callPackage ./pkgs/herdr-app.nix { inherit herdr-core; })
