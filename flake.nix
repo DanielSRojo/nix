@@ -22,6 +22,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Terminal torrent finder; not in nixpkgs. Upstream's flake points its
+    # README at a Forgejo mirror; the GitHub repo carries the same flake.
+    torlink = {
+      url = "github:baairon/torlink";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # KOReader -> Obsidian reading-time sync
     reader = {
       url = "git+file:///home/dsrojo/code/github.com/danielsrojo/reader";
@@ -35,6 +42,7 @@
       home-manager,
       zen-browser,
       nix-index-database,
+      torlink,
       reader,
       ...
     }:
@@ -63,7 +71,7 @@
               useUserPackages = true;
 
               # Make flake input into home.nix' scope
-              extraSpecialArgs = { inherit zen-browser system; };
+              extraSpecialArgs = { inherit zen-browser torlink system; };
 
               sharedModules = [ reader.homeManagerModules.default ];
 

@@ -81,7 +81,28 @@
         "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs",
         "reader": "reader",
+        "torlink": "torlink",
         "zen-browser": "zen-browser"
+      }
+    },
+    "torlink": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1792697885,
+        "narHash": "sha256-ZICzhydJLRkbX3/bC3cfptKwcMkzNbvPMwvWLkBhy1s=",
+        "owner": "baairon",
+        "repo": "torlink",
+        "rev": "df059311d0898b7245dd842153c1ff7c892275ee",
+        "type": "github"
+      },
+      "original": {
+        "owner": "baairon",
+        "repo": "torlink",
+        "type": "github"
       }
     },
     "zen-browser": {

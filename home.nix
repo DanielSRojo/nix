@@ -1,6 +1,7 @@
 {
   pkgs,
   zen-browser,
+  torlink,
   system,
   ...
 }:
@@ -93,6 +94,7 @@ in
       wget
       whois
       socat
+      torlink.packages.${system}.default # torlnk, from its own flake input
 
       # --- Build & misc tooling ----------------------------------------------
       just
