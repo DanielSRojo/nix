@@ -9,6 +9,8 @@
 let
   # Bound once: referenced both as a package and for its factory presets below.
   tone3000 = pkgs.callPackage ./pkgs/tone3000.nix { };
+  # Same: on the profile for `hc`, and on the app's own PATH.
+  herdr-core = pkgs.callPackage ./pkgs/herdr-core.nix { };
   scripts = import ./scripts { inherit pkgs; };
 in
 {
@@ -171,6 +173,8 @@ in
       claude-code
       openspec
       (callPackage ./pkgs/omp.nix { }) # oh-my-pi
+      (callPackage ./pkgs/herdr-app.nix { inherit herdr-core; })
+      herdr-core # hc
 
       # --- Language toolchains -------------------------------------------------
       go
