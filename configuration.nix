@@ -49,7 +49,8 @@
   # --- Locale ----------------------------------------------------------------
 
   time.timeZone = "Europe/Madrid";
-  i18n.defaultLocale = "en_US.UTF-8";
+  i18n.defaultLocale = "en_GB.UTF-8";
+  i18n.extraLocaleSettings.LC_MONETARY = "es_ES.UTF-8";
   console.keyMap = "us";
 
   # Enable accents for GTK4 on Cosmic
