@@ -13,6 +13,11 @@
       "reaper"
     ];
 
+  # gtk2 is marked broken ahead of its removal before NixOS 27.05, but
+  # onlyoffice-desktopeditors still bundles it in its FHS env. Drop this once
+  # onlyoffice migrates off it.
+  nixpkgs.config.problems.handlers."gtk+".broken = "warn";
+
   # --- Boot ------------------------------------------------------------------
 
   boot = {
