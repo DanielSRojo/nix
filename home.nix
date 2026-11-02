@@ -32,8 +32,9 @@ in
       # No text-to-speech: drops piper-tts and speechd from the closure
       (calibre.override { speechSupport = false; })
       # Electron 43.8.3 leaves the window blank grey ("webFrame[t] is not a
-      # function"); drop the pin once nixpkgs ships a fixed electron_43.
-      (obsidian.override { electron = electron_42; })
+      # function"), and electron_42 is now EOL; drop the pin once nixpkgs
+      # ships a fixed electron_43.
+      (obsidian.override { electron = electron_44; })
       telegram-desktop
       qbittorrent
       rustdesk-flutter # plain rustdesk needs the unfree sciter UI
