@@ -8,10 +8,13 @@
     ../../modules/nixos/networking.nix
     ../../modules/nixos/desktop.nix
     ../../modules/nixos/audio.nix
+    ../../modules/nixos/low-latency.nix
     ../../modules/nixos/gaming.nix
   ];
 
   networking.hostName = "bluebox";
+
+  local.audio.lowLatency.enable = true;
 
   time.timeZone = "Europe/Madrid";
   i18n.defaultLocale = "en_GB.UTF-8";
@@ -65,7 +68,7 @@
     extraGroups = [
       "wheel"
       "networkmanager"
-      "audio" # picks up the rtprio and memlock limits in modules/nixos/audio.nix
+      "audio" # picks up the rtprio and memlock limits from low-latency.nix
     ];
   };
 

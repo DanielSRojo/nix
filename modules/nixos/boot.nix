@@ -11,12 +11,6 @@
 
     # Required for autologin race condition (greetd before GPU)
     initrd.kernelModules = [ "amdgpu" ];
-
-    # The kernel defaults to lazy preemption, which holds off preempting a
-    # running task until the next tick. system76-scheduler used to switch to
-    # full on AC; with it disabled (see audio.nix) this keeps that behaviour, so
-    # an audio thread that wakes up gets the CPU right away.
-    kernelParams = [ "preempt=full" ];
   };
 
   # No swap partition: compressed swap in RAM, never touching the SSD.
