@@ -4,6 +4,11 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
+    flake-parts = {
+      url = "github:hercules-ci/flake-parts";
+      inputs.nixpkgs-lib.follows = "nixpkgs";
+    };
+
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -37,52 +42,13 @@
   };
 
   outputs =
-    {
-      nixpkgs,
-      home-manager,
-      zen-browser,
-      nix-index-database,
-      torlink,
-      reader,
-      ...
-    }:
-    let
-      system = "x86_64-linux";
-    in
-    {
-      nixosConfigurations.bluebox = nixpkgs.lib.nixosSystem {
-        inherit system;
-        modules = [
-          ./hardware-configuration.nix
-          ./configuration.nix
+    inputs@{ flake-parts, ... }:
+    flake-parts.lib.mkFlake { inherit inputs; } {
+      systems = [ "x86_64-linux" ];
 
-          # The NixOS module rather than the home-manager one: it hooks fish
-          # through `programs.fish.interactiveShellInit`, and home-manager's
-          # fish module is off here because stow owns ~/.config/fish.
-          nix-index-database.nixosModules.nix-index
-
-          # As a NixOS module rather than standalone, so rebuilds
-          # apply system and user config against the same generation.
-          home-manager.nixosModules.home-manager
-          {
-            home-manager = {
-              # Share the system nixpkgs
-              useGlobalPkgs = true;
-              useUserPackages = true;
-
-              # Make flake input into home.nix' scope
-              extraSpecialArgs = { inherit zen-browser torlink system; };
-
-              sharedModules = [ reader.homeManagerModules.default ];
-
-              users.dsrojo = import ./home.nix;
-
-            };
-          }
-        ];
-      };
-
-      # nixfmt-tree wraps nixfmt for `nix fmt` to avoid hangs.
-      formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;
+      imports = [
+        ./parts/hosts.nix
+        ./parts/packages.nix
+      ];
     };
 }
