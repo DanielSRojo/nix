@@ -17,6 +17,10 @@
         tone3000 = pkgs.callPackage ../pkgs/tone3000.nix { };
       };
 
-      checks = config.packages;
+      checks =
+        config.packages
+        // lib.optionalAttrs (system == "x86_64-linux") {
+          low-latency = pkgs.testers.runNixOSTest ../tests/low-latency.nix;
+        };
     };
 }

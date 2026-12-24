@@ -16,8 +16,28 @@ One flake for two machines:
 | `modules/nixos/` | System features: boot, desktop, audio, gaming, networking   |
 | `modules/shared/` | Command line tools both machines get                       |
 | `home/`          | The user: CLI tooling, desktop apps, agents, editor, guitar |
-| `pkgs/`          | Packages that are not in nixpkgs                            |
+| `pkgs/`           | Packages that are not in nixpkgs                            |
+| `tests/`          | NixOS VM tests, run by `nix flake check`                    |
 | `parts/`         | flake-parts modules: hosts, packages, formatting, devshell  |
+
+## Low latency audio
+
+`modules/nixos/low-latency.nix` is a module with typed options:
+
+```nix
+local.audio.lowLatency = {
+  enable = true;
+  quantum = 256;
+  minQuantum = 64;
+};
+```
+
+`tests/low-latency.nix` boots a VM and checks that the realtime limits, the
+PipeWire quantum and full preemption are in effect. Run it on Linux:
+
+```sh
+nix build -L .#checks.x86_64-linux.low-latency
+```
 
 ## Division of labour
 
@@ -176,3 +196,7 @@ On a fresh machine, install Determinate Nix, clone this repo and run
 
 `claude-code` and `opencode` are pinned with mise instead: see
 [docs/mise.md](docs/mise.md).
+
+## Licence
+
+[MIT](LICENSE)
