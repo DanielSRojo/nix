@@ -1,14 +1,20 @@
 # nix
 
-NixOS configuration for `bluebox`: AMD Ryzen 5 5600G, Radeon RX 6650 XT,
-COSMIC desktop.
+One flake for two machines:
+
+- `bluebox`: NixOS desktop (AMD Ryzen 5 5600G, Radeon RX 6650 XT, COSMIC)
+- `max`: macOS laptop, managed with nix-darwin
+
+`just` on its own lists the recipes for the machine you run it on.
 
 ## Layout
 
 | Path             | Owns                                                        |
 | ---------------- | ----------------------------------------------------------- |
 | `hosts/bluebox/` | The machine: disks, locale, users, generated hardware       |
+| `hosts/max/`     | The laptop: system settings, packages, Homebrew             |
 | `modules/nixos/` | System features: boot, desktop, audio, gaming, networking   |
+| `modules/shared/` | Command line tools both machines get                       |
 | `home/`          | The user: CLI tooling, desktop apps, agents, editor, guitar |
 | `pkgs/`          | Packages that are not in nixpkgs                            |
 | `parts/`         | flake-parts modules: hosts, packages, formatting, devshell  |
@@ -149,3 +155,24 @@ into their Proton prefix.
 
 podman only. Workloads are Quadlets in `~/.config/containers/systemd/`,
 managed through `systemctl --user`, and carry over unchanged.
+
+## macOS (`max`)
+
+```sh
+just diff     # preview everything activation would change
+just switch   # activate (prompts first, zap removes undeclared packages)
+```
+
+Homebrew packages are declared in `hosts/max/homebrew.nix`. `nix-homebrew`
+installs and pins brew, and nix-darwin runs `brew bundle` on activation.
+Activation does not upgrade them; use `just brew-upgrade`.
+
+`cleanup = "zap"` is on: anything installed by hand and not declared is removed
+on the next activation, and for casks that also deletes app data. Run
+`just diff` before switching.
+
+On a fresh machine, install Determinate Nix, clone this repo and run
+`sudo darwin-rebuild switch --flake .#max` once, because `just` is not there yet.
+
+`claude-code` and `opencode` are pinned with mise instead: see
+[docs/mise.md](docs/mise.md).

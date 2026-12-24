@@ -1,8 +1,22 @@
 {
-  description = "My NixOS configuration";
+  description = "NixOS and nix-darwin configurations";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+
+    nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+
+    nix-darwin = {
+      url = "github:nix-darwin/nix-darwin/master";
+      inputs.nixpkgs.follows = "nixpkgs-darwin";
+    };
+
+    nix-homebrew.url = "github:zhaofengli-wip/nix-homebrew";
+
+    lumen = {
+      url = "github:jnsahaj/lumen";
+      inputs.nixpkgs.follows = "nixpkgs-darwin";
+    };
 
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
@@ -56,6 +70,7 @@
 
       imports = [
         ./parts/hosts.nix
+        ./parts/darwin.nix
         ./parts/packages.nix
         ./parts/treefmt.nix
         ./parts/devshell.nix

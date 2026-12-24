@@ -1,0 +1,35 @@
+# Command line tools every host gets.
+pkgs: with pkgs; [
+  bat
+  btop
+  delta
+  eza
+  fd
+  fzf
+  jq
+  ripgrep
+  stow
+  tealdeer
+  tree
+  wget
+  zoxide
+  nushell
+  starship
+  zellij
+  gh
+  jujutsu
+  just
+  neovim
+  go
+  gofumpt
+  golangci-lint
+  gopls
+  gotools
+  hadolint
+  markdownlint-cli2
+  prettier
+  shellcheck
+  tflint
+  nixfmt
+  statix
+]

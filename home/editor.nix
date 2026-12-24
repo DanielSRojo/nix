@@ -5,10 +5,8 @@
     # --- Editor -------------------------------------------------------------
     # The config is LazyVim, stowed from ~/.dotfiles/nvim. Everything in the
     # language-server block below exists to serve it.
-    neovim
 
     # --- Language toolchains -------------------------------------------------
-    go
     python3
 
     # nixpkgs' Rust rather than rustup: no per-project toolchains are wanted,
@@ -31,19 +29,11 @@
 
     # shell
     bash-language-server
-    shellcheck
     shfmt
-
-    # lang.go
-    gopls
-    gofumpt
-    gotools # provides goimports
-    golangci-lint
 
     # lang.docker
     dockerfile-language-server
     docker-compose-language-service
-    hadolint
 
     # lang.helm
     helm-ls
@@ -53,14 +43,10 @@
 
     # lang.markdown
     marksman
-    markdownlint-cli2
     markdown-toc
-    prettier
 
     # lang.nix
     nixd
-    nixfmt
-    statix
 
     # lang.python
     pyright
@@ -71,7 +57,6 @@
 
     # lang.terraform
     terraform-ls
-    tflint
 
     # lang.toml
     taplo

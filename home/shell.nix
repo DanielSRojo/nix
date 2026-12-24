@@ -4,10 +4,6 @@
   home.packages = with pkgs; [
     # --- Shell & navigation ------------------------------------------------
     atuin
-    starship
-    zoxide
-    nushell
-    zellij
     tmux
   ];
 

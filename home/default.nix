@@ -1,4 +1,4 @@
-_:
+{ pkgs, ... }:
 
 {
   imports = [
@@ -13,6 +13,8 @@ _:
   ];
 
   home = {
+    packages = import ../modules/shared/packages.nix pkgs;
+
     username = "dsrojo";
     homeDirectory = "/home/dsrojo";
 
