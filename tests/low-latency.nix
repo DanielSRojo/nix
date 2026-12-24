@@ -12,6 +12,15 @@
 
     services.pipewire.enable = true;
 
+    # PipeWire's stock config raises min-quantum to 1024 inside VMs, which would
+    # hide the value under test. Later rules win, so this one puts it back.
+    services.pipewire.extraConfig.pipewire."99-undo-vm-override"."context.properties.rules" = [
+      {
+        matches = [ { "cpu.vm.name" = "~.*"; } ];
+        actions.update-props."default.clock.min-quantum" = 32;
+      }
+    ];
+
     users.users.musician = {
       isNormalUser = true;
       uid = 1000;
