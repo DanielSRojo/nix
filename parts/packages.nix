@@ -2,7 +2,12 @@
 
 {
   perSystem =
-    { pkgs, system, ... }:
+    {
+      config,
+      pkgs,
+      system,
+      ...
+    }:
     {
       packages = lib.optionalAttrs (system == "x86_64-linux") rec {
         aida-x = pkgs.callPackage ../pkgs/aida-x.nix { };
@@ -11,5 +16,7 @@
         omp = pkgs.callPackage ../pkgs/omp.nix { };
         tone3000 = pkgs.callPackage ../pkgs/tone3000.nix { };
       };
+
+      checks = config.packages;
     };
 }

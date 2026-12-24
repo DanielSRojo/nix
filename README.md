@@ -41,7 +41,8 @@ just diff         # build, then list the package changes vs. the running system
 just update       # bump all flake inputs
 just update-pkgs  # bump nixpkgs only
 just generations  # list system generations
-just fmt          # format the nix files
+just fmt          # format and lint
+just check        # run the same checks as CI
 just gc           # expire generations older than 90 days, collect garbage
 ```
 

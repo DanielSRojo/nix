@@ -16,6 +16,10 @@ test:
 build:
     nixos-rebuild build --flake .#{{host}}
 
+# Run the same checks as CI, with the private input stubbed out
+check:
+    nix flake check -L --override-input reader path:./ci/reader-stub --no-write-lock-file
+
 # Build, then show which packages the current system would gain, lose or bump
 diff: build
     nix store diff-closures /run/current-system ./result
