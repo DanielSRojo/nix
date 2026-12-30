@@ -14,7 +14,7 @@
     modules = [
       ../hosts/max
       inputs.nix-homebrew.darwinModules.nix-homebrew
-      inputs.home-manager.darwinModules.home-manager
+      inputs.home-manager-darwin.darwinModules.home-manager
       (
         { username, ... }:
         {
