@@ -14,8 +14,6 @@
     }
     // {
       services = {
-        pipewire.jack.enable = true;
-
         # WirePlumber suspends an idle device after 5s, and waking the 2i2 can lose or
         # pop the first note.
         pipewire.wireplumber.extraConfig."51-scarlett-no-suspend"."monitor.alsa.rules" = [
