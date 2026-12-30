@@ -3,10 +3,13 @@
   stdenv,
   fetchFromGitHub,
   cmake,
+  copyDesktopItems,
+  makeDesktopItem,
   pkg-config,
   python3,
   alsa-lib,
   libGL,
+  libjack2,
   libX11,
   libXcursor,
   libXext,
@@ -17,7 +20,7 @@
 # own cabinet IR loader.
 stdenv.mkDerivation (finalAttrs: {
   pname = "aida-x";
-  version = "1.1.0";
+  version = "1.1.1";
 
   src = fetchFromGitHub {
     owner = "AidaDSP";
@@ -25,11 +28,12 @@ stdenv.mkDerivation (finalAttrs: {
     tag = finalAttrs.version;
     # The submodules are all header-only, so there is nothing to unbundle.
     fetchSubmodules = true;
-    hash = "sha256-qBoUojQDp7a5MrdIvbXmhcTuYIRPNwAaQ/ascTZ7NRI=";
+    hash = "sha256-enMxNO6fxnevksXhQxJxNUjRH7KPDQJ2ls10a86IORg=";
   };
 
   nativeBuildInputs = [
     cmake
+    copyDesktopItems
     pkg-config
     python3 # DPF generates Files.cpp with utils/res2c.py
   ];
@@ -43,10 +47,6 @@ stdenv.mkDerivation (finalAttrs: {
     libXrandr
   ];
 
-  # libjack is deliberately absent: DPF's standalone dlopens libjack.so.0 by
-  # soname at runtime rather than linking it, and services.pipewire.jack
-  # provides it.
-
   postPatch = ''
     patchShebangs modules/dpf/utils
   '';
@@ -54,6 +54,20 @@ stdenv.mkDerivation (finalAttrs: {
   # The vendored RTNeural still declares cmake_minimum_required below 3.5,
   # which CMake 4 refuses outright.
   cmakeFlags = [ (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.5") ];
+
+  # Upstream ships no desktop entry, so launchers would not list the standalone.
+  desktopItems = [
+    (makeDesktopItem {
+      name = "aida-x";
+      desktopName = "AIDA-X";
+      comment = "Amp model player";
+      exec = "AIDA-X";
+      categories = [
+        "AudioVideo"
+        "Audio"
+      ];
+    })
+  ];
 
   # Upstream's CMake defines no install target; DPF drops everything in bin/.
   installPhase = ''
@@ -68,6 +82,12 @@ stdenv.mkDerivation (finalAttrs: {
     install -Dm755 bin/AIDA-X $out/bin/AIDA-X
 
     runHook postInstall
+  '';
+
+  # The standalone dlopens libjack.so.0. This rpath is the fallback:
+  # home/guitar.nix puts PipeWire's libjack on LD_LIBRARY_PATH, which wins.
+  postFixup = ''
+    patchelf --add-rpath ${lib.getLib libjack2}/lib $out/bin/AIDA-X
   '';
 
   meta = {
