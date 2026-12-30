@@ -32,6 +32,10 @@
 
         # plugin-git only runs this itself under fisher.
         __git.init
+
+        # No fzf.fish variable search, so ctrl-v is free. This runs before
+        # atuin's init, which takes ctrl-r back from fzf.fish.
+        fzf_configure_bindings --variables=
       '';
     };
 
