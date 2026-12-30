@@ -23,12 +23,13 @@ jobs:
           --override-input reader path:./ci/reader-stub
           --no-write-lock-file
 
-  darwin-eval:
+  darwin-build:
     runs-on: macos-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v32
       - run: >
-          nix eval --raw
-          .#darwinConfigurations.max.system.drvPath
+          nix build -L
+          .#checks.aarch64-darwin.max
           --no-write-lock-file
