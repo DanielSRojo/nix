@@ -53,9 +53,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Boot splash; not in nixpkgs
+    bootvine = {
+      url = "git+https://codeberg.org/wvhulle/bootvine";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # KOReader -> Obsidian reading-time sync
     reader = {
-      url = "git+file:///home/dsrojo/code/github.com/danielsrojo/reader";
+      url = "github:danielSRojo/reader";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

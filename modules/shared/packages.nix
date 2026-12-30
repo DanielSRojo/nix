@@ -25,7 +25,6 @@ pkgs: with pkgs; [
   golangci-lint
   gopls
   gotools
-  hadolint
   markdownlint-cli2
   prettier
   shellcheck

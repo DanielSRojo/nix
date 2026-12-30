@@ -23,7 +23,10 @@
   };
 
   # --- Reading time ---------------------------------------------------------------
-  services.koreader-sync.enable = true;
+  services.koreader-sync = {
+    enable = true;
+    host = "192.168.0.17"; # the Kindle; change it when the LAN changes
+  };
 
   # --- File sync ------------------------------------------------------------------
   services.syncthing.enable = true;

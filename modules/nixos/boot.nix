@@ -13,6 +13,10 @@
     initrd.kernelModules = [ "amdgpu" ];
   };
 
+  # The systemd initrd is the default since 26.05, so bootvine can show
+  # the boot from the initrd without enabling it here.
+  services.bootvine.enable = true;
+
   # No swap partition: compressed swap in RAM, never touching the SSD.
   zramSwap.enable = true;
 

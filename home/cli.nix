@@ -29,5 +29,6 @@
     qrencode
     yt-dlp
     hyperfine
+    croc
   ];
 }

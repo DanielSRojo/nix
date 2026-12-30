@@ -16,15 +16,13 @@
       ghostty
       # No text-to-speech: drops piper-tts and speechd from the closure
       (calibre.override { speechSupport = false; })
-      # Electron 43.8.3 leaves the window blank grey ("webFrame[t] is not a
-      # function"), and electron_42 is now EOL; drop the pin once nixpkgs
-      # ships a fixed electron_43.
-      (obsidian.override { electron = electron_44; })
+      # nixpkgs pins this to electron_43: electron >=44.11.5 breaks startup
+      # and vault indexing (nixos/nixpkgs#594743).
+      obsidian
       telegram-desktop
       qbittorrent
       rustdesk-flutter # plain rustdesk needs the unfree sciter UI
       zathura # PDF viewer
-      brave-origin
       bitwarden-desktop
       bitwarden-cli # bw
       rbw # unofficial Bitwarden CLI, with an agent
@@ -33,6 +31,8 @@
 
       # From its own flake input
       zen-browser.packages.${system}.default
+
+      brave-origin # the stripped-down Brave build, free on Linux
 
       # --- Audio device switching ------------------------------------------------
       scripts.pick-audio-output

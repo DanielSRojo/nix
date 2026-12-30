@@ -9,6 +9,8 @@ in
     modules = [
       ../hosts/bluebox
 
+      inputs.bootvine.nixosModules.default
+
       # The NixOS module rather than the home-manager one: it hooks fish
       # through `programs.fish.interactiveShellInit`, and home-manager's
       # fish module is off here because stow owns ~/.config/fish.
