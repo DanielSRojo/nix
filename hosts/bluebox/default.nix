@@ -61,6 +61,9 @@
       "networkmanager"
       "audio" # picks up the rtprio and memlock limits from low-latency.nix
     ];
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAF/Yi4lNORvtsSPgr8idJ7j+kGaEmaMSLx47h/rua0d" # max
+    ];
   };
 
   # --- System toolchain ------------------------------------------------------
