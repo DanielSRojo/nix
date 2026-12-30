@@ -7,16 +7,16 @@
     ../../modules/nixos/boot.nix
     ../../modules/nixos/networking.nix
     ../../modules/nixos/desktop.nix
-    ../../modules/nixos/audio.nix
     ../../modules/nixos/low-latency.nix
     ../../modules/nixos/gaming.nix
+    ../../modules/nixos/guitar.nix
   ];
 
   networking.hostName = "bluebox";
 
   local.audio.lowLatency.enable = true;
   local.gaming.enable = true;
-  home-manager.users.dsrojo.local.guitar.enable = true;
+  local.guitar.enable = true;
 
   time.timeZone = "Europe/Madrid";
   i18n.defaultLocale = "en_GB.UTF-8";

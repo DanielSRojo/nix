@@ -12,6 +12,11 @@
     # The user-side half (home/gaming.nix) follows this switch.
     home-manager.sharedModules = [ { local.gaming.enable = true; } ];
 
+    # headsetcontrol talks to the Arctis 7+ over hidraw, which is root-only by
+    # default -- without these rules it finds the headset and then fails with
+    # "Could not open device". The binary itself is in home/gaming.nix.
+    services.udev.packages = [ pkgs.headsetcontrol ];
+
     # NT sync primitives in the kernel rather than emulated by wineserver.
     # Proton picks it up on its own when /dev/ntsync exists; it cuts CPU
     # overhead and stutter in games that lean on those locks.
