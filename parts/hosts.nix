@@ -33,7 +33,7 @@ in
 
           sharedModules = [ inputs.reader.homeManagerModules.default ];
 
-          users.dsrojo = import ../home;
+          users.dsrojo = import ../home/linux.nix;
         };
       }
     ];

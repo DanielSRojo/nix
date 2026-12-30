@@ -7,11 +7,6 @@
     tmux
   ];
 
-  programs.direnv = {
-    enable = true;
-    nix-direnv.enable = true;
-  };
-
   # --- zellij at shutdown ---------------------------------------------------------
   # zellij 0.45.1 registers a SIGTERM handler each time a pane's process exits
   # (handle_command_exit in zellij-server/src/os_input_output_unix.rs runs only

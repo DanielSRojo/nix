@@ -14,6 +14,20 @@
     modules = [
       ../hosts/max
       inputs.nix-homebrew.darwinModules.nix-homebrew
+      inputs.home-manager.darwinModules.home-manager
+      (
+        { username, ... }:
+        {
+          users.users.${username}.home = "/Users/${username}";
+
+          home-manager = {
+            useGlobalPkgs = true;
+            useUserPackages = true;
+            extraSpecialArgs = { inherit username; };
+            users.${username} = import ../home/darwin.nix;
+          };
+        }
+      )
     ];
   };
 

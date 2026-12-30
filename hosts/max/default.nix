@@ -88,9 +88,9 @@ in
       enable = true;
       shellInit = ''
         fish_add_path /opt/homebrew/bin
-        set -a fish_function_path /run/current-system/sw/share/fish/vendor_functions.d /opt/homebrew/share/fish/vendor_functions.d
-        set -a fish_complete_path /run/current-system/sw/share/fish/vendor_completions.d /opt/homebrew/share/fish/vendor_completions.d
-        set -a fish_vendor_conf_path /run/current-system/sw/share/fish/vendor_conf.d
+        set -a fish_function_path /etc/profiles/per-user/${username}/share/fish/vendor_functions.d /run/current-system/sw/share/fish/vendor_functions.d /opt/homebrew/share/fish/vendor_functions.d
+        set -a fish_complete_path /etc/profiles/per-user/${username}/share/fish/vendor_completions.d /run/current-system/sw/share/fish/vendor_completions.d /opt/homebrew/share/fish/vendor_completions.d
+        set -a fish_vendor_conf_path /etc/profiles/per-user/${username}/share/fish/vendor_conf.d /run/current-system/sw/share/fish/vendor_conf.d
         __git.init
       '';
     };

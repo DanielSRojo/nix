@@ -1,7 +1,8 @@
-{ pkgs, ... }:
+_:
 
 {
   imports = [
+    ./common.nix
     ./shell.nix
     ./cli.nix
     ./editor.nix
@@ -13,8 +14,6 @@
   ];
 
   home = {
-    packages = import ../modules/shared/packages.nix pkgs;
-
     username = "dsrojo";
     homeDirectory = "/home/dsrojo";
 
