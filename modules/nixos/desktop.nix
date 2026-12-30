@@ -32,7 +32,7 @@
   };
 
   fonts.packages = with pkgs; [
-    nerd-fonts.monaspace
+    nerd-fonts.monaspice
     noto-fonts
     noto-fonts-color-emoji
     libre-baskerville # open revival of Baskerville; the Apple one isn't packaged
