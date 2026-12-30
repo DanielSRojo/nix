@@ -1,6 +1,5 @@
 # Command line tools every host gets.
 pkgs: with pkgs; [
-  bat
   btop
   delta
   eza
@@ -14,10 +13,8 @@ pkgs: with pkgs; [
   wget
   zoxide
   nushell
-  starship
   zellij
   gh
-  jujutsu
   just
   neovim
   go

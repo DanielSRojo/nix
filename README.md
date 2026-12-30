@@ -45,7 +45,9 @@ nix build -L .#checks.x86_64-linux.low-latency
 | Manager  | Owns                       |
 | -------- | -------------------------- |
 | **nix**  | Everything above           |
-| **stow** | Dotfiles, in `~/.dotfiles` |
+| **stow** | Other dotfiles, in `~/.dotfiles` |
+
+git, jj, bat and starship are configured through home-manager, in `home/`.
 
 That is the whole table now. On Arch it had four rows: pacman owned the
 system, mise owned language runtimes and pinned CLIs, and nix was confined to
