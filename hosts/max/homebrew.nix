@@ -1,19 +1,5 @@
-{ username, ... }:
 {
   homebrew = {
-    enable = true;
-    user = username;
-
-    onActivation = {
-      autoUpdate = true;
-      # Deliberately off. With upgrade = true every activation silently upgrades
-      # every cask, so an unrelated config change could jump Slack or Arc a major
-      # version, and `just brew-diff` (which only previews adds and zaps) would
-      # not show it. Upgrade explicitly with `just brew-upgrade`.
-      upgrade = false;
-      cleanup = "zap";
-    };
-
     taps = [
       "charliesbot/tap"
       "lzhgus/tap"

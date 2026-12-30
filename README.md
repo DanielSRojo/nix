@@ -12,8 +12,9 @@ One flake for two machines:
 | Path             | Owns                                                        |
 | ---------------- | ----------------------------------------------------------- |
 | `hosts/bluebox/` | The machine: disks, locale, users, generated hardware       |
-| `hosts/max/`     | The laptop: system settings, packages, Homebrew             |
+| `hosts/max/`     | The laptop: enabled features, packages, casks               |
 | `modules/nixos/` | System features: boot, desktop, audio, gaming, networking   |
+| `modules/darwin/` | macOS features: Homebrew, fish, syncthing, system basics   |
 | `modules/shared/` | Command line tools both machines get                       |
 | `home/`          | The user, via home-manager: `linux.nix` and `darwin.nix`, sharing `common.nix` |
 | `pkgs/`           | Packages that are not in nixpkgs                            |

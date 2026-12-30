@@ -87,15 +87,5 @@
     notion-app
     syncthing
     vim
-
-    # Fish Plugins
-    fishPlugins.autopair
-    fishPlugins.bass
-    fishPlugins.colored-man-pages
-    fishPlugins.done
-    fishPlugins.fzf
-    fishPlugins.plugin-git
-    fishPlugins.puffer
-    fishPlugins.sponge
   ];
 }
