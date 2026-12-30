@@ -64,6 +64,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Terminal multiplexer; upstream's prebuilt binary (unfree)
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # KOReader -> Obsidian reading-time sync
     reader = {
       url = "github:danielSRojo/reader";
