@@ -78,7 +78,6 @@
     vivid
 
     # Nix Tools
-    mkalias
     nvd
 
     # Editors & Apps
