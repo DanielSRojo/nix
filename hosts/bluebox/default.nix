@@ -10,6 +10,7 @@
     ../../modules/nixos/low-latency.nix
     ../../modules/nixos/gaming.nix
     ../../modules/nixos/guitar.nix
+    ../../modules/nixos/server
   ];
 
   networking.hostName = "bluebox";
@@ -17,6 +18,13 @@
   local.audio.lowLatency.enable = true;
   local.gaming.enable = true;
   local.guitar.enable = true;
+
+  local.server = {
+    enable = true;
+    immich.enable = true;
+    navidrome.enable = true;
+    jellyfin.enable = true;
+  };
 
   time.timeZone = "Europe/Madrid";
   i18n.defaultLocale = "en_GB.UTF-8";
