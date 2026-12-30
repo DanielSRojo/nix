@@ -62,10 +62,14 @@
 
     server = {
       enable = true;
-      lanInterfaces = [ "enp6s0" ];
       immich.enable = true;
       navidrome.enable = true;
       jellyfin.enable = true;
+      # enp6s0 (Ethernet) plus the USB Wi-Fi adapter.
+      lanInterfaces = [
+        "enp6s0"
+        "wlp4s0f0u5"
+      ];
     };
   };
 
