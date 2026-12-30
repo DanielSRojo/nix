@@ -7,6 +7,7 @@
     self.homeModules.rex
     self.homeModules.desktop
     self.homeModules.clipboard
+    ./music.nix
   ];
 
   home = {
