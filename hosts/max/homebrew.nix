@@ -40,6 +40,7 @@
       "granola"
       "mac-mouse-fix"
       "maccy"
+      "meetily"
       "microsoft-teams"
       "obsidian"
       "onlyoffice"
