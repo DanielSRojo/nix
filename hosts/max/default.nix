@@ -50,8 +50,6 @@ in
 
   system = {
     primaryUser = username;
-    # Used for backwards compatibility, please read the changelog before changing.
-    # $ darwin-rebuild changelog
     stateVersion = 6;
     configurationRevision = self.rev or self.dirtyRev or null; # Set Git commit hash for darwin-version
     activationScripts.applications.text =
@@ -85,7 +83,6 @@ in
   # rather than typing the password on every activation.
   security.pam.services.sudo_local.touchIdAuth = true;
 
-  # Enable alternative shell support in nix-darwin.
   programs = {
     fish = {
       enable = true;

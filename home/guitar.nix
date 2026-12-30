@@ -38,17 +38,9 @@ in
       neuralrack
       ir-lv2
 
-      # Plays .nam captures and IRs like the two above, but browses and fetches
-      # them from tone3000.com inside the plugin window, which beats collecting
-      # .nam files by hand. Repackaged upstream binaries; see the file.
-      #
-      # Not a replacement for the two above: it takes only A2-architecture .nam
-      # files (23 layers, kernel sizes 6/15, 3 or 8 channels) and rejects
-      # anything else outright -- "Only A2 NAM files are supported". The older
-      # standard WaveNet captures that most of the community archives hold, the
-      # ones in ~/Music/nam/models included, are 20 layers at 16/8 channels and
-      # load only in neural-amp-modeler-lv2 and NeuralRack. Catalogue tones
-      # pulled in-plugin are A2, so the split is by where the model came from.
+      # Browses and fetches tones from tone3000.com inside the plugin window.
+      # Takes only A2-architecture .nam files; older WaveNet captures (e.g. in
+      # ~/Music/nam/models) load only in neural-amp-modeler-lv2 and NeuralRack.
       tone3000
 
       # Neural captures too, but a separate model format from NAM's: RTNeural

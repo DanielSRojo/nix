@@ -4,11 +4,9 @@
   options.local.guitar.enable = lib.mkEnableOption "the system side of the guitar setup, plus the user-side tools";
 
   config = lib.mkIf config.local.guitar.enable {
-    # The user-side half (home/guitar.nix) follows this switch.
     home-manager.sharedModules = [ { local.guitar.enable = true; } ];
 
     services = {
-      # Required by Guitarix, Carla, and other guitar software
       pipewire.jack.enable = true;
 
       # WirePlumber suspends an ALSA device after 5s idle. Waking the 2i2 back

@@ -12,7 +12,6 @@
       cliphist # the history store itself
       wl-clip-persist # see the service below
 
-      # Bound to Super+V in the COSMIC shortcuts.
       scripts.pick-clipboard
     ];
 

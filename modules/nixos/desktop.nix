@@ -22,7 +22,6 @@
     nix-index-database.comma.enable = true;
 
     # --- nix-ld ----------------------------------------------------------------
-    # Required for prebuilt binaries downloaded by hand
     nix-ld.enable = true;
     nix-ld.libraries = with pkgs; [
       stdenv.cc.cc.lib # libstdc++ / libgcc_s -- the usual missing pair
@@ -40,7 +39,6 @@
     noto-fonts
     noto-fonts-color-emoji
     libre-baskerville # open revival of Baskerville; the Apple one isn't packaged
-    # Open serifs for writing
     eb-garamond
     literata
     lora

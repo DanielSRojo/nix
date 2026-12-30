@@ -9,7 +9,6 @@
   options.local.gaming.enable = lib.mkEnableOption "Steam, Proton and the gaming tweaks, plus the user-side tools";
 
   config = lib.mkIf config.local.gaming.enable {
-    # The user-side half (home/gaming.nix) follows this switch.
     home-manager.sharedModules = [ { local.gaming.enable = true; } ];
 
     # headsetcontrol talks to the Arctis 7+ over hidraw, which is root-only by
@@ -24,14 +23,12 @@
 
     hardware = {
       graphics.enable = true;
-      # Required by Steam and most Proton prefixes
       graphics.enable32Bit = true;
     };
 
     programs = {
       # --- Steam -----------------------------------------------------------------
       steam.enable = true;
-      # Opens the ports Remote Play needs. Harmless when unused.
       steam.remotePlay.openFirewall = true;
       # Shows up as a compatibility tool in each game's Properties > Compatibility.
       # Usually ahead of Valve's Proton on fixes and codecs, and it uses ntsync

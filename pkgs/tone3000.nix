@@ -55,10 +55,6 @@ stdenv.mkDerivation (finalAttrs: {
   #
   # getLib because several of these default to a non-library output: plain
   # ${curl} is the -bin output, which has no lib/ at all.
-  #
-  # Before 0.0.11 the UI was a WebKitGTK webview and this also needed gtk3,
-  # libsoup_3, webkitgtk_4_1 and glib-networking (plus GIO_EXTRA_MODULES);
-  # the native JUCE UI port dropped all of that.
   appendRunpaths = map (p: "${lib.getLib p}/lib") [
     curl # native HTTPS for the tone downloads
     glib
