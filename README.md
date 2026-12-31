@@ -52,12 +52,17 @@ What you have to provide:
 - **Home Manager:** the NixOS `gaming` and `guitar` modules add their user
   tools only when the Home Manager NixOS module is imported too.
 - **PipeWire:** `low-latency` and `guitar` tune it but do not enable it.
+- **`audio` group:** add your user to it, or the realtime limits from
+  `low-latency` do not apply to you.
 - **`system.primaryUser`:** required by `homebrew`.
 - **Unfree packages:** allow `steam` and `steam-unwrapped` (`gaming`),
   `reaper` (`guitar`), `claude-code` (`agents`), `obsidian` (`desktop`),
   `databricks-cli` and `packer` (`darwin-packages`).
 - **gtk2:** `guitar` needs
   `nixpkgs.config.problems.handlers."gtk+".broken = "warn";`.
+- **Where to put `nixpkgs.config`:** the unfree and gtk2 settings reach Home
+  Manager modules only with `home-manager.useGlobalPkgs = true`. Without it,
+  set them inside your Home Manager configuration.
 
 `homebrew` leaves packages you installed yourself alone. Set
 `homebrew.onActivation.cleanup` to change that.

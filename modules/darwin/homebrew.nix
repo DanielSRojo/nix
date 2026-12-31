@@ -28,8 +28,6 @@ in
       enable = true;
       enableRosetta = true;
       inherit user;
-      autoMigrate = lib.mkDefault true;
-      mutableTaps = lib.mkDefault false;
       package = patchedBrewSrc;
     };
 

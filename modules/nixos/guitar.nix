@@ -36,6 +36,7 @@
       environment.sessionVariables.LV2_PATH = [
         "$HOME/.lv2"
         "/etc/profiles/per-user/$USER/lib/lv2"
+        "$HOME/.nix-profile/lib/lv2"
         "/run/current-system/sw/lib/lv2"
       ];
     }

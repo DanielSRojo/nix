@@ -33,9 +33,6 @@
       # --- Audio device switching ------------------------------------------------
       scripts.pick-audio-output
       scripts.pick-audio-input
-
-      # --- Lock screen, disabled ------------------------------------------------
-      scripts.cosmic-greeter
     ];
 
   programs = {

@@ -2,6 +2,8 @@
 
 {
   nix-homebrew = {
+    autoMigrate = true;
+    mutableTaps = false;
     taps."lzhgus/homebrew-tap" = inputs.homebrew-lzhgus;
     trust.casks = [ "lzhgus/tap/capso" ];
   };

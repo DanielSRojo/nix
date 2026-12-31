@@ -1,4 +1,4 @@
-{ self, ... }:
+{ pkgs, self, ... }:
 
 {
   imports = [
@@ -12,6 +12,9 @@
   ];
 
   home = {
+    # --- Lock screen, disabled ------------------------------------------------
+    packages = [ (import ../scripts { inherit pkgs; }).cosmic-greeter ];
+
     username = "dsrojo";
     homeDirectory = "/home/dsrojo";
 

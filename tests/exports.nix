@@ -59,9 +59,9 @@ let
         homeDirectory = "/home/alice";
       };
 
-  home =
+  homeConfiguration =
     modules:
-    (homeInputs.home-manager.lib.homeManagerConfiguration {
+    homeInputs.home-manager.lib.homeManagerConfiguration {
       pkgs = import homeInputs.nixpkgs {
         inherit system;
         config = {
@@ -78,7 +78,9 @@ let
           };
         }
       ];
-    }).activationPackage.drvPath;
+    };
+
+  home = modules: (homeConfiguration modules).activationPackage.drvPath;
 
   homeCases =
     names:
@@ -139,6 +141,18 @@ let
         ]
       )
       // {
+        desktop-keeps-lock-screen = toplevel (
+          requireThat (
+            _:
+            !lib.any (p: lib.getName p == "cosmic-greeter")
+              (homeConfiguration [ homeModules.desktop ]).config.home.packages
+          ) "desktop replaces the COSMIC lock screen" (nixos [ ])
+        );
+        guitar-finds-plugins = toplevel (
+          requireThat (
+            c: lib.hasInfix "$HOME/.nix-profile/lib/lv2" c.environment.sessionVariables.LV2_PATH
+          ) "guitar misses plugins in the default Home Manager profile" (nixos [ guitar ])
+        );
         gaming = toplevel (nixos [ gaming ]);
         guitar = toplevel (nixos [ guitar ]);
         low-latency = toplevel (nixos [ low-latency ]);
@@ -176,6 +190,14 @@ let
         ]).system.build.toplevel.drvPath;
       homebrew-keeps-apps =
         (requireThat (c: c.homebrew.onActivation.cleanup == "none") "homebrew removes apps by default"
+          (darwin [
+            darwinModules.homebrew
+            { local.homebrew.enable = true; }
+          ])
+        ).system.build.toplevel.drvPath;
+      homebrew-keeps-existing-install =
+        (requireThat (c: !c.nix-homebrew.autoMigrate && c.nix-homebrew.mutableTaps)
+          "homebrew takes over an existing install by default"
           (darwin [
             darwinModules.homebrew
             { local.homebrew.enable = true; }
