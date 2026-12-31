@@ -7,28 +7,8 @@
 
 {
   flake.darwinConfigurations.max = inputs.nix-darwin.lib.darwinSystem {
-    specialArgs = {
-      inherit inputs self;
-      username = "dsrojo";
-    };
-    modules = [
-      ../hosts/max
-      inputs.determinate.darwinModules.default
-      inputs.home-manager-darwin.darwinModules.home-manager
-      (
-        { username, ... }:
-        {
-          users.users.${username}.home = "/Users/${username}";
-
-          home-manager = {
-            useGlobalPkgs = true;
-            useUserPackages = true;
-            extraSpecialArgs = { inherit self username; };
-            users.${username} = import ../home/darwin.nix;
-          };
-        }
-      )
-    ];
+    specialArgs = { inherit inputs self; };
+    modules = [ ../hosts/max ];
   };
 
   perSystem =

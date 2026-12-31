@@ -1,7 +1,15 @@
-{ pkgs, self, ... }:
+{
+  inputs,
+  pkgs,
+  self,
+  ...
+}:
 
 {
   imports = [
+    inputs.bootvine.nixosModules.default
+    inputs.nix-index-database.nixosModules.nix-index
+    inputs.home-manager.nixosModules.home-manager
     ./hardware-configuration.nix
     ../../modules/nixos/nix.nix
     ../../modules/nixos/boot.nix
@@ -14,6 +22,24 @@
   ];
 
   networking.hostName = "bluebox";
+
+  # Stops ssh passing TERM=xterm-rex to hosts that can't resolve it
+  programs.ssh.extraConfig = ''
+    Include ${
+      inputs.rex.packages.${pkgs.stdenv.hostPlatform.system}.rex
+    }/share/rex/ssh_config.d/50-rex.conf
+  '';
+
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    extraSpecialArgs = { inherit self; };
+    sharedModules = [ inputs.reader.homeManagerModules.default ];
+    users.dsrojo = {
+      imports = [ ../../home/linux.nix ];
+      programs.rex.sshGuard = false;
+    };
+  };
 
   local = {
     audio.lowLatency.enable = true;

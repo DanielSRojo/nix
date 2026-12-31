@@ -1,10 +1,13 @@
 {
+  inputs,
   pkgs,
   self,
-  username,
   ...
 }:
 
+let
+  username = "dsrojo";
+in
 {
   imports = [
     ../../modules/darwin
@@ -12,6 +15,8 @@
     self.darwinModules.homebrew
     ./packages.nix
     ./homebrew.nix
+    inputs.determinate.darwinModules.default
+    inputs.home-manager-darwin.darwinModules.home-manager
   ];
 
   nixpkgs.hostPlatform = "aarch64-darwin";
@@ -19,6 +24,15 @@
   local = {
     homebrew.enable = true;
     fish.enable = true;
+  };
+
+  users.users.${username}.home = "/Users/${username}";
+
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    extraSpecialArgs = { inherit self username; };
+    users.${username} = import ../../home/darwin.nix;
   };
 
   fonts.packages = with pkgs; [

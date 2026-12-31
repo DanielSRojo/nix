@@ -96,7 +96,7 @@
 
       imports = [
         ./parts/modules.nix
-        ./parts/hosts.nix
+        ./parts/nixos.nix
         ./parts/darwin.nix
         ./parts/packages.nix
         ./parts/treefmt.nix
