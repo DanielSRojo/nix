@@ -1,6 +1,6 @@
 { pkgs, ... }:
 {
-  # GUI apps only. Command line tools are in home/.
+  # GUI apps only. Command line tools are in home/ and ./home.nix.
   environment.systemPackages = with pkgs; [
     brave
     caffeine

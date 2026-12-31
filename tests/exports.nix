@@ -97,7 +97,6 @@ let
     "starship"
     "rex"
     "agents"
-    "cli"
     "cloud"
     "git-tools"
     "kubernetes"

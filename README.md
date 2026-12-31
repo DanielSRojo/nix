@@ -42,7 +42,7 @@ does not export the hosts, my git and jj identity, or my dotfiles.
 | --------------- | ------- |
 | `nixosModules`  | `gaming`, `guitar`, `low-latency`, `server` |
 | `darwinModules` | `fish`, `homebrew` |
-| `homeModules`, Linux and macOS | `agents`, `bat`, `cli`, `cloud`, `editor`, `fish`, `git-tools`, `kubernetes`, `packages`, `rex`, `starship`, `toolchains` |
+| `homeModules`, Linux and macOS | `agents`, `bat`, `cloud`, `editor`, `fish`, `git-tools`, `kubernetes`, `packages`, `rex`, `starship`, `toolchains` |
 | `homeModules`, Linux only | `clipboard`, `desktop`, `gaming`, `guitar`, `shell` |
 | `homeModules`, macOS only | `containers` |
 

@@ -46,14 +46,8 @@ in
     };
 
     homeModules = {
-      agents = withInputs "agents" (
-        import ../home/agents.nix {
-          inherit (inputs) llm-agents;
-          overlay = self.overlays.default;
-        }
-      );
+      agents = withInputs "agents" (import ../home/agents.nix { inherit (inputs) llm-agents; });
       bat = ../home/bat.nix;
-      cli = withInputs "cli" (import ../home/cli.nix { inherit (inputs) torlink; });
       clipboard = ../home/clipboard.nix;
       cloud = ../home/cloud.nix;
       containers = ../home/containers.nix;

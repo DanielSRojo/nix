@@ -31,8 +31,11 @@ in
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
-    extraSpecialArgs = { inherit self username; };
-    users.${username} = import ../../home/darwin.nix;
+    extraSpecialArgs = { inherit inputs self username; };
+    users.${username}.imports = [
+      ../../home/darwin.nix
+      ./home.nix
+    ];
   };
 
   fonts.packages = with pkgs; [

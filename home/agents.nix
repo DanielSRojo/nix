@@ -1,27 +1,13 @@
-{ llm-agents, overlay }:
-{ lib, pkgs, ... }:
+{ llm-agents }:
+{ pkgs, ... }:
 
 let
-  inherit (pkgs.stdenv.hostPlatform) isDarwin isLinux system;
-  inherit (llm-agents.packages.${system}) claude-code open-code-review opencode;
-  inherit (pkgs.extend overlay) omp;
+  inherit (llm-agents.packages.${pkgs.stdenv.hostPlatform.system}) claude-code opencode;
 in
 {
-  home.packages =
-    with pkgs;
-    [
-      claude-code
-      opencode
-      openspec
-    ]
-    ++ lib.optionals isLinux [
-      omp # oh-my-pi
-      herdr-desktop
-      herdr-core # hc
-    ]
-    ++ lib.optionals isDarwin [
-      open-code-review
-      fff-mcp
-      rtk
-    ];
+  home.packages = with pkgs; [
+    claude-code
+    opencode
+    openspec
+  ];
 }

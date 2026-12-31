@@ -36,10 +36,13 @@
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
-    extraSpecialArgs = { inherit self; };
+    extraSpecialArgs = { inherit inputs self; };
     sharedModules = [ inputs.reader.homeManagerModules.default ];
     users.dsrojo = {
-      imports = [ ../../home/linux.nix ];
+      imports = [
+        ../../home/linux.nix
+        ./home.nix
+      ];
       programs.rex.sshGuard = false;
     };
   };

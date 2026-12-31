@@ -4,7 +4,6 @@
   imports = [
     self.homeModules.agents
     self.homeModules.bat
-    self.homeModules.cli
     self.homeModules.editor
     self.homeModules.fish
     self.homeModules.git-tools
