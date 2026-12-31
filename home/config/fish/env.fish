@@ -1,36 +1,5 @@
 # --- Environment -------------------------------------------------------------
 
-# Homebrew on macOS: sets PATH, MANPATH, INFOPATH and HOMEBREW_* vars.
-# On Linux neither exists and this is a no-op.
-# Runs before fish_add_path below so that list stays authoritative for ordering.
-for brew_prefix in /opt/homebrew /usr/local
-    if test -x $brew_prefix/bin/brew
-        $brew_prefix/bin/brew shellenv | source
-        break
-    end
-end
-set -e brew_prefix
-
-fish_add_path -g /sbin /usr/sbin \
-    $HOME/.bun/bin \
-    $HOME/.krew/bin \
-    $HOME/.local/bin \
-    $HOME/.npm-global/bin \
-    $HOME/.cargo/bin \
-    $HOME/go/bin \
-    /usr/local/go/bin
-
-
-# Packages installed by nix (see ~/code/github.com/danielsrojo/nix) must win
-# over the pacman copies they replace. --move hoists these to the front, ahead
-# of /sbin, which is a symlink to /usr/bin on Arch and so would otherwise put
-# every distro binary first.
-fish_add_path -gm $HOME/.nix-profile/bin /nix/var/nix/profiles/default/bin
-
-set -gx GOPATH ~/code/go
-set -gx EDITOR nvim
-set -gx VISUAL nvim
-
 # Point the docker CLI at podman's socket, so `docker` and anything shelling out
 # to it (the pluginetes MCP launchers, for one) drive the podman machine without
 # a Docker daemon.
@@ -43,13 +12,6 @@ set -gx VISUAL nvim
 if set -q TMPDIR
     set -l podman_sock (string trim -r -c / -- $TMPDIR)/podman/podman-machine-default-api.sock
     test -S $podman_sock; and set -gx DOCKER_HOST "unix://$podman_sock"
-end
-
-# Render man pages through bat. MANROFFOPT=-c works around groff's overstrike
-# output, which col strips.
-if command -q bat
-    set -gx MANROFFOPT -c
-    set -gx MANPAGER "sh -c 'col -bx | bat -l man -p'"
 end
 
 # --- Shell behaviour ---------------------------------------------------------

@@ -58,6 +58,9 @@ global config, falling back to whatever version is installed. So putting
 copies of all of those from `home/darwin-packages.nix` — `jq` would become mise's
 1.8.2, `kubectl` its v1.37.2, and so on.
 
+`mise activate` adds the shim directory itself unless `activate_shims = false`,
+which `~/.config/mise/config.toml` sets.
+
 Only the two intended tools are exposed, by symlinking their individual shims
 into `~/.local/bin`, which is already on `PATH`:
 

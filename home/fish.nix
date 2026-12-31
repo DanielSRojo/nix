@@ -24,7 +24,7 @@
 
       # Hand-written settings live in home/config/fish, linked beside this config.
       # Sourced from here rather than conf.d so they run after nix-darwin's
-      # /etc/fish/config.fish, which would otherwise override PATH and EDITOR.
+      # /etc/fish/config.fish.
       shellInit = ''
         if test -r $__fish_config_dir/env.fish
             source $__fish_config_dir/env.fish

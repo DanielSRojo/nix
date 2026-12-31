@@ -277,8 +277,12 @@ upgrades anything; use `just brew-upgrade`. Taps are flake inputs, updated by
 on the next activation, and for casks that also deletes app data. Run
 `just diff` before switching.
 
-On a fresh machine, install Determinate Nix, clone this repo and run
-`sudo darwin-rebuild switch --flake .#max` once, because `just` is not there yet.
+On a fresh machine, install Determinate Nix, clone this repo and run this once,
+because neither `just` nor `darwin-rebuild` is there yet:
+
+```sh
+sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake .#max
+```
 
 `claude-code` and `opencode` are pinned with mise instead: see
 [docs/mise.md](docs/mise.md).

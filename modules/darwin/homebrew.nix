@@ -29,6 +29,11 @@ in
       enableRosetta = lib.mkDefault true;
       inherit user;
       package = patchedBrewSrc;
+
+      # `brew shellenv` moves Homebrew ahead of the Nix profiles on PATH.
+      enableBashIntegration = lib.mkDefault false;
+      enableFishIntegration = lib.mkDefault false;
+      enableZshIntegration = lib.mkDefault false;
     };
 
     homebrew = {
@@ -45,9 +50,16 @@ in
       };
     };
 
-    environment.systemPath = lib.mkOrder 1001 [
-      "/opt/homebrew/bin"
-      "/opt/homebrew/sbin"
-    ];
+    environment = {
+      systemPath = lib.mkOrder 1001 [
+        "/opt/homebrew/bin"
+        "/opt/homebrew/sbin"
+      ];
+      variables.HOMEBREW_PREFIX = "/opt/homebrew";
+    };
+
+    programs.fish.shellInit = ''
+      set -a fish_complete_path /opt/homebrew/share/fish/vendor_completions.d
+    '';
   };
 }
