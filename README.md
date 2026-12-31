@@ -20,6 +20,48 @@ One flake for two machines:
 | `tests/`          | NixOS VM tests, run by `nix flake check`                    |
 | `parts/`         | flake-parts modules: hosts, packages, formatting, devshell  |
 
+## Using these modules
+
+The flake exports single features to import into your own configuration. It
+does not export the hosts, my git and jj identity, or my dotfiles.
+
+| Output          | Modules |
+| --------------- | ------- |
+| `nixosModules`  | `gaming`, `guitar`, `low-latency`, `server` |
+| `darwinModules` | `fish`, `homebrew` |
+| `homeModules`, Linux and macOS | `bat`, `editor`, `fish`, `packages`, `starship` |
+| `homeModules`, Linux only | `agents`, `cli`, `clipboard`, `desktop`, `gaming`, `guitar`, `shell` |
+| `homeModules`, macOS only | `darwin-packages` |
+
+```nix
+inputs.dsrojo.url = "github:danielsrojo/nix";
+
+imports = [ inputs.dsrojo.nixosModules.gaming ];
+local.gaming.enable = true;
+```
+
+No `specialArgs` are needed. The modules are tested against the nixpkgs
+revisions in `flake.lock`.
+
+Modules with a `local.<name>.enable` option do nothing until it is set:
+`gaming`, `guitar`, `server`, `fish` and `homebrew` (darwin), and
+`local.audio.lowLatency.enable` for `low-latency`.
+
+What you have to provide:
+
+- **Home Manager:** the NixOS `gaming` and `guitar` modules add their user
+  tools only when the Home Manager NixOS module is imported too.
+- **PipeWire:** `low-latency` and `guitar` tune it but do not enable it.
+- **`system.primaryUser`:** required by `homebrew`.
+- **Unfree packages:** allow `steam` and `steam-unwrapped` (`gaming`),
+  `reaper` (`guitar`), `claude-code` (`agents`), `obsidian` (`desktop`),
+  `databricks-cli` and `packer` (`darwin-packages`).
+- **gtk2:** `guitar` needs
+  `nixpkgs.config.problems.handlers."gtk+".broken = "warn";`.
+
+`homebrew` leaves packages you installed yourself alone. Set
+`homebrew.onActivation.cleanup` to change that.
+
 ## Low latency audio
 
 `modules/nixos/low-latency.nix` is a module with typed options:
@@ -52,8 +94,9 @@ through home-manager, in `home/`.
 The fish, ghostty, zellij, mise and nvim configs live in `home/config/`.
 `home/dotfiles.nix` links them out of the store, so edits apply without a
 rebuild. Adding a new fish or ghostty file needs a line there and a switch.
-The checkout must be at `~/code/github.com/danielsrojo/nix`, and rolling back a
-generation does not revert these files.
+The checkout is expected at `~/code/github.com/danielsrojo/nix`; set
+`local.dotfiles.checkout` if it is somewhere else. Rolling back a generation
+does not revert these files.
 
 On a machine that still has Stow links, such as `bluebox`, do this in order:
 

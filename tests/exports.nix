@@ -82,9 +82,7 @@ let
 
   homeCases =
     names:
-    lib.listToAttrs (
-      map (name: lib.nameValuePair "home-${name}" (home [ homeModules.${name} ])) names
-    )
+    lib.listToAttrs (map (name: lib.nameValuePair "home-${name}" (home [ homeModules.${name} ])) names)
     // {
       every-home-module = home (map (name: homeModules.${name}) names);
     };
@@ -120,7 +118,9 @@ let
     };
   };
 
-  requireThat = condition: message: config: lib.throwIfNot (condition config) message config;
+  requireThat =
+    condition: message: config:
+    lib.throwIfNot (condition config) message config;
 
   toplevel = config: config.system.build.toplevel.drvPath;
 
@@ -139,34 +139,34 @@ let
         ]
       )
       // {
-      gaming = toplevel (nixos [ gaming ]);
-      guitar = toplevel (nixos [ guitar ]);
-      low-latency = toplevel (nixos [ low-latency ]);
-      server = toplevel (
-        requireThat (c: c.local.server.lanInterfaces == [ ]) "server opens an interface by default" (nixos [
-          server
-        ])
-      );
-      every-nixos-module = toplevel (
-        requireThat (c: c.home-manager.users.alice.local.gaming.enable)
-          "gaming did not turn on its home half"
-          (
-            requireThat (c: c.home-manager.users.alice.local.guitar.enable)
-              "guitar did not turn on its home half"
-              (
-                nixos (
-                  withHomeManager
-                  ++ [
-                    gaming
-                    guitar
-                    low-latency
-                    server
-                  ]
+        gaming = toplevel (nixos [ gaming ]);
+        guitar = toplevel (nixos [ guitar ]);
+        low-latency = toplevel (nixos [ low-latency ]);
+        server = toplevel (
+          requireThat (c: c.local.server.lanInterfaces == [ ]) "server opens an interface by default" (nixos [
+            server
+          ])
+        );
+        every-nixos-module = toplevel (
+          requireThat (c: c.home-manager.users.alice.local.gaming.enable)
+            "gaming did not turn on its home half"
+            (
+              requireThat (c: c.home-manager.users.alice.local.guitar.enable)
+                "guitar did not turn on its home half"
+                (
+                  nixos (
+                    withHomeManager
+                    ++ [
+                      gaming
+                      guitar
+                      low-latency
+                      server
+                    ]
+                  )
                 )
-              )
-          )
-      );
-    };
+            )
+        );
+      };
 
     aarch64-darwin = homeCases (shared ++ [ "darwin-packages" ]) // {
       homebrew =
@@ -175,12 +175,12 @@ let
           { local.homebrew.enable = true; }
         ]).system.build.toplevel.drvPath;
       homebrew-keeps-apps =
-        (requireThat (c: c.homebrew.onActivation.cleanup == "none") "homebrew removes apps by default" (
-          darwin [
+        (requireThat (c: c.homebrew.onActivation.cleanup == "none") "homebrew removes apps by default"
+          (darwin [
             darwinModules.homebrew
             { local.homebrew.enable = true; }
-          ]
-        )).system.build.toplevel.drvPath;
+          ])
+        ).system.build.toplevel.drvPath;
       fish =
         (darwin [
           darwinModules.fish
