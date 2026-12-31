@@ -1,6 +1,13 @@
-{ lib, ... }:
+{ lib, self, ... }:
 
 {
+  flake.overlays.default =
+    final: _:
+    lib.packagesFromDirectoryRecursive {
+      inherit (final) callPackage;
+      directory = ../pkgs;
+    };
+
   perSystem =
     {
       config,
@@ -9,13 +16,9 @@
       ...
     }:
     {
-      packages = lib.optionalAttrs (system == "x86_64-linux") rec {
-        aida-x = pkgs.callPackage ../pkgs/aida-x.nix { };
-        herdr-core = pkgs.callPackage ../pkgs/herdr-core.nix { };
-        herdr-app = pkgs.callPackage ../pkgs/herdr-app.nix { inherit herdr-core; };
-        omp = pkgs.callPackage ../pkgs/omp.nix { };
-        tone3000 = pkgs.callPackage ../pkgs/tone3000.nix { };
-      };
+      packages = lib.optionalAttrs (system == "x86_64-linux") (
+        self.overlays.default (pkgs.extend self.overlays.default) pkgs
+      );
 
       checks =
         config.packages

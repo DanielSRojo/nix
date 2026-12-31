@@ -1,3 +1,4 @@
+overlay:
 {
   config,
   lib,
@@ -8,8 +9,7 @@
 let
   cfg = config.local.guitar;
 
-  # Bound once: referenced both as a package and for its factory presets below.
-  tone3000 = pkgs.callPackage ../pkgs/tone3000.nix { };
+  inherit (pkgs.extend overlay) aida-x;
 in
 {
   options.local.guitar.enable = lib.mkEnableOption "guitar practice, amp modelling and recording tools";
@@ -45,7 +45,7 @@ in
 
       # Neural captures too, but a separate model format from NAM's: RTNeural
       # .json rather than .nam. Built here because it is not in nixpkgs.
-      (callPackage ../pkgs/aida-x.nix { })
+      aida-x
       alsa-scarlett-gui # 48V, Air and Inst switches on the 2i2, without amixer
 
       # --- Recording --------------------------------------------------------------
@@ -68,6 +68,6 @@ in
     # The tarball's install.sh copies these into ~/.config/TONE3000/Presets/Factory,
     # which a derivation cannot write to, so link them from the store instead. The
     # plugin's own saved presets go in the parent directory and stay untouched.
-    xdg.configFile."TONE3000/Presets/Factory".source = "${tone3000}/share/tone3000/presets";
+    xdg.configFile."TONE3000/Presets/Factory".source = "${pkgs.tone3000}/share/tone3000/factory-presets";
   };
 }

@@ -46,7 +46,12 @@ in
     };
 
     homeModules = {
-      agents = withInputs "agents" (import ../home/agents.nix { inherit (inputs) llm-agents; });
+      agents = withInputs "agents" (
+        import ../home/agents.nix {
+          inherit (inputs) llm-agents;
+          overlay = self.overlays.default;
+        }
+      );
       bat = ../home/bat.nix;
       cli = withInputs "cli" (import ../home/cli.nix { inherit (inputs) torlink; });
       clipboard = ../home/clipboard.nix;
@@ -57,7 +62,7 @@ in
       editor = ../home/editor.nix;
       fish = ../home/fish.nix;
       gaming = ../home/gaming.nix;
-      guitar = ../home/guitar.nix;
+      guitar = withInputs "guitar" (import ../home/guitar.nix self.overlays.default);
       packages = ../home/packages.nix;
       rex = withInputs "rex" {
         imports = [

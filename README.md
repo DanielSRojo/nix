@@ -40,6 +40,9 @@ imports = [ inputs.dsrojo.nixosModules.gaming ];
 local.gaming.enable = true;
 ```
 
+The packages in `pkgs/` are also available as `overlays.default`. The modules
+do not need you to add it.
+
 No `specialArgs` are needed. The modules are tested against the nixpkgs
 revisions in `flake.lock`.
 
