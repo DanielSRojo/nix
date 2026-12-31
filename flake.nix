@@ -70,6 +70,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # claude-code and opencode, updated daily; nixpkgs lags their releases
+    llm-agents = {
+      url = "github:numtide/llm-agents.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # KOReader -> Obsidian reading-time sync
     reader = {
       url = "github:danielSRojo/reader";

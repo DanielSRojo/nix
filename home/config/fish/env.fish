@@ -32,7 +32,5 @@ end
 if status is-interactive
     command -q kubectl; and kubectl completion fish | source
     command -q helm; and helm completion fish | source
-    # Only the tools in ~/.config/mise/config.toml get activated. The shim dir
-    # is deliberately kept off PATH: see docs/mise.md in the max repo.
     command -q mise; and mise activate fish | source
 end

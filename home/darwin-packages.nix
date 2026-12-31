@@ -1,5 +1,9 @@
+{ llm-agents }:
 { pkgs, ... }:
 
+let
+  inherit (llm-agents.packages.${pkgs.stdenv.hostPlatform.system}) claude-code opencode;
+in
 {
   home.packages = with pkgs; [
     lumen
@@ -41,9 +45,8 @@
     uv
 
     # AI Tools
-    # claude-code and opencode are managed by mise, not here. They ship several
-    # releases a week, which nixpkgs and the homebrew formula lag behind; mise
-    # pins exact versions in ~/.config/mise/config.toml. See docs/mise.md.
+    claude-code
+    opencode
     fff-mcp
     rtk
 

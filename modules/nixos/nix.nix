@@ -6,7 +6,6 @@
     builtins.elem (lib.getName pkg) [
       "steam"
       "steam-unwrapped"
-      "claude-code"
       "obsidian"
       "reaper"
     ];

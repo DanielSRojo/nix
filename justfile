@@ -102,25 +102,14 @@ brew-upgrade:
     brew update
     brew upgrade
 
-# Show which mise-managed tools have a newer release than the pinned version
-[macos]
-mise-outdated:
-    mise outdated
-
-# Bump the mise-managed tools and rewrite the pins in ~/.config/mise/config.toml
-# (commit the result: it is home/config/mise/config.toml)
-[macos]
-mise-upgrade:
-    mise upgrade --bump
-
 # Bump the flake inputs this host uses
 [macos]
 update-inputs:
-    nix flake update nixpkgs-darwin nix-darwin home-manager-darwin nix-homebrew homebrew-lzhgus
+    nix flake update llm-agents nixpkgs-darwin nix-darwin home-manager-darwin nix-homebrew homebrew-lzhgus
 
-# Update inputs, upgrade brew and mise tools, preview the result, then activate
+# Update inputs, upgrade brew, preview the result, then activate
 [macos]
-update: update-inputs brew-upgrade mise-upgrade build diff switch
+update: update-inputs brew-upgrade build diff switch
 
 # Format the nix files
 fmt:

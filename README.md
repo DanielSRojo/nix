@@ -56,8 +56,8 @@ What you have to provide:
   `low-latency` do not apply to you.
 - **`system.primaryUser`:** required by `homebrew`.
 - **Unfree packages:** allow `steam` and `steam-unwrapped` (`gaming`),
-  `reaper` (`guitar`), `claude-code` (`agents`), `obsidian` (`desktop`),
-  `databricks-cli` and `packer` (`darwin-packages`).
+  `reaper` (`guitar`), `obsidian` (`desktop`), `databricks-cli` and `packer`
+  (`darwin-packages`).
 - **gtk2:** `guitar` needs
   `nixpkgs.config.problems.handlers."gtk+".broken = "warn";`.
 - **Where to put `nixpkgs.config`:** the unfree and gtk2 settings reach Home
@@ -284,8 +284,9 @@ because neither `just` nor `darwin-rebuild` is there yet:
 sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake .#max
 ```
 
-`claude-code` and `opencode` are pinned with mise instead: see
-[docs/mise.md](docs/mise.md).
+`claude-code` and `opencode` come from
+[llm-agents.nix](https://github.com/numtide/llm-agents.nix): see
+[docs/ai-clis.md](docs/ai-clis.md).
 
 ## Licence
 

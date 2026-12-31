@@ -46,11 +46,13 @@ in
     };
 
     homeModules = {
-      agents = ../home/agents.nix;
+      agents = withInputs "agents" (import ../home/agents.nix { inherit (inputs) llm-agents; });
       bat = ../home/bat.nix;
       cli = withInputs "cli" (import ../home/cli.nix { inherit (inputs) torlink; });
       clipboard = ../home/clipboard.nix;
-      darwin-packages = ../home/darwin-packages.nix;
+      darwin-packages = withInputs "darwin-packages" (
+        import ../home/darwin-packages.nix { inherit (inputs) llm-agents; }
+      );
       desktop = withInputs "desktop" (import ../home/desktop.nix { inherit (inputs) zen-browser; });
       editor = ../home/editor.nix;
       fish = ../home/fish.nix;
