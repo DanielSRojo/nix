@@ -19,8 +19,6 @@
     ];
 
     casks = [
-      # Not in nix: depends on python3Packages.fabric, broken with invoke 3 (NixOS/nixpkgs#575989).
-      "azure-cli"
       # nixpkgs builds it ad-hoc signed
       "bitwarden"
 
