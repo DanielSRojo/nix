@@ -3,7 +3,7 @@
 
 let
   inherit (llm-agents.packages.${pkgs.stdenv.hostPlatform.system}) claude-code opencode;
-  inherit (pkgs.extend overlay) herdr-app herdr-core omp;
+  inherit (pkgs.extend overlay) omp;
 in
 {
   home.packages = with pkgs; [
@@ -11,7 +11,7 @@ in
     claude-code
     opencode
     omp # oh-my-pi
-    herdr-app
+    herdr-desktop
     herdr-core # hc
   ];
 }
