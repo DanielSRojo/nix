@@ -1,3 +1,5 @@
 result
 result-*
 .direnv/
+home/config/nvim/lazyvim.json
+home/config/nvim/lua/config/local.lua

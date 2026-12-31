@@ -1,0 +1,9 @@
+# Fast-moving AI CLIs, kept out of nix and homebrew. See docs/mise.md in the
+# max repo for why, and for the upgrade runbook.
+#
+# Exact versions, never "latest": the registry mappings behind these are
+# third-party (aqua/npm), so a bad day upstream must not silently swap the
+# editor out from under a running session.
+[tools]
+claude-code = "2.1.358"
+opencode = { version = "2.4.4", allow_builds = ["@opencode/cli"] }
