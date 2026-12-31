@@ -26,7 +26,7 @@ in
   config = lib.mkIf config.local.homebrew.enable {
     nix-homebrew = {
       enable = true;
-      enableRosetta = true;
+      enableRosetta = lib.mkDefault true;
       inherit user;
       package = patchedBrewSrc;
     };
@@ -36,12 +36,12 @@ in
       inherit user;
 
       onActivation = {
-        autoUpdate = false;
+        autoUpdate = lib.mkDefault false;
         # Deliberately off. With upgrade = true every activation silently upgrades
         # every cask, so an unrelated config change could jump Slack or Arc a major
         # version, and `just brew-diff` (which only previews adds and zaps) would
         # not show it. Upgrade explicitly with `just brew-upgrade`.
-        upgrade = false;
+        upgrade = lib.mkDefault false;
       };
     };
 

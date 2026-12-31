@@ -28,8 +28,8 @@ in
       type = lib.types.listOf lib.types.str;
       default = [ ];
       description = ''
-        Interfaces the services are reachable on. Tailscale is already trusted
-        in networking.nix, so remote access needs no entry here.
+        Interfaces to open the services' ports on. An empty list opens none.
+        Interfaces your firewall already trusts need no entry here.
       '';
     };
 

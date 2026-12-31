@@ -29,7 +29,7 @@ does not export the hosts, my git and jj identity, or my dotfiles.
 | --------------- | ------- |
 | `nixosModules`  | `gaming`, `guitar`, `low-latency`, `server` |
 | `darwinModules` | `fish`, `homebrew` |
-| `homeModules`, Linux and macOS | `bat`, `editor`, `fish`, `packages`, `starship` |
+| `homeModules`, Linux and macOS | `bat`, `editor`, `fish`, `packages`, `rex`, `starship` |
 | `homeModules`, Linux only | `agents`, `cli`, `clipboard`, `desktop`, `gaming`, `guitar`, `shell` |
 | `homeModules`, macOS only | `darwin-packages` |
 
@@ -63,6 +63,18 @@ What you have to provide:
 - **Where to put `nixpkgs.config`:** the unfree and gtk2 settings reach Home
   Manager modules only with `home-manager.useGlobalPkgs = true`. Without it,
   set them inside your Home Manager configuration.
+
+`homeModules.rex` installs [Rex](https://superlogical.com), which is
+proprietary. Its flake allows the package itself, so your unfree settings do not
+block it. Unless `programs.ssh.enable` is true, it warns that the ssh guard is
+missing; `programs.rex.sshGuard = false` hides that. It already imports the
+upstream Rex module, so do not import that one too.
+
+Some modules also change system settings:
+
+- `low-latency` turns off `services.system76-scheduler`, which COSMIC turns on,
+  and boots the kernel with `preempt=full`.
+- `server` disables sleep, suspend, hibernate and hybrid sleep.
 
 `homebrew` leaves packages you installed yourself alone. Set
 `homebrew.onActivation.cleanup` to change that.

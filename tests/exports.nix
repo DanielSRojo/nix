@@ -95,6 +95,7 @@ let
     "fish"
     "bat"
     "starship"
+    "rex"
   ];
 
   gaming = {
@@ -141,6 +142,23 @@ let
         ]
       )
       // {
+        shell-leaves-rex-to-the-user =
+          let
+            packages = (homeConfiguration [ homeModules.shell ]).config.home.packages;
+          in
+          lib.throwIf (lib.any (p: lib.getName p == "rex") packages) "shell installs rex" (home [
+            homeModules.shell
+          ]);
+        shell-beside-own-rex = home [
+          homeModules.shell
+          inputs.rex.homeManagerModules.default
+          {
+            programs.rex = {
+              enable = true;
+              sshGuard = false;
+            };
+          }
+        ];
         desktop-keeps-lock-screen = toplevel (
           requireThat (
             _:
@@ -203,6 +221,18 @@ let
             { local.homebrew.enable = true; }
           ])
         ).system.build.toplevel.drvPath;
+      homebrew-settings-are-overridable =
+        (darwin [
+          darwinModules.homebrew
+          {
+            local.homebrew.enable = true;
+            nix-homebrew.enableRosetta = false;
+            homebrew.onActivation = {
+              autoUpdate = true;
+              upgrade = true;
+            };
+          }
+        ]).system.build.toplevel.drvPath;
       fish =
         (darwin [
           darwinModules.fish

@@ -57,12 +57,13 @@ in
       gaming = ../home/gaming.nix;
       guitar = ../home/guitar.nix;
       packages = ../home/packages.nix;
-      shell = withInputs "shell" {
+      rex = withInputs "rex" {
         imports = [
           inputs.rex.homeManagerModules.default
-          ../home/shell.nix
+          ../home/rex.nix
         ];
       };
+      shell = ../home/shell.nix;
       starship = ../home/starship.nix;
     };
   };
