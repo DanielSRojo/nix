@@ -2,8 +2,12 @@
 
 {
   imports = [
+    self.homeModules.agents
     self.homeModules.bat
+    self.homeModules.cli
+    self.homeModules.editor
     self.homeModules.fish
+    self.homeModules.git-tools
     self.homeModules.packages
     self.homeModules.starship
     ./dotfiles.nix
@@ -15,13 +19,9 @@
     sessionPath = [
       "$HOME/.local/bin"
       "$HOME/.bun/bin"
-      "$HOME/code/go/bin"
     ];
 
     sessionVariables = {
-      GOPATH = "$HOME/code/go";
-      EDITOR = "nvim";
-      VISUAL = "nvim";
       # -c stops groff emitting overstrikes, which col would strip.
       MANROFFOPT = "-c";
       MANPAGER = "sh -c 'col -bx | bat -l man -p'";

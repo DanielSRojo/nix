@@ -1,60 +1,98 @@
-{ pkgs, ... }:
-
 {
-  home.packages = with pkgs; [
-    # --- Editor -------------------------------------------------------------
-    # The config is LazyVim, in home/config/nvim. Everything in the
-    # language-server block below exists to serve it.
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
-    # --- Language toolchains -------------------------------------------------
-    python3
+let
+  inherit (pkgs.stdenv.hostPlatform) isDarwin isLinux;
+in
+{
+  home.sessionVariables = {
+    GOPATH = lib.mkDefault "$HOME/code/go";
+    EDITOR = lib.mkDefault "nvim";
+    VISUAL = lib.mkDefault "nvim";
+  };
+  home.sessionPath = lib.mkAfter [ "${config.home.sessionVariables.GOPATH}/bin" ];
 
-    # --- Language servers, formatters, linters ------------------------------
-    # Mason is disabled in home/config/nvim/lua/plugins/mason.lua; LazyVim
-    # configures whatever it finds on PATH, so this list replaces it and is
-    # pinned by flake.lock rather than living as mutable state in ~/.local.
-    #
-    # Grouped by the lazyvim.json extra that pulls each one in.
+  home.packages =
+    with pkgs;
+    [
+      # --- Editor -------------------------------------------------------------
+      # The config is LazyVim, in home/config/nvim. Everything in the
+      # language-server block below exists to serve it.
+      neovim
 
-    # core / lua
-    lua-language-server
-    stylua
+      # --- Language toolchains -------------------------------------------------
+      go
+      python3
 
-    # shell
-    bash-language-server
-    shfmt
+      # --- Language servers, formatters, linters ------------------------------
+      # Mason is disabled in home/config/nvim/lua/plugins/mason.lua; LazyVim
+      # configures whatever it finds on PATH, so this list replaces it and is
+      # pinned by flake.lock rather than living as mutable state in ~/.local.
+      #
+      # Grouped by the lazyvim.json extra that pulls each one in.
 
-    # lang.docker
-    dockerfile-language-server
-    docker-compose-language-service
+      # core / lua
+      lua-language-server
+      stylua
 
-    # lang.helm
-    helm-ls
+      # shell
+      bash-language-server
+      shellcheck
+      shfmt
 
-    # lang.json -- also carries the html, css and eslint servers
-    vscode-langservers-extracted
+      # lang.go
+      gofumpt
+      golangci-lint
+      gopls
+      gotools
 
-    # lang.markdown
-    marksman
-    markdown-toc
+      # lang.docker
+      dockerfile-language-server
+      docker-compose-language-service
 
-    # lang.nix
-    nixd
+      # lang.helm
+      helm-ls
 
-    # lang.rust -- a project devShell's own copy takes precedence
-    rust-analyzer
+      # lang.json -- also carries the html, css and eslint servers
+      vscode-langservers-extracted
 
-    # lang.python
-    pyright
-    ruff
+      # lang.markdown
+      marksman
+      markdown-toc
+      markdownlint-cli2
+      prettier
 
-    # lang.terraform
-    terraform-ls
+      # lang.nix
+      nixd
+      nixfmt
+      statix
 
-    # lang.toml
-    taplo
+      # lang.rust -- a project devShell's own copy takes precedence
+      rust-analyzer
 
-    # lang.yaml
-    yaml-language-server
-  ];
+      # lang.python
+      pyright
+      ruff
+
+      # lang.terraform
+      terraform-ls
+      tflint
+
+      # lang.toml
+      taplo
+
+      # lang.yaml
+      yaml-language-server
+    ]
+    ++ lib.optionals isLinux [
+      tree-sitter
+    ]
+    ++ lib.optionals isDarwin [
+      helix
+      vim
+    ];
 }

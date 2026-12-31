@@ -1,6 +1,6 @@
 { pkgs, ... }:
 {
-  # GUI apps only. Command line tools are in home/darwin-packages.nix.
+  # GUI apps only. Command line tools are in home/.
   environment.systemPackages = with pkgs; [
     brave
     caffeine

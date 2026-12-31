@@ -55,14 +55,15 @@ in
       bat = ../home/bat.nix;
       cli = withInputs "cli" (import ../home/cli.nix { inherit (inputs) torlink; });
       clipboard = ../home/clipboard.nix;
-      darwin-packages = withInputs "darwin-packages" (
-        import ../home/darwin-packages.nix { inherit (inputs) llm-agents; }
-      );
+      cloud = ../home/cloud.nix;
+      containers = ../home/containers.nix;
       desktop = withInputs "desktop" (import ../home/desktop.nix { inherit (inputs) zen-browser; });
       editor = ../home/editor.nix;
       fish = ../home/fish.nix;
       gaming = ../home/gaming.nix;
+      git-tools = ../home/git-tools.nix;
       guitar = withInputs "guitar" (import ../home/guitar.nix self.overlays.default);
+      kubernetes = ../home/kubernetes.nix;
       packages = ../home/packages.nix;
       rex = withInputs "rex" {
         imports = [
@@ -72,6 +73,7 @@ in
       };
       shell = ../home/shell.nix;
       starship = ../home/starship.nix;
+      toolchains = ../home/toolchains.nix;
     };
   };
 

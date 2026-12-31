@@ -96,6 +96,12 @@ let
     "bat"
     "starship"
     "rex"
+    "agents"
+    "cli"
+    "cloud"
+    "git-tools"
+    "kubernetes"
+    "toolchains"
   ];
 
   gaming = {
@@ -132,8 +138,6 @@ let
       homeCases (
         shared
         ++ [
-          "cli"
-          "agents"
           "shell"
           "desktop"
           "clipboard"
@@ -200,7 +204,7 @@ let
         );
       };
 
-    aarch64-darwin = homeCases (shared ++ [ "darwin-packages" ]) // {
+    aarch64-darwin = homeCases (shared ++ [ "containers" ]) // {
       homebrew =
         (darwin [
           darwinModules.homebrew

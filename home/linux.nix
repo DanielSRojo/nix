@@ -5,9 +5,6 @@
     ./common.nix
     self.homeModules.shell
     self.homeModules.rex
-    self.homeModules.cli
-    self.homeModules.editor
-    self.homeModules.agents
     self.homeModules.desktop
     self.homeModules.clipboard
   ];

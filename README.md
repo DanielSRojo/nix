@@ -29,9 +29,9 @@ does not export the hosts, my git and jj identity, or my dotfiles.
 | --------------- | ------- |
 | `nixosModules`  | `gaming`, `guitar`, `low-latency`, `server` |
 | `darwinModules` | `fish`, `homebrew` |
-| `homeModules`, Linux and macOS | `bat`, `editor`, `fish`, `packages`, `rex`, `starship` |
-| `homeModules`, Linux only | `agents`, `cli`, `clipboard`, `desktop`, `gaming`, `guitar`, `shell` |
-| `homeModules`, macOS only | `darwin-packages` |
+| `homeModules`, Linux and macOS | `agents`, `bat`, `cli`, `cloud`, `editor`, `fish`, `git-tools`, `kubernetes`, `packages`, `rex`, `starship`, `toolchains` |
+| `homeModules`, Linux only | `clipboard`, `desktop`, `gaming`, `guitar`, `shell` |
+| `homeModules`, macOS only | `containers` |
 
 ```nix
 inputs.dsrojo.url = "github:danielsrojo/nix";
@@ -60,7 +60,7 @@ What you have to provide:
 - **`system.primaryUser`:** required by `homebrew`.
 - **Unfree packages:** allow `steam` and `steam-unwrapped` (`gaming`),
   `reaper` (`guitar`), `obsidian` (`desktop`), `databricks-cli` and `packer`
-  (`darwin-packages`).
+  (`cloud`).
 - **gtk2:** `guitar` needs
   `nixpkgs.config.problems.handlers."gtk+".broken = "warn";`.
 - **Where to put `nixpkgs.config`:** the unfree and gtk2 settings reach Home
@@ -171,7 +171,7 @@ just check        # run the same checks as CI
 just gc           # expire generations older than 90 days, collect garbage
 ```
 
-Adding a package: put it in `home.packages` in a file under `home/` (user tooling) or
+Adding a package: put it in `home.packages` in the file under `home/` for its feature (user tooling) or
 `environment.systemPackages` in `hosts/bluebox/` (needed before a login shell
 exists), then
 `just switch`. Search names with `nix search nixpkgs <term>`.
@@ -279,7 +279,7 @@ just diff     # preview everything activation would change
 just switch   # activate (prompts first, zap removes undeclared packages)
 ```
 
-Command line tools are in `home/darwin-packages.nix` and GUI apps in
+Command line tools are in `home/`, one file per feature, and GUI apps in
 `hosts/max/packages.nix`.
 
 Homebrew packages are declared in `hosts/max/homebrew.nix`. `nix-homebrew`

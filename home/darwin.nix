@@ -3,8 +3,10 @@
 {
   imports = [
     ./common.nix
-    self.homeModules.editor
-    self.homeModules.darwin-packages
+    self.homeModules.cloud
+    self.homeModules.containers
+    self.homeModules.kubernetes
+    self.homeModules.toolchains
   ];
 
   home = {
