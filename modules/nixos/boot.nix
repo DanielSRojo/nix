@@ -8,9 +8,6 @@
       systemd-boot.configurationLimit = 10;
     };
     kernelPackages = pkgs.linuxPackages_latest;
-
-    # Required for autologin race condition (greetd before GPU)
-    initrd.kernelModules = [ "amdgpu" ];
   };
 
   # The systemd initrd is the default since 26.05, so bootvine can show

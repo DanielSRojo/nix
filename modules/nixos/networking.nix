@@ -1,14 +1,6 @@
-{ lib, ... }:
+{ config, lib, ... }:
 
 let
-  # LAN interfaces. enp6s0 is the onboard Ethernet port. wlp4s0f0u5 is a USB
-  # Wi-Fi adapter, so its name follows the USB port: update it here if the
-  # adapter moves or is replaced.
-  lanInterfaces = [
-    "enp6s0"
-    "wlp4s0f0u5"
-  ];
-
   lanRules = {
     # 22: SSH from the laptop.
     # 9090: calibre wireless device connection for KOReader on the Kindle, set as a
@@ -27,32 +19,40 @@ let
   };
 in
 {
-  networking.networkmanager.enable = true;
-  # tailscale0 is fully trusted, so SSH over the tailnet needs no extra rule.
-  networking.firewall.trustedInterfaces = [ "tailscale0" ];
-
-  networking.firewall.interfaces = lib.genAttrs lanInterfaces (_: lanRules);
-
-  services.tailscale.enable = true;
-
-  # Key-only SSH, open on the LAN interface and tailscale0 only (see the
-  # firewall rules above) instead of on every interface.
-  services.openssh = {
-    enable = true;
-    openFirewall = false;
-    settings = {
-      PermitRootLogin = "no";
-      PasswordAuthentication = false;
-      KbdInteractiveAuthentication = false;
-    };
+  options.local.network.lanInterfaces = lib.mkOption {
+    type = lib.types.listOf lib.types.str;
+    default = [ ];
+    description = "Interfaces to open SSH and calibre's ports on.";
   };
 
-  services = {
-    printing.enable = true;
-    avahi = {
+  config = {
+    networking.networkmanager.enable = true;
+    # tailscale0 is fully trusted, so SSH over the tailnet needs no extra rule.
+    networking.firewall.trustedInterfaces = [ "tailscale0" ];
+
+    networking.firewall.interfaces = lib.genAttrs config.local.network.lanInterfaces (_: lanRules);
+
+    services.tailscale.enable = true;
+
+    # Key-only SSH, open on the LAN interface and tailscale0 only (see the
+    # firewall rules above) instead of on every interface.
+    services.openssh = {
       enable = true;
-      nssmdns4 = true;
-      openFirewall = true; # mDNS is UDP 5353 -- without this, discovery finds nothing
+      openFirewall = false;
+      settings = {
+        PermitRootLogin = "no";
+        PasswordAuthentication = false;
+        KbdInteractiveAuthentication = false;
+      };
+    };
+
+    services = {
+      printing.enable = true;
+      avahi = {
+        enable = true;
+        nssmdns4 = true;
+        openFirewall = true; # mDNS is UDP 5353 -- without this, discovery finds nothing
+      };
     };
   };
 }

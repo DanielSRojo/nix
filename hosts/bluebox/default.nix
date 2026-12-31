@@ -23,6 +23,9 @@
 
   networking.hostName = "bluebox";
 
+  # Required for autologin race condition (greetd before GPU)
+  boot.initrd.kernelModules = [ "amdgpu" ];
+
   # Stops ssh passing TERM=xterm-rex to hosts that can't resolve it
   programs.ssh.extraConfig = ''
     Include ${
@@ -42,6 +45,14 @@
   };
 
   local = {
+    # enp6s0 is the onboard Ethernet port. wlp4s0f0u5 is a USB Wi-Fi adapter, so
+    # its name follows the USB port: update it here if the adapter moves or is
+    # replaced.
+    network.lanInterfaces = [
+      "enp6s0"
+      "wlp4s0f0u5"
+    ];
+
     audio.lowLatency.enable = true;
     gaming.enable = true;
     guitar.enable = true;
