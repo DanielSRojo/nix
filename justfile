@@ -116,7 +116,7 @@ mise-upgrade:
 # Bump the flake inputs this host uses
 [macos]
 update-inputs:
-    nix flake update nixpkgs-darwin nix-darwin home-manager-darwin nix-homebrew homebrew-lzhgus lumen
+    nix flake update nixpkgs-darwin nix-darwin home-manager-darwin nix-homebrew homebrew-lzhgus
 
 # Update inputs, upgrade brew and mise tools, preview the result, then activate
 [macos]

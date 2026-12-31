@@ -4,6 +4,5 @@
     ./defaults.nix
     ./homebrew.nix
     ./fish.nix
-    ./overlays.nix
   ];
 }
