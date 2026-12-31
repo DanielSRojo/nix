@@ -68,6 +68,7 @@ in
     # The tarball's install.sh copies these into ~/.config/TONE3000/Presets/Factory,
     # which a derivation cannot write to, so link them from the store instead. The
     # plugin's own saved presets go in the parent directory and stay untouched.
-    xdg.configFile."TONE3000/Presets/Factory".source = "${pkgs.tone3000}/share/tone3000/factory-presets";
+    xdg.configFile."TONE3000/Presets/Factory".source =
+      "${pkgs.tone3000}/share/tone3000/factory-presets";
   };
 }
