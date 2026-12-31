@@ -76,10 +76,15 @@
     nvd
 
     # Editors & Apps
+    brave
     flameshot
+    ghostty-bin
     helix
+    maccy
     notion-app
+    slack
     syncthing
+    the-unarchiver
     vim
   ];
 }

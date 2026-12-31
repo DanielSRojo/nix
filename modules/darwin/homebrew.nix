@@ -29,6 +29,7 @@ in
       enableRosetta = true;
       inherit user;
       autoMigrate = true;
+      mutableTaps = false;
       package = patchedBrewSrc;
     };
 
@@ -37,7 +38,7 @@ in
       inherit user;
 
       onActivation = {
-        autoUpdate = true;
+        autoUpdate = false;
         # Deliberately off. With upgrade = true every activation silently upgrades
         # every cask, so an unrelated config change could jump Slack or Arc a major
         # version, and `just brew-diff` (which only previews adds and zaps) would

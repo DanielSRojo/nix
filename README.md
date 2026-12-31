@@ -206,8 +206,10 @@ just switch   # activate (prompts first, zap removes undeclared packages)
 ```
 
 Homebrew packages are declared in `hosts/max/homebrew.nix`. `nix-homebrew`
-installs and pins brew, and nix-darwin runs `brew bundle` on activation.
-Activation does not upgrade them; use `just brew-upgrade`.
+installs and pins brew and its third-party taps, and nix-darwin runs
+`brew bundle` on activation. Activation neither refreshes the catalog nor
+upgrades anything; use `just brew-upgrade`. Taps are flake inputs, updated by
+`just update-inputs`.
 
 `cleanup = "zap"` is on: anything installed by hand and not declared is removed
 on the next activation, and for casks that also deletes app data. Run

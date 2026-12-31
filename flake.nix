@@ -13,6 +13,11 @@
 
     nix-homebrew.url = "github:zhaofengli-wip/nix-homebrew";
 
+    homebrew-lzhgus = {
+      url = "github:lzhgus/homebrew-tap";
+      flake = false;
+    };
+
     lumen = {
       url = "github:jnsahaj/lumen";
       inputs.nixpkgs.follows = "nixpkgs-darwin";

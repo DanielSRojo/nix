@@ -1,6 +1,5 @@
 {
   pkgs,
-  lib,
   username,
   ...
 }:
@@ -24,9 +23,6 @@
     nerd-fonts.fira-code
     nerd-fonts.monaspace
   ];
-
-  # The ghostty cask ships no `binary` stanza, so expose the CLI from the app bundle.
-  environment.systemPath = lib.mkOrder 1002 [ "/Applications/Ghostty.app/Contents/MacOS" ];
 
   system = {
     primaryUser = username;
