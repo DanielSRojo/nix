@@ -16,7 +16,6 @@
       tree
       wget
       nushell
-      zellij
       just
       nh
       croc

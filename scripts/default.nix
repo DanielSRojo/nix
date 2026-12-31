@@ -32,5 +32,10 @@ with pkgs;
     fuzzel
   ];
 
+  wait-for-tray = script "wait-for-tray" [
+    coreutils
+    systemd
+  ];
+
   cosmic-greeter = script "cosmic-greeter" [ coreutils ];
 }

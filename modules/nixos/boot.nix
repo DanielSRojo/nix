@@ -21,8 +21,8 @@
   zramSwap.enable = true;
 
   # Anything that ignores SIGTERM holds shutdown for the full stop timeout,
-  # 90s by default -- the zellij server and cosmic-settings both have, one
-  # after the other. 10s is plenty for anything that does shut down cleanly.
+  # 90s by default -- cosmic-settings has. 10s is plenty for anything that does
+  # shut down cleanly.
   # The system manager covers the login session scope, the user manager the
   # app scopes a terminal or launcher runs in.
   systemd.settings.Manager.DefaultTimeoutStopSec = "10s";

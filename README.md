@@ -111,7 +111,7 @@ nix build -L .#checks.x86_64-linux.low-latency
 git, jj, bat, atuin, zoxide, direnv, starship and the fish plugins are configured
 through home-manager, in `home/`.
 
-The fish, ghostty, zellij, mise and nvim configs live in `home/config/`.
+The fish, ghostty, mise and nvim configs live in `home/config/`.
 `home/dotfiles.nix` links them out of the store, so edits apply without a
 rebuild. Adding a new fish or ghostty file needs a line there and a switch.
 The checkout is expected at `~/code/github.com/danielsrojo/nix`; set
@@ -127,11 +127,11 @@ On a machine that still has Stow links, such as `bluebox`, do this in order:
 2. Pull this repo.
 3. Move aside, to a backup, everything home-manager now owns under `~/.config`,
    whether it is a link or a real directory holding links: `fish`, `ghostty`,
-   `zellij`, `mise`, `nvim`, `git`, `jj`, `bat` and `starship.toml`.
+   `mise`, `nvim`, `git`, `jj`, `bat` and `starship.toml`.
 4. `just switch`.
 5. Copy the per-machine files from step 1 into the new `~/.config` locations
    (the nvim ones into `home/config/nvim/`, where they are ignored).
-6. Only then pull `dotfiles`, and move any leftover `ghostty`, `zellij`, `mise`
+6. Only then pull `dotfiles`, and move any leftover `ghostty`, `mise`
    or `nvim` folder out of it, or `stow` will abort on the conflict.
 
 That is the whole table now. On Arch it had four rows: pacman owned the

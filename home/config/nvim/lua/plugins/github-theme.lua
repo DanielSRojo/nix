@@ -7,7 +7,7 @@
 --
 -- Ships every GitHub variant as its own colorscheme (github_light,
 -- github_dark_dimmed, ...). High contrast light matches ghostty's
--- "GitHub Light High Contrast" and zellij/themes/github-light-high-contrast.kdl.
+-- "GitHub Light High Contrast".
 return {
   {
     "projekt0n/github-nvim-theme",
