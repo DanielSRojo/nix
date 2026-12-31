@@ -48,7 +48,6 @@
     # releases a week, which nixpkgs and the homebrew formula lag behind; mise
     # pins exact versions in ~/.config/mise/config.toml. See docs/mise.md.
     fff-mcp
-    openspec
     rtk
 
     # CLI Utilities
@@ -56,7 +55,6 @@
     # unprefixed GNU ls/date/cp would shadow the BSD ones macOS scripts expect.
     # Gives gtimeout, gdate, gls, ...
     coreutils-prefixed
-    croc
     curl
     pandoc
     taskwarrior3

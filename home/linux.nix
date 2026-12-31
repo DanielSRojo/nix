@@ -26,7 +26,4 @@ _:
     enable = true;
     host = "192.168.0.17"; # e-reader's local address
   };
-
-  # --- File sync ------------------------------------------------------------------
-  services.syncthing.enable = true;
 }

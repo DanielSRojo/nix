@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+_:
 
 {
   imports = [
@@ -7,13 +7,14 @@
     ./fish.nix
     ./git.nix
     ./jujutsu.nix
+    ./packages.nix
     ./starship.nix
   ];
-
-  home.packages = import ../modules/shared/packages.nix pkgs;
 
   programs.direnv = {
     enable = true;
     nix-direnv.enable = true;
   };
+
+  services.syncthing.enable = true;
 }

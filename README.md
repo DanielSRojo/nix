@@ -15,7 +15,6 @@ One flake for two machines:
 | `hosts/max/`     | The laptop: enabled features, packages, casks               |
 | `modules/nixos/` | System features: boot, desktop, audio, gaming, networking   |
 | `modules/darwin/` | macOS features: Homebrew, fish, system basics              |
-| `modules/shared/` | Command line tools both machines get                       |
 | `home/`          | The user, via home-manager: `linux.nix` and `darwin.nix`, sharing `common.nix` |
 | `pkgs/`           | Packages that are not in nixpkgs                            |
 | `tests/`          | NixOS VM tests, run by `nix flake check`                    |
