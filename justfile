@@ -95,9 +95,9 @@ update: update-inputs brew-upgrade brew-diff switch
 fmt:
     nix fmt
 
-# Run the same checks as CI, with the private input stubbed out
+# Run the same checks as CI
 check:
-    nix flake check -L --override-input reader path:./ci/reader-stub --no-write-lock-file
+    nix flake check -L --no-write-lock-file
 
 # Remove generations older than 90 days, collect garbage, refresh boot entries
 [linux]
