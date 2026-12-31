@@ -125,7 +125,7 @@ gc:
     sudo nix-collect-garbage --delete-older-than 90d
     sudo nixos-rebuild boot --flake .#{{host}}
 
-# Collect garbage in the nix store
+# Remove generations older than 90 days, collect garbage
 [macos]
 gc:
-    nix store gc
+    sudo nix-collect-garbage --delete-older-than 90d

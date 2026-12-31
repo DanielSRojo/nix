@@ -11,6 +11,9 @@
       inputs.nixpkgs.follows = "nixpkgs-darwin";
     };
 
+    # No nixpkgs follows: upstream advises against it, it causes cache misses
+    determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
+
     nix-homebrew.url = "github:zhaofengli-wip/nix-homebrew";
 
     homebrew-lzhgus = {

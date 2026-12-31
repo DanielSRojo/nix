@@ -13,6 +13,7 @@
     };
     modules = [
       ../hosts/max
+      inputs.determinate.darwinModules.default
       inputs.home-manager-darwin.darwinModules.home-manager
       (
         { username, ... }:

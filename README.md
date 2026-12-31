@@ -277,6 +277,18 @@ upgrades anything; use `just brew-upgrade`. Taps are flake inputs, updated by
 on the next activation, and for casks that also deletes app data. Run
 `just diff` before switching.
 
+Nix itself is configured in `modules/darwin/nix.nix` through Determinate's
+nix-darwin module, so `/etc/nix/nix.custom.conf` is generated and not edited by
+hand. Garbage collection is Determinate's automatic collector, which does not
+expire old generations; `just gc` removes those older than 90 days.
+
+The installer leaves its own `nix.custom.conf`, which activation will not
+overwrite. Move it aside once before the first switch:
+
+```sh
+sudo mv /etc/nix/nix.custom.conf /etc/nix/nix.custom.conf.before-nix-darwin
+```
+
 On a fresh machine, install Determinate Nix, clone this repo and run this once,
 because neither `just` nor `darwin-rebuild` is there yet:
 
