@@ -12,4 +12,12 @@
     slack
     the-unarchiver
   ];
+
+  launchd.user.agents.maccy.serviceConfig = {
+    ProgramArguments = [
+      "/usr/bin/open"
+      "/Applications/Nix Apps/Maccy.app"
+    ];
+    RunAtLoad = true;
+  };
 }
