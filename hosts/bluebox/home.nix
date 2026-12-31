@@ -1,13 +1,12 @@
 {
   inputs,
   pkgs,
-  self,
   ...
 }:
 
 let
   inherit (pkgs.stdenv.hostPlatform) system;
-  inherit (pkgs.extend self.overlays.default) omp;
+  omp = pkgs.callPackage ../../pkgs/omp.nix { };
 in
 {
   home.packages = with pkgs; [

@@ -1,4 +1,3 @@
-overlay:
 {
   config,
   lib,
@@ -9,7 +8,7 @@ overlay:
 let
   cfg = config.local.guitar;
 
-  inherit (pkgs.extend overlay) aida-x;
+  aida-x = pkgs.callPackage ../pkgs/aida-x.nix { };
 in
 {
   options.local.guitar.enable = lib.mkEnableOption "guitar practice, amp modelling and recording tools";

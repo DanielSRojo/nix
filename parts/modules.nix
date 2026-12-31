@@ -56,7 +56,7 @@ in
       fish = ../home/fish.nix;
       gaming = ../home/gaming.nix;
       git-tools = ../home/git-tools.nix;
-      guitar = withInputs "guitar" (import ../home/guitar.nix self.overlays.default);
+      guitar = ../home/guitar.nix;
       kubernetes = ../home/kubernetes.nix;
       packages = ../home/packages.nix;
       rex = withInputs "rex" {
