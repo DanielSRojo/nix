@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   programs = {
@@ -35,15 +35,7 @@
       '';
     };
 
-    atuin = {
-      enable = true;
-      # e2e_capture PTY test times out inside the darwin build sandbox.
-      package = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin (
-        pkgs.atuin.overrideAttrs (old: {
-          checkFlags = (old.checkFlags or [ ]) ++ [ "--skip=filtered_commands_leave_no_captured_output" ];
-        })
-      );
-    };
+    atuin.enable = true;
 
     zoxide.enable = true;
 
