@@ -146,13 +146,14 @@ command and no standalone activation step.
 
 ## Why not devShells for everything?
 
-Rust projects and this repo already use devShells, loaded by direnv. What stays
-outside them:
+Where a project has a flake, such as this one, direnv loads its devShell. What
+stays outside:
 
 - **mise**: the version pins belong to the team repos and their CI. A private
   devShell would be a second copy that drifts.
 - **`~/.local/bin`**: rex and herdr link their own binaries there.
 - **`$GOPATH/bin`**: where `go install` puts things.
+- **`~/.bun/bin`**: a few agent tools installed with bun, not moved to nix yet.
 
 ## Usage
 
