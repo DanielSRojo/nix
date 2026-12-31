@@ -18,6 +18,7 @@
     zellij
     gh
     just
+    nh
     neovim
     go
     gofumpt

@@ -7,27 +7,26 @@ default:
 # Apply the configuration
 [linux]
 switch:
-    sudo nixos-rebuild switch --flake .#{{host}}
+    nh os switch . -H {{ host }}
 
 # Apply on next boot only -- use when a change touches the kernel or drivers
 [linux]
 boot:
-    sudo nixos-rebuild boot --flake .#{{host}}
+    nh os boot . -H {{ host }}
 
 # Activate without making it the boot default; reverts on reboot
 [linux]
 test:
-    sudo nixos-rebuild test --flake .#{{host}}
+    nh os test . -H {{ host }}
 
-# Evaluate and build without activating
+# Build without activating, and show package changes vs. the running system
 [linux]
 build:
-    nixos-rebuild build --flake .#{{host}}
+    nh os build . -H {{ host }}
 
-# Build, then show which packages the current system would gain, lose or bump
+# Same as build
 [linux]
 diff: build
-    nix store diff-closures /run/current-system ./result
 
 # Update all flake inputs (nixpkgs, home-manager)
 [linux]
@@ -42,40 +41,21 @@ update-pkgs:
 # List installed generations
 [linux]
 generations:
-    nixos-rebuild list-generations
+    nh os info
 
-# Activate the configuration (prompts first - zap removes undeclared packages)
+# Show the package diff, then activate (prompts first - zap removes undeclared packages)
 [macos]
 switch:
-    #!/usr/bin/env bash
-    set -eu
-    read -r -p "Apply the new configuration? [y/N] " confirm
-    [[ "$confirm" =~ ^[Yy]$ ]] || { echo "Aborted."; exit 0; }
-    sudo darwin-rebuild switch --flake .#{{ host }}
-    rm -f result
+    nh darwin switch . -H {{ host }} --ask
 
-# Build the configuration without activating it
+# Build without activating, and show package changes vs. the running system
 [macos]
 build:
-    #!/usr/bin/env bash
-    set -eu
-    darwin-rebuild build --flake .#{{ host }} \
-      2> >(grep -v "warning: Git tree.*has uncommitted changes" >&2)
-    # darwin-rebuild build always drops a `result` GC root in the checkout; the
-    # store path stays until `just gc`, so nothing here needs the symlink.
-    rm -f result
+    nh darwin build . -H {{ host }}
 
 # Show everything activating would change (nix closure + homebrew)
 [macos]
-diff: nix-diff brew-diff
-
-# Compare the nix closure against the running system
-[macos]
-nix-diff:
-    #!/usr/bin/env bash
-    set -eu
-    nix store diff-closures /run/current-system .#darwinConfigurations.{{ host }}.system \
-      2> >(grep -v "warning: Git tree.*has uncommitted changes" >&2)
+diff: build brew-diff
 
 # Preview what homebrew would add or remove on the next activation
 [macos]
@@ -109,7 +89,7 @@ update-inputs:
 
 # Update inputs, upgrade brew, preview the result, then activate
 [macos]
-update: update-inputs brew-upgrade build diff switch
+update: update-inputs brew-upgrade brew-diff switch
 
 # Format the nix files
 fmt:
@@ -122,10 +102,10 @@ check:
 # Remove generations older than 90 days, collect garbage, refresh boot entries
 [linux]
 gc:
-    sudo nix-collect-garbage --delete-older-than 90d
-    sudo nixos-rebuild boot --flake .#{{host}}
+    nh clean all --keep-since 90d --keep-one
+    nh os boot . -H {{ host }}
 
 # Remove generations older than 90 days, collect garbage
 [macos]
 gc:
-    sudo nix-collect-garbage --delete-older-than 90d
+    nh clean all --keep-since 90d --keep-one

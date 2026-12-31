@@ -167,7 +167,8 @@ Rolling back: pick the previous entry in the systemd-boot menu, or
 
 ## nh
 
-`nh` is in `home/cli.nix`. It wraps `nixos-rebuild` and adds build progress
+`nh` is in `home/packages.nix`, and the `just` recipes use it on both hosts. It
+wraps `nixos-rebuild` and `darwin-rebuild` and adds build progress
 (nix-output-monitor), a package diff against the running system after every
 build (nvd), and an optional confirmation before activating (`--ask`). It
 calls `sudo` itself, only for the activation step, so it is run as the normal

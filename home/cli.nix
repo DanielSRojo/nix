@@ -20,7 +20,6 @@
     torlink.packages.${pkgs.stdenv.hostPlatform.system}.default # torlnk, from its own flake input
 
     # --- Build & misc tooling ----------------------------------------------
-    nh # nixos-rebuild front-end: build progress, package diffs, cleanup
     tree-sitter
     qrencode
     yt-dlp
