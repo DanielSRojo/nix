@@ -41,6 +41,9 @@
     # lang.nix
     nixd
 
+    # lang.rust -- a project devShell's own copy takes precedence
+    rust-analyzer
+
     # lang.python
     pyright
     ruff
