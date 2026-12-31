@@ -41,7 +41,6 @@
     mise
     nodejs
     prek
-    rustup
     uv
 
     # AI Tools

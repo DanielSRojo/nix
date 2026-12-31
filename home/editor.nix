@@ -9,12 +9,9 @@
     # --- Language toolchains -------------------------------------------------
     python3
 
-    # nixpkgs' Rust rather than rustup: no per-project toolchains are wanted,
-    # and this pins the compiler in flake.lock alongside everything else.
-    rustc
-    cargo
-    clippy
-    rustfmt
+    # rustup rather than nixpkgs' Rust, so projects can pin their compiler in
+    # rust-toolchain.toml. It also provides rust-analyzer.
+    rustup
 
     # --- Language servers, formatters, linters ------------------------------
     # Mason is disabled in ~/.dotfiles/nvim/lua/plugins/mason.lua; LazyVim
@@ -51,9 +48,6 @@
     # lang.python
     pyright
     ruff
-
-    # lang.rust
-    rust-analyzer
 
     # lang.terraform
     terraform-ls

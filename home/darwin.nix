@@ -1,7 +1,10 @@
 { username, ... }:
 
 {
-  imports = [ ./common.nix ];
+  imports = [
+    ./common.nix
+    ./editor.nix
+  ];
 
   home = {
     inherit username;
