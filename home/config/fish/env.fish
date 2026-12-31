@@ -1,8 +1,7 @@
 # --- Environment -------------------------------------------------------------
 
 # Point the docker CLI at podman's socket, so `docker` and anything shelling out
-# to it (the pluginetes MCP launchers, for one) drive the podman machine without
-# a Docker daemon.
+# to it drive the podman machine without a Docker daemon.
 #
 # Derived from $TMPDIR instead of hardcoded: podman puts this socket under the
 # per-user macOS temp dir, which is what $TMPDIR already holds. Guarded on the
