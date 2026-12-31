@@ -83,7 +83,6 @@
     maccy
     notion-app
     slack
-    syncthing
     the-unarchiver
     vim
   ];

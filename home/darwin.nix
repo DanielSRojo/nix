@@ -13,4 +13,6 @@
     # Pins state-migration behaviour. Do not bump!
     stateVersion = "26.11";
   };
+
+  services.syncthing.enable = true;
 }

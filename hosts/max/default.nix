@@ -16,7 +16,6 @@
   local = {
     homebrew.enable = true;
     fish.enable = true;
-    syncthing.enable = true;
   };
 
   fonts.packages = with pkgs; [
