@@ -14,9 +14,11 @@
 
   nixpkgs.hostPlatform = "aarch64-darwin";
 
-  local.homebrew.enable = true;
-  local.fish.enable = true;
-  local.syncthing.enable = true;
+  local = {
+    homebrew.enable = true;
+    fish.enable = true;
+    syncthing.enable = true;
+  };
 
   fonts.packages = with pkgs; [
     nerd-fonts.fira-code

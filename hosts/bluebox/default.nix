@@ -15,15 +15,17 @@
 
   networking.hostName = "bluebox";
 
-  local.audio.lowLatency.enable = true;
-  local.gaming.enable = true;
-  local.guitar.enable = true;
+  local = {
+    audio.lowLatency.enable = true;
+    gaming.enable = true;
+    guitar.enable = true;
 
-  local.server = {
-    enable = true;
-    immich.enable = true;
-    navidrome.enable = true;
-    jellyfin.enable = true;
+    server = {
+      enable = true;
+      immich.enable = true;
+      navidrome.enable = true;
+      jellyfin.enable = true;
+    };
   };
 
   time.timeZone = "Europe/Madrid";
@@ -36,8 +38,6 @@
     user = "dsrojo";
   };
 
-  # Steam library on the secondary SSD. `nofail` lets the system still boot
-  # even if the disk is absent instead of dropping to an emergency shell.
   fileSystems."/mnt/games" = {
     device = "/dev/disk/by-uuid/ddb125c6-9ea7-4e2b-8942-e51b1b3ddaeb";
     fsType = "ext4";

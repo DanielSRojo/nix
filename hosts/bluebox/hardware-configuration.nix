@@ -27,30 +27,31 @@
     extraModulePackages = [ ];
   };
 
-  fileSystems."/" = {
-    device = "/dev/disk/by-uuid/4a0e9eb5-e554-4be4-841a-a24d303ea7a5";
-    fsType = "btrfs";
-  };
+  fileSystems = {
+    "/" = {
+      device = "/dev/disk/by-uuid/4a0e9eb5-e554-4be4-841a-a24d303ea7a5";
+      fsType = "btrfs";
+    };
+    "/home" = {
+      device = "/dev/disk/by-uuid/4a0e9eb5-e554-4be4-841a-a24d303ea7a5";
+      fsType = "btrfs";
+      options = [ "subvol=home" ];
+    };
 
-  fileSystems."/home" = {
-    device = "/dev/disk/by-uuid/4a0e9eb5-e554-4be4-841a-a24d303ea7a5";
-    fsType = "btrfs";
-    options = [ "subvol=home" ];
-  };
+    "/nix" = {
+      device = "/dev/disk/by-uuid/4a0e9eb5-e554-4be4-841a-a24d303ea7a5";
+      fsType = "btrfs";
+      options = [ "subvol=nix" ];
+    };
 
-  fileSystems."/nix" = {
-    device = "/dev/disk/by-uuid/4a0e9eb5-e554-4be4-841a-a24d303ea7a5";
-    fsType = "btrfs";
-    options = [ "subvol=nix" ];
-  };
-
-  fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/57BB-B803";
-    fsType = "vfat";
-    options = [
-      "fmask=0077"
-      "dmask=0077"
-    ];
+    "/boot" = {
+      device = "/dev/disk/by-uuid/57BB-B803";
+      fsType = "vfat";
+      options = [
+        "fmask=0077"
+        "dmask=0077"
+      ];
+    };
   };
 
   swapDevices = [ ];
