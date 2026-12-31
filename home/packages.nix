@@ -3,12 +3,8 @@
 
 {
   home.packages = with pkgs; [
-    btop
-    eza
     fd
     fzf
-    jq
-    ripgrep
     stow
     tealdeer
     tree
@@ -18,4 +14,19 @@
     nh
     croc
   ];
+
+  programs = {
+    btop.enable = true;
+
+    eza = {
+      enable = true;
+      enableBashIntegration = false;
+      enableFishIntegration = false;
+      enableZshIntegration = false;
+    };
+
+    jq.enable = true;
+
+    ripgrep.enable = true;
+  };
 }
