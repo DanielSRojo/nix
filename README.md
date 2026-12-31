@@ -205,6 +205,9 @@ just diff     # preview everything activation would change
 just switch   # activate (prompts first, zap removes undeclared packages)
 ```
 
+Command line tools are in `home/darwin-packages.nix` and GUI apps in
+`hosts/max/packages.nix`.
+
 Homebrew packages are declared in `hosts/max/homebrew.nix`. `nix-homebrew`
 installs and pins brew and its third-party taps, and nix-darwin runs
 `brew bundle` on activation. Activation neither refreshes the catalog nor

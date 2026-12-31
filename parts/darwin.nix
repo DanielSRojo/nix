@@ -23,7 +23,7 @@
           home-manager = {
             useGlobalPkgs = true;
             useUserPackages = true;
-            extraSpecialArgs = { inherit username; };
+            extraSpecialArgs = { inherit inputs username; };
             users.${username} = import ../home/darwin.nix;
           };
         }

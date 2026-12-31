@@ -23,7 +23,7 @@ is no reason for them to be tied to the system rebuild cycle.
 ## Solution
 
 Manage exactly these two with mise, which was already installed via
-`hosts/max/packages.nix` but completely unused — no config, no plugins, not
+`home/darwin-packages.nix` but completely unused — no config, no plugins, not
 activated in any shell.
 
 - Pins live in `~/.config/mise/config.toml`, linked from
@@ -40,7 +40,7 @@ activated in any shell.
 
 Only the tools whose release cadence their package manager cannot match moved.
 `bun`, `uv`, `gh` and `go` are fast-moving but not breaking-change fast, and
-nixpkgs tracks them closely enough — they stay in `hosts/max/packages.nix`.
+nixpkgs tracks them closely enough — they stay in `home/darwin-packages.nix`.
 
 ## Keeping Claude Code from reinstalling itself
 
@@ -55,7 +55,7 @@ This machine has accumulated mise installs of roughly a hundred other tools
 project-level configs. mise shims resolve even when the tool is absent from the
 global config, falling back to whatever version is installed. So putting
 `~/.local/share/mise/shims` on `PATH` would silently shadow the nix-provided
-copies of all of those from `hosts/max/packages.nix` — `jq` would become mise's
+copies of all of those from `home/darwin-packages.nix` — `jq` would become mise's
 1.8.2, `kubectl` its v1.37.2, and so on.
 
 Only the two intended tools are exposed, by symlinking their individual shims

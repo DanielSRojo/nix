@@ -4,6 +4,7 @@
   imports = [
     ./common.nix
     ./editor.nix
+    ./darwin-packages.nix
   ];
 
   home = {
