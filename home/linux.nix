@@ -1,14 +1,14 @@
-_:
+{ self, ... }:
 
 {
   imports = [
     ./common.nix
-    ./shell.nix
-    ./cli.nix
-    ./editor.nix
-    ./agents.nix
-    ./desktop.nix
-    ./clipboard.nix
+    self.homeModules.shell
+    self.homeModules.cli
+    self.homeModules.editor
+    self.homeModules.agents
+    self.homeModules.desktop
+    self.homeModules.clipboard
   ];
 
   home = {

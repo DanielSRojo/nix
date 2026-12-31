@@ -19,6 +19,11 @@ let
       )
     ];
   };
+
+  withInputs = name: module: {
+    key = "danielsrojo/nix#homeModules.${name}";
+    imports = [ module ];
+  };
 in
 {
   flake = {
@@ -41,8 +46,24 @@ in
     };
 
     homeModules = {
+      agents = ../home/agents.nix;
+      bat = ../home/bat.nix;
+      cli = withInputs "cli" (import ../home/cli.nix { inherit (inputs) torlink; });
+      clipboard = ../home/clipboard.nix;
+      darwin-packages = ../home/darwin-packages.nix;
+      desktop = withInputs "desktop" (import ../home/desktop.nix { inherit (inputs) zen-browser; });
+      editor = ../home/editor.nix;
+      fish = ../home/fish.nix;
       gaming = ../home/gaming.nix;
       guitar = ../home/guitar.nix;
+      packages = ../home/packages.nix;
+      shell = withInputs "shell" {
+        imports = [
+          inputs.rex.homeManagerModules.default
+          ../home/shell.nix
+        ];
+      };
+      starship = ../home/starship.nix;
     };
   };
 

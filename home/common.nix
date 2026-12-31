@@ -1,14 +1,14 @@
-_:
+{ self, ... }:
 
 {
   imports = [
-    ./bat.nix
+    self.homeModules.bat
+    self.homeModules.fish
+    self.homeModules.packages
+    self.homeModules.starship
     ./dotfiles.nix
-    ./fish.nix
     ./git.nix
     ./jujutsu.nix
-    ./packages.nix
-    ./starship.nix
   ];
 
   programs.direnv = {

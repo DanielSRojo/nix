@@ -1,10 +1,10 @@
-{ username, ... }:
+{ self, username, ... }:
 
 {
   imports = [
     ./common.nix
-    ./editor.nix
-    ./darwin-packages.nix
+    self.homeModules.editor
+    self.homeModules.darwin-packages
   ];
 
   home = {

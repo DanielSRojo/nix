@@ -1,9 +1,5 @@
-{
-  pkgs,
-  zen-browser,
-  system,
-  ...
-}:
+{ zen-browser }:
+{ pkgs, ... }:
 
 {
   home.packages =
@@ -30,7 +26,7 @@
       onlyoffice-desktopeditors # offimatic suite
 
       # From its own flake input
-      zen-browser.packages.${system}.default
+      zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
 
       brave-origin # the stripped-down Brave build, free on Linux
 

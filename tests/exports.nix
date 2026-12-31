@@ -43,7 +43,59 @@ let
     }
   ];
 
-  inherit (self) nixosModules darwinModules;
+  inherit (self) nixosModules darwinModules homeModules;
+
+  homeInputs =
+    if pkgs.stdenv.hostPlatform.isDarwin then
+      {
+        inherit (inputs) home-manager-darwin nixpkgs-darwin;
+        home-manager = inputs.home-manager-darwin;
+        nixpkgs = inputs.nixpkgs-darwin;
+        homeDirectory = "/Users/alice";
+      }
+    else
+      {
+        inherit (inputs) home-manager nixpkgs;
+        homeDirectory = "/home/alice";
+      };
+
+  home =
+    modules:
+    (homeInputs.home-manager.lib.homeManagerConfiguration {
+      pkgs = import homeInputs.nixpkgs {
+        inherit system;
+        config = {
+          allowUnfree = true;
+          problems.handlers."gtk+".broken = "warn";
+        };
+      };
+      modules = modules ++ [
+        {
+          home = {
+            username = "alice";
+            inherit (homeInputs) homeDirectory;
+            stateVersion = "26.05";
+          };
+        }
+      ];
+    }).activationPackage.drvPath;
+
+  homeCases =
+    names:
+    lib.listToAttrs (
+      map (name: lib.nameValuePair "home-${name}" (home [ homeModules.${name} ])) names
+    )
+    // {
+      every-home-module = home (map (name: homeModules.${name}) names);
+    };
+
+  shared = [
+    "packages"
+    "editor"
+    "fish"
+    "bat"
+    "starship"
+  ];
 
   gaming = {
     imports = [ nixosModules.gaming ];
@@ -73,7 +125,20 @@ let
   toplevel = config: config.system.build.toplevel.drvPath;
 
   cases = {
-    x86_64-linux = {
+    x86_64-linux =
+      homeCases (
+        shared
+        ++ [
+          "cli"
+          "agents"
+          "shell"
+          "desktop"
+          "clipboard"
+          "gaming"
+          "guitar"
+        ]
+      )
+      // {
       gaming = toplevel (nixos [ gaming ]);
       guitar = toplevel (nixos [ guitar ]);
       low-latency = toplevel (nixos [ low-latency ]);
@@ -103,7 +168,7 @@ let
       );
     };
 
-    aarch64-darwin = {
+    aarch64-darwin = homeCases (shared ++ [ "darwin-packages" ]) // {
       homebrew =
         (darwin [
           darwinModules.homebrew

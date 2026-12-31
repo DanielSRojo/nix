@@ -8,7 +8,6 @@
 
   programs.rex = {
     enable = true;
-    sshGuard = false; # set system-wide in parts/hosts.nix
   };
 
   # --- zellij at shutdown ---------------------------------------------------------

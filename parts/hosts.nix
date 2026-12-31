@@ -30,18 +30,16 @@ in
           useGlobalPkgs = true;
           useUserPackages = true;
 
-          # Make flake input into home/ scope
-          extraSpecialArgs = {
-            inherit (inputs) zen-browser torlink;
-            inherit system;
-          };
+          extraSpecialArgs = { inherit self; };
 
           sharedModules = [
             inputs.reader.homeManagerModules.default
-            inputs.rex.homeManagerModules.default
           ];
 
-          users.dsrojo = import ../home/linux.nix;
+          users.dsrojo = {
+            imports = [ ../home/linux.nix ];
+            programs.rex.sshGuard = false;
+          };
         };
       }
     ];

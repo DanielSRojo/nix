@@ -1,9 +1,5 @@
-{
-  pkgs,
-  torlink,
-  system,
-  ...
-}:
+{ torlink }:
+{ pkgs, ... }:
 
 {
   home.packages = with pkgs; [
@@ -21,7 +17,7 @@
     # --- Network ------------------------------------------------------------
     whois
     socat
-    torlink.packages.${system}.default # torlnk, from its own flake input
+    torlink.packages.${pkgs.stdenv.hostPlatform.system}.default # torlnk, from its own flake input
 
     # --- Build & misc tooling ----------------------------------------------
     nh # nixos-rebuild front-end: build progress, package diffs, cleanup
