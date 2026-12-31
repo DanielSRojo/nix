@@ -21,7 +21,7 @@
           "sponge"
         ];
 
-    # Hand-written settings live in the dotfiles repo, stowed beside this config.
+    # Hand-written settings live in home/config/fish, linked beside this config.
     # Sourced from here rather than conf.d so they run after nix-darwin's
     # /etc/fish/config.fish, which would otherwise override PATH and EDITOR.
     shellInit = ''

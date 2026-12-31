@@ -26,8 +26,8 @@ Manage exactly these two with mise, which was already installed via
 `hosts/max/packages.nix` but completely unused — no config, no plugins, not
 activated in any shell.
 
-- Pins live in `~/.config/mise/config.toml`, stowed from the `mise/` package in
-  the dotfiles repo, so they are version-controlled like the rest of the config.
+- Pins live in `~/.config/mise/config.toml`, linked from
+  `home/config/mise/`, so they are version-controlled like the rest of the config.
 - Versions are **exact, never `latest`**. The registry mappings behind these
   (`aqua:anthropics/claude-code`, `aqua:anomalyco/opencode`) are third-party, so
   a bad day upstream must not silently swap the editor out from under a running
@@ -80,8 +80,8 @@ just mise-outdated   # what has a newer release than the pin
 just mise-upgrade    # bump and rewrite the pins
 ```
 
-`mise upgrade --bump` rewrites `~/.config/mise/config.toml`, which is the
-dotfiles repo — commit the new pins there, not in this repo.
+`mise upgrade --bump` rewrites `~/.config/mise/config.toml`, which is
+`home/config/mise/config.toml` here. Commit the new pins.
 
 Adding another tool:
 
@@ -89,4 +89,4 @@ Adding another tool:
 mise use -g <tool>@<version>
 ```
 
-Then commit the change to `dotfiles/mise/config.toml`.
+Then commit the change to `home/config/mise/config.toml`.

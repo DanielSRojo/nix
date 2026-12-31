@@ -45,11 +45,21 @@ nix build -L .#checks.x86_64-linux.low-latency
 | Manager  | Owns                       |
 | -------- | -------------------------- |
 | **nix**  | Everything above           |
-| **stow** | Other dotfiles, in `~/.dotfiles` |
+| **stow** | Other dotfiles, in the `dotfiles` repo |
 
 git, jj, bat, atuin, zoxide, direnv, starship and the fish plugins are configured
-through home-manager, in `home/`. Your own fish settings, abbreviations and
-functions stay in the dotfiles repo.
+through home-manager, in `home/`.
+
+The fish, ghostty, zellij, mise and nvim configs live in `home/config/`.
+`home/dotfiles.nix` links them out of the store, so edits apply without a
+rebuild. Adding a new fish or ghostty file needs a line there and a switch.
+The checkout must be at `~/code/github.com/danielsrojo/nix`, and rolling back a
+generation does not revert these files.
+
+On a machine that still has Stow links for those five: pull this repo, remove
+the old links, `just switch`, and only then pull `dotfiles`. Untracked files in
+the old locations, such as `ghostty/config.local`, `nvim/lazyvim.json` and
+`nvim/lua/config/local.lua`, have to be moved by hand.
 
 That is the whole table now. On Arch it had four rows: pacman owned the
 system, mise owned language runtimes and pinned CLIs, and nix was confined to
@@ -110,7 +120,7 @@ explicitly.
 
 ## Neovim
 
-Mason is **disabled**, in `~/.dotfiles/nvim/lua/plugins/mason.lua`. The
+Mason is **disabled**, in `home/config/nvim/lua/plugins/mason.lua`. The
 servers, formatters and linters it managed come from `home/editor.nix` instead;
 LazyVim configures whatever it finds on `PATH`, so `lazyvim.json` needs no
 changes.
@@ -144,7 +154,7 @@ root for it; without that, `just gc` collects every project's shell each week
 and the next `cd` rebuilds it from scratch.
 
 The fish hook comes from home-manager, which owns `~/.config/fish/config.fish`.
-That file sources `env.fish` from the dotfiles repo.
+That file sources `env.fish` from `home/config/fish/`.
 
 ## Finding packages
 

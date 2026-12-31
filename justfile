@@ -107,7 +107,7 @@ mise-outdated:
     mise outdated
 
 # Bump the mise-managed tools and rewrite the pins in ~/.config/mise/config.toml
-# (its own repo: commit the result in dotfiles, not here)
+# (commit the result: it is home/config/mise/config.toml)
 [macos]
 mise-upgrade:
     mise upgrade --bump

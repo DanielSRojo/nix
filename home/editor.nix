@@ -3,7 +3,7 @@
 {
   home.packages = with pkgs; [
     # --- Editor -------------------------------------------------------------
-    # The config is LazyVim, stowed from ~/.dotfiles/nvim. Everything in the
+    # The config is LazyVim, in home/config/nvim. Everything in the
     # language-server block below exists to serve it.
 
     # --- Language toolchains -------------------------------------------------
@@ -14,7 +14,7 @@
     rustup
 
     # --- Language servers, formatters, linters ------------------------------
-    # Mason is disabled in ~/.dotfiles/nvim/lua/plugins/mason.lua; LazyVim
+    # Mason is disabled in home/config/nvim/lua/plugins/mason.lua; LazyVim
     # configures whatever it finds on PATH, so this list replaces it and is
     # pinned by flake.lock rather than living as mutable state in ~/.local.
     #
