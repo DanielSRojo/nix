@@ -47,7 +47,9 @@ nix build -L .#checks.x86_64-linux.low-latency
 | **nix**  | Everything above           |
 | **stow** | Other dotfiles, in `~/.dotfiles` |
 
-git, jj, bat and starship are configured through home-manager, in `home/`.
+git, jj, bat, atuin, zoxide, direnv, starship and the fish plugins are configured
+through home-manager, in `home/`. Your own fish settings, abbreviations and
+functions stay in the dotfiles repo.
 
 That is the whole table now. On Arch it had four rows: pacman owned the
 system, mise owned language runtimes and pinned CLIs, and nix was confined to
@@ -141,17 +143,13 @@ comes with it. nix-direnv caches the evaluated devshell and registers a GC
 root for it; without that, `just gc` collects every project's shell each week
 and the next `cd` rebuilds it from scratch.
 
-The shell hook is not from home-manager. `~/.dotfiles/fish/config.fish`
-already runs `direnv hook fish`, and home-manager's fish integration would
-require `programs.fish.enable`, which would fight stow over
-`~/.config/fish` — that path is a stow symlink into `~/.dotfiles/fish`.
+The fish hook comes from home-manager, which owns `~/.config/fish/config.fish`.
+That file sources `env.fish` from the dotfiles repo.
 
 ## Finding packages
 
 `nix-index-database` is a flake input carrying a prebuilt index, so
-`nix-index` never has to be run locally. It arrives as the **NixOS** module
-rather than the home-manager one, for the same stow reason as direnv: the
-fish handler has to go through NixOS' `programs.fish.interactiveShellInit`.
+`nix-index` never has to be run locally. It arrives as the **NixOS** module.
 
 ```sh
 nix-locate bin/ffmpeg   # which package provides a file

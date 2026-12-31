@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 
@@ -19,20 +18,9 @@ let
     );
 in
 {
-  options.local.fish.enable = lib.mkEnableOption "fish as a system shell, with its plugins";
+  options.local.fish.enable = lib.mkEnableOption "fish as a system shell";
 
   config = lib.mkIf config.local.fish.enable {
-    environment.systemPackages = with pkgs.fishPlugins; [
-      autopair
-      bass
-      colored-man-pages
-      done
-      fzf
-      plugin-git
-      puffer
-      sponge
-    ];
-
     programs.fish = {
       enable = true;
       shellInit = ''
@@ -40,7 +28,6 @@ in
         set -a fish_function_path ${vendorDirs "functions"}
         set -a fish_complete_path ${vendorDirs "completions"}
         set -a fish_vendor_conf_path ${vendorDirs "conf"}
-        __git.init
       '';
     };
   };

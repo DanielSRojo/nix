@@ -11,7 +11,6 @@ pkgs: with pkgs; [
   tealdeer
   tree
   wget
-  zoxide
   nushell
   zellij
   gh

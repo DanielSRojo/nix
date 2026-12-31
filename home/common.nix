@@ -3,6 +3,7 @@
 {
   imports = [
     ./bat.nix
+    ./fish.nix
     ./git.nix
     ./jujutsu.nix
     ./starship.nix

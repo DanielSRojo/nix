@@ -52,10 +52,6 @@
     rtk
 
     # CLI Utilities
-    # e2e_capture PTY test times out inside the darwin build sandbox.
-    (atuin.overrideAttrs (old: {
-      checkFlags = (old.checkFlags or [ ]) ++ [ "--skip=filtered_commands_leave_no_captured_output" ];
-    }))
     # -prefixed, not plain coreutils: systemPath puts nix ahead of /usr/bin, so
     # unprefixed GNU ls/date/cp would shadow the BSD ones macOS scripts expect.
     # Gives gtimeout, gdate, gls, ...
