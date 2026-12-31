@@ -2,7 +2,11 @@
 { pkgs, ... }:
 
 let
-  inherit (llm-agents.packages.${pkgs.stdenv.hostPlatform.system}) claude-code opencode;
+  inherit (llm-agents.packages.${pkgs.stdenv.hostPlatform.system})
+    claude-code
+    open-code-review
+    opencode
+    ;
 in
 {
   home.packages = with pkgs; [
@@ -39,7 +43,6 @@ in
     # Kubernetes
     k3d
     kind
-    krew
     kubectl
     kubectx
     kubelogin
@@ -48,6 +51,7 @@ in
 
     # Development
     git-filter-repo
+    gitui
     hunk
     jdk21
     mise
@@ -58,10 +62,12 @@ in
     # AI Tools
     claude-code
     opencode
+    open-code-review
     fff-mcp
     rtk
 
     # CLI Utilities
+    bottom
     # -prefixed, not plain coreutils: the nix profile comes before /usr/bin, so
     # unprefixed GNU ls/date/cp would shadow the BSD ones macOS scripts expect.
     # Gives gtimeout, gdate, gls, ...
