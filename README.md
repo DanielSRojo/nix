@@ -56,10 +56,21 @@ rebuild. Adding a new fish or ghostty file needs a line there and a switch.
 The checkout must be at `~/code/github.com/danielsrojo/nix`, and rolling back a
 generation does not revert these files.
 
-On a machine that still has Stow links for those five: pull this repo, remove
-the old links, `just switch`, and only then pull `dotfiles`. Untracked files in
-the old locations, such as `ghostty/config.local`, `nvim/lazyvim.json` and
-`nvim/lua/config/local.lua`, have to be moved by hand.
+On a machine that still has Stow links, such as `bluebox`, do this in order:
+
+1. In `dotfiles`, look for per-machine files that are not tracked
+   (`git status --ignored`): `fish/conf.d`, `fish/functions`,
+   `fish/fish_variables`, `jj/conf.d`, `ghostty/config.local`,
+   `nvim/lazyvim.json` and `nvim/lua/config/local.lua`.
+2. Pull this repo.
+3. Move aside, to a backup, everything home-manager now owns under `~/.config`,
+   whether it is a link or a real directory holding links: `fish`, `ghostty`,
+   `zellij`, `mise`, `nvim`, `git`, `jj`, `bat` and `starship.toml`.
+4. `just switch`.
+5. Copy the per-machine files from step 1 into the new `~/.config` locations
+   (the nvim ones into `home/config/nvim/`, where they are ignored).
+6. Only then pull `dotfiles`, and move any leftover `ghostty`, `zellij`, `mise`
+   or `nvim` folder out of it, or `stow` will abort on the conflict.
 
 That is the whole table now. On Arch it had four rows: pacman owned the
 system, mise owned language runtimes and pinned CLIs, and nix was confined to
