@@ -15,9 +15,6 @@
     sessionPath = [
       "$HOME/.local/bin"
       "$HOME/.bun/bin"
-      "$HOME/.krew/bin"
-      "$HOME/.npm-global/bin"
-      "$HOME/.cargo/bin"
       "$HOME/code/go/bin"
     ];
 

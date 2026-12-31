@@ -9,10 +9,6 @@
     # --- Language toolchains -------------------------------------------------
     python3
 
-    # rustup rather than nixpkgs' Rust, so projects can pin their compiler in
-    # rust-toolchain.toml. It also provides rust-analyzer.
-    rustup
-
     # --- Language servers, formatters, linters ------------------------------
     # Mason is disabled in home/config/nvim/lua/plugins/mason.lua; LazyVim
     # configures whatever it finds on PATH, so this list replaces it and is
