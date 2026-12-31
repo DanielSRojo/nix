@@ -88,9 +88,6 @@ keybind = super+control+shift+alt+arrow_up=resize_split:up,100
 keybind = super+control+shift+alt+arrow_left=resize_split:left,100
 keybind = super+control+shift+alt+arrow_right=resize_split:right,100
 
-# Fix general slowness on hyprland (https://github.com/ghostty-org/ghostty/discussions/3224)
-async-backend = epoll
-
 # Per-machine overrides. Optional (`?`) so it is a no-op
 # wherever it does not exist. Loaded last, so it wins over everything above.
 config-file = ?"~/.config/ghostty/config.local"
