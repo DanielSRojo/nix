@@ -16,7 +16,6 @@ in
 
   config = lib.mkIf cfg.enable {
     home.packages = with pkgs; [
-      # --- Guitar ---------------------------------------------------------------
       tuxguitar # Guitar Pro files
       lingot # chromatic tuner
       hydrogen # drum machine for backing beats
@@ -30,29 +29,22 @@ in
       neural-amp-modeler-lv2 # amp captures
       qpwgraph # patchbay
 
-      # neural-amp-modeler-lv2 is the model player alone -- its only ports are
-      # input, output and quality. Most .nam captures are of the amp head into
-      # a load box, so they need a cabinet IR after them or they sound like a
-      # fizzy buzzsaw. NeuralRack loads the .nam and the IR in one plugin;
-      # ir-lv2 is the general-purpose convolver for everything else.
+      # neural-amp-modeler-lv2 has no cabinet, and most .nam captures of an amp head
+      # sound fizzy without an IR. NeuralRack loads both; ir-lv2 convolves for the rest.
       neuralrack
       ir-lv2
 
-      # Browses and fetches tones from tone3000.com inside the plugin window.
-      # Takes only A2-architecture .nam files; older WaveNet captures (e.g. in
+      # TONE3000 takes only A2 .nam files; older WaveNet captures (e.g. in
       # ~/Music/nam/models) load only in neural-amp-modeler-lv2 and NeuralRack.
       tone3000
 
-      # Neural captures too, but a separate model format from NAM's: RTNeural
-      # .json rather than .nam. Built here because it is not in nixpkgs.
+      # RTNeural .json models, not .nam. Not in nixpkgs.
       aida-x
       alsa-scarlett-gui # 48V, Air and Inst switches on the 2i2, without amixer
 
-      # --- Recording --------------------------------------------------------------
       ardour # DAW; native JACK, so it lands on PipeWire's JACK layer directly
       reaper # DAW; unfree, see the predicate in modules/nixos/nix.nix
 
-      # --- Practice-along --------------------------------------------------------
       mpv
       klick # metronome
       sonic-visualiser # spectrogram and pitch track
@@ -60,14 +52,11 @@ in
       # Source separation
       demucs-rs
 
-      # --- Theory ----------------------------------------------------------------
       solfege # ear training
     ];
 
-    # --- TONE3000 presets --------------------------------------------------------
-    # The tarball's install.sh copies these into ~/.config/TONE3000/Presets/Factory,
-    # which a derivation cannot write to, so link them from the store instead. The
-    # plugin's own saved presets go in the parent directory and stay untouched.
+    # Upstream's install.sh copies these into ~/.config, which a derivation cannot
+    # do. The plugin's own saved presets live in the parent directory.
     xdg.configFile."TONE3000/Presets/Factory".source =
       "${pkgs.tone3000}/share/tone3000/factory-presets";
   };

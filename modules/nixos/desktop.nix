@@ -11,17 +11,14 @@
   };
 
   hardware = {
-    # --- Bluetooth -------------------------------------------------------------
     bluetooth.enable = true;
     bluetooth.powerOnBoot = true;
   };
 
   programs = {
-    # --- Command lookup --------------------------------------------------------
     # `,` runs a program without installing it
     nix-index-database.comma.enable = true;
 
-    # --- nix-ld ----------------------------------------------------------------
     nix-ld.enable = true;
     nix-ld.libraries = with pkgs; [
       stdenv.cc.cc.lib # libstdc++ / libgcc_s -- the usual missing pair

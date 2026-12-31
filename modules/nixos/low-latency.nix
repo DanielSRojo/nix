@@ -63,19 +63,12 @@ in
       }
     ];
 
-    # The COSMIC module turns this on. It re-applies a nice/ionice profile to
-    # every matching process on exec and again every 60s, and applying one also
-    # resets the scheduling policy to SCHED_OTHER. That is what kept knocking
-    # PipeWire's data loop out of RT a few minutes after boot, and it does the
-    # same to any thread rtkit promotes -- DAW and plugin-host audio threads, a
-    # browser's audio thread -- since "pipewire" in its config means every
-    # PipeWire client.
+    # COSMIC enables this. It periodically resets matching processes to SCHED_OTHER,
+    # which knocks PipeWire clients and rtkit-promoted audio threads out of RT.
     services.system76-scheduler.enable = false;
 
-    # The kernel defaults to lazy preemption, which holds off preempting a
-    # running task until the next tick. system76-scheduler used to switch to
-    # full on AC; with it disabled this keeps that behaviour, so an audio thread
-    # that wakes up gets the CPU right away.
+    # Lazy preemption (the default) makes a waking audio thread wait for the next
+    # tick. system76-scheduler used to switch this on AC.
     boot.kernelParams = [ "preempt=full" ];
   };
 }

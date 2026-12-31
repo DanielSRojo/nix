@@ -14,15 +14,13 @@
       home-manager.sharedModules = [ { local.gaming.enable = true; } ];
     }
     // {
-
       # headsetcontrol talks to the Arctis 7+ over hidraw, which is root-only by
       # default -- without these rules it finds the headset and then fails with
       # "Could not open device". The binary itself is in home/gaming.nix.
       services.udev.packages = [ pkgs.headsetcontrol ];
 
-      # NT sync primitives in the kernel rather than emulated by wineserver.
-      # Proton picks it up on its own when /dev/ntsync exists; it cuts CPU
-      # overhead and stutter in games that lean on those locks.
+      # Kernel NT sync primitives, which Proton picks up on its own; less CPU overhead
+      # and stutter than wineserver emulation.
       boot.kernelModules = [ "ntsync" ];
 
       hardware = {
@@ -31,12 +29,9 @@
       };
 
       programs = {
-        # --- Steam -----------------------------------------------------------------
         steam.enable = true;
         steam.remotePlay.openFirewall = true;
-        # Shows up as a compatibility tool in each game's Properties > Compatibility.
-        # Usually ahead of Valve's Proton on fixes and codecs, and it uses ntsync
-        # (see boot.kernelModules) when the device is there.
+        # Usually ahead of Valve's Proton on fixes and codecs.
         steam.extraCompatPackages = [ pkgs.proton-ge-bin ];
 
         # For `gamescope -W 2560 -H 1440 -f -- %command%` as a launch option: fixes
@@ -44,7 +39,7 @@
         # and FSR upscaling.
         gamescope.enable = true;
 
-        # Needs the system daemon and its polkit rules, so it cannot live in home.nix.
+        # Needs the system daemon and its polkit rules, so it cannot live in home-manager.
         gamemode.enable = true;
         # gamemode leaves priorities alone unless told how far to go; this is
         # nice -10, which also replaces what system76-scheduler used to give games.

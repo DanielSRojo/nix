@@ -6,7 +6,6 @@ let
 in
 {
   home.packages = with pkgs; [
-    # --- Desktop apps --------------------------------------------------------
     ghostty
     # No text-to-speech: drops piper-tts and speechd from the closure
     (calibre.override { speechSupport = false; })
@@ -28,31 +27,25 @@ in
 
     brave-origin # the stripped-down Brave build, free on Linux
 
-    # --- Audio device switching ------------------------------------------------
     scripts.pick-audio-output
     scripts.pick-audio-input
   ];
 
   programs = {
-    # --- fuzzel ---------------------------------------------------------------------
     fuzzel = {
       enable = true;
       settings.main.width = 80;
     };
 
-    # --- vicinae --------------------------------------------------------------------
     vicinae = {
       enable = true;
       systemd.enable = true;
     };
   };
 
-  # When vicinae finds no StatusNotifierWatcher on the bus it becomes the tray
-  # host itself. At login it beats cosmic-panel's status-area applet by a few
-  # seconds, then hands the name over, and every tray item registered in the
-  # meantime (vicinae's own, Bitwarden's) shows up twice in the panel. Hold it
-  # until COSMIC's watcher owns the name. org.kde.StatusNotifierWatcher isn't
-  # D-Bus activatable, so polling it doesn't start anything. Give up after 30s
-  # so vicinae still starts in a session with no tray.
+  # Without a StatusNotifierWatcher, vicinae becomes the tray host itself. At
+  # login it beats cosmic-panel by a few seconds, and tray items registered in
+  # between show up twice. So wait for COSMIC's watcher, at most 30s. Polling
+  # it is safe: it isn't D-Bus activatable.
   systemd.user.services.vicinae.Service.ExecStartPre = lib.getExe scripts.wait-for-tray;
 }

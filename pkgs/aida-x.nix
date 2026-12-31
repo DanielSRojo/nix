@@ -13,13 +13,8 @@
   libXrandr,
 }:
 
-# Not in nixpkgs. Upstream is a DPF plugin, so one build produces every format:
-# LV2, VST3, CLAP, VST2 and a standalone JACK app.
-#
-# Unlike NAM, which reads .nam captures, AIDA-X reads RTNeural .json models --
-# the two model libraries are separate and neither reads the other's files.
-# AIDA-X also carries its own cabinet IR loader, so it is a whole chain in one
-# plugin rather than needing a convolver after it.
+# Not in nixpkgs. Reads RTNeural .json models, not NAM's .nam, and includes its
+# own cabinet IR loader.
 stdenv.mkDerivation (finalAttrs: {
   pname = "aida-x";
   version = "1.1.0";
@@ -28,9 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "AidaDSP";
     repo = "aida-x";
     tag = finalAttrs.version;
-    # DPF, RTNeural, FFTConvolver, r8brain, dr_libs and DPF-Widgets are all
-    # vendored as submodules and all header-only, so there is nothing to
-    # unbundle against nixpkgs.
+    # The submodules are all header-only, so there is nothing to unbundle.
     fetchSubmodules = true;
     hash = "sha256-qBoUojQDp7a5MrdIvbXmhcTuYIRPNwAaQ/ascTZ7NRI=";
   };

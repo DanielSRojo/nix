@@ -8,20 +8,16 @@ in
   home.packages =
     with pkgs;
     lib.optionals isLinux [
-      # --- File & text search ------------------------------------------------
       dua
       dust
       sd
 
-      # --- Data ----------------------------------------------------------------
       yq-go
 
-      # --- Network ------------------------------------------------------------
       whois
       socat
       torlink.packages.${system}.default # torlnk, from its own flake input
 
-      # --- Build & misc tooling ----------------------------------------------
       qrencode
       yt-dlp
       hyperfine

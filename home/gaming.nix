@@ -10,7 +10,6 @@
 
   config = lib.mkIf config.local.gaming.enable {
     home.packages = with pkgs; [
-      # --- Gaming -------------------------------------------------------------
       # Steam itself and the gamemode daemon are in modules/nixos/gaming.nix,
       # which turns this on too.
       mangohud # frame times and sensors on an overlay; needs a per-title launch option

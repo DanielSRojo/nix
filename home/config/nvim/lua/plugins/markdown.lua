@@ -1,15 +1,7 @@
--- Lint each markdown buffer with *its own* directory's rules, not nvim's cwd's.
---
--- nvim-lint pipes the buffer to markdownlint-cli2 over stdin, so the linter has
--- no file path to anchor on and resolves config by walking up from the process
--- cwd. Open /tmp/notes.md while nvim sits in a repo and it gets linted with that
--- repo's rules. Passing `--config` does NOT fix this: a config found by walking
--- up from cwd always beats `--config`.
---
--- So recompute cwd per lint run (declaring the linter as a function is how
--- nvim-lint supports that) and anchor it to the buffer's own directory. Buffers
--- under /tmp find nothing up that tree and fall back to the `--config` default,
--- ~/.markdownlint-cli2.yaml, which turns off MD013 (80-column warning).
+-- Lint each markdown buffer with its own directory's rules. nvim-lint pipes over
+-- stdin, so markdownlint-cli2 resolves config from the process cwd, and that
+-- beats `--config`. So set cwd per run; with nothing up the tree (/tmp), the
+-- `--config` default applies.
 return {
   "mfussenegger/nvim-lint",
   optional = true,

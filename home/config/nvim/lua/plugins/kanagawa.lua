@@ -1,10 +1,5 @@
--- Available but not active: the colorscheme LazyVim actually loads is set in
--- flexoki.lua. `lazy = true` is enough to make `:colorscheme kanagawa` work
--- -- lazy.nvim's ColorSchemePre handler loads whichever plugin ships that
--- colors/ file on demand.
---
--- Ships four: `kanagawa` (follows the `theme` below), plus `kanagawa-wave`,
--- `kanagawa-dragon` and `kanagawa-lotus` to pick one directly.
+-- Available but not active; flexoki.lua picks the colorscheme. `lazy = true` is
+-- enough for `:colorscheme kanagawa` to load it on demand.
 return {
   {
     "rebelot/kanagawa.nvim",

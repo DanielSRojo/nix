@@ -1,7 +1,5 @@
-# The shell scripts home.nix installs, one attribute each. The bodies live in
-# the .sh files beside this one so they get syntax highlighting and shellcheck
-# in the editor; writeShellApplication adds the shebang and `set -euo pipefail`
-# and runs shellcheck again at build time.
+# Script bodies live in .sh files for highlighting and shellcheck;
+# writeShellApplication adds the shebang and `set -euo pipefail`.
 { pkgs }:
 
 let

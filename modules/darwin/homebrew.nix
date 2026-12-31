@@ -7,10 +7,8 @@
 }:
 
 let
-  # Homebrew (6.0.22 at time of writing) crashes with `nil.to_sym` when a
-  # cask's arch depends_on has no :type key. Use safe navigation (&.) until
-  # upstream fixes it. --replace-fail so the build breaks loudly once
-  # upstream lands a guard, instead of silently carrying a dead patch.
+  # Homebrew (6.0.22) crashes with `nil.to_sym` when a cask's arch depends_on has
+  # no :type. --replace-fail breaks the build once upstream fixes it.
   patchedBrewSrc = pkgs.runCommand "brew-nil-fix" { } ''
     cp -r ${brewSrc} $out
     chmod -R u+w $out/Library/Homebrew/api
@@ -42,10 +40,8 @@ in
 
       onActivation = {
         autoUpdate = lib.mkDefault false;
-        # Deliberately off. With upgrade = true every activation silently upgrades
-        # every cask, so an unrelated config change could jump Slack or Arc a major
-        # version, and `just brew-diff` (which only previews adds and zaps) would
-        # not show it. Upgrade explicitly with `just brew-upgrade`.
+        # Off so an unrelated switch can't jump an app a major version, unseen by
+        # `just brew-diff`. Upgrade with `just brew-upgrade`.
         upgrade = lib.mkDefault false;
       };
     };

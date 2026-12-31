@@ -10,7 +10,6 @@
   ];
 
   home = {
-    # --- Lock screen, disabled ------------------------------------------------
     packages = [ (import ../scripts { inherit pkgs; }).cosmic-greeter ];
 
     username = "dsrojo";
@@ -20,7 +19,6 @@
     stateVersion = "25.05";
   };
 
-  # --- Reading time ---------------------------------------------------------------
   services.koreader-sync = {
     enable = true;
     host = "192.168.0.17"; # e-reader's local address

@@ -10,11 +10,9 @@ let
   ];
 
   lanRules = {
-    # 22: SSH from the laptop on the local network.
-    # 9090: Calibre wireless device connection, used by KOReader on the Kindle.
-    # It is the fixed port set in calibre (Connect/share > wireless device
-    # options); the UDP ports are calibre's fixed discovery ports, which
-    # KOReader broadcasts to in order to find it on the LAN.
+    # 22: SSH from the laptop.
+    # 9090: calibre wireless device connection for KOReader on the Kindle, set as a
+    # fixed port in calibre. The UDP ports are calibre's discovery ports.
     allowedTCPPorts = [
       22
       9090

@@ -1,4 +1,6 @@
-# Ayu Dark. Background, foreground and selection come from zellij's builtin
+# Background, foreground and selection come from zellij 0.45.0's `ayu-dark`, a
+# newer cut than ghostty's bundled Ayu. The ANSI 16 and cursor below stay
+# bundled Ayu. Ghostty has no trailing comments.
 # `ayu-dark` (zellij 0.45.0), a newer cut of the palette than ghostty's bundled
 # Ayu.
 # (Ghostty has no trailing comments, hence the block above rather than per-line.)
@@ -8,8 +10,6 @@ selection-background = #475266
 selection-foreground = #cccac2
 cursor-text = #131721
 
-# The ANSI 16 and the cursor stay ghostty's bundled Ayu, whose bright row is
-# already the upstream Ayu accents.
 palette = 0=#11151c
 palette = 1=#ea6c73
 palette = 2=#7fd962

@@ -4,10 +4,9 @@ font-family = "MonaspiceAr Nerd Font"
 font-family-italic = "MonaspiceRn Nerd Font"
 font-style = Regular
 font-size = "13"
-# Monaspace gates its ligatures behind stylistic sets; `liga` alone does nothing
-# here. `calt` is on by default, but it is listed because it also drives texture
-# healing (the contextual widening of i/l and narrowing of m/w) — `-calt` would
-# silently turn that off too.
+# Monaspace gates ligatures behind stylistic sets; `liga` alone does nothing.
+# `calt` is on by default but listed because it also drives texture healing,
+# which `-calt` would silently turn off.
 font-feature = calt
 # ss01 Equal Symbols:     != !== == #= /= -~ !~
 font-feature = ss01
@@ -26,15 +25,12 @@ font-feature = ss08
 # ss09 Double Arrows:     => ==> >> >>= <== <==> =<<
 font-feature = ss09
 
-# Both machines drive the same 27" 1440p panel (~109 PPI, non-retina), so the
-# sizing below is shared rather than per-machine. Extra leading keeps long log
-# output legible when glyphs get few pixels.
+# Both machines drive a 27" 1440p non-retina panel, so sizing is shared. Extra
+# leading keeps long logs legible.
 adjust-cell-height = 8%
 
-# macOS-only renderer options (no-ops on Linux, where freetype-load-flags rules).
-# macOS dropped subpixel AA in Mojave, so text renders thin on a non-retina
-# panel; thicken compensates. Strength defaults to 255 (max), which is too heavy
-# for Argon's already-round stems.
+# macOS only. It dropped subpixel AA, so text renders thin on a non-retina
+# panel. The default strength (255) is too heavy for Argon.
 font-thicken = true
 font-thicken-strength = 200
 
@@ -45,11 +41,8 @@ confirm-close-surface = false
 mouse-hide-while-typing = true
 mouse-scroll-multiplier = 2
 
-# Follows the desktop's light/dark preference (COSMIC switches it at sunrise and
-# sunset) and reports each change to the programs inside, which is what nvim, bat
-# and delta key off. Light is ghostty's bundled GitHub Light High Contrast. Dark
-# is themes/ayu-dark in this directory, a newer cut of the palette than ghostty's
-# bundled Ayu.
+# Follows the desktop's light/dark preference and reports changes to the programs
+# inside, which nvim, bat and delta key off. ayu-dark is themes/ayu-dark.
 theme = light:GitHub Light High Contrast,dark:ayu-dark
 
 window-theme = ghostty
@@ -83,6 +76,5 @@ keybind = super+control+shift+alt+arrow_up=resize_split:up,100
 keybind = super+control+shift+alt+arrow_left=resize_split:left,100
 keybind = super+control+shift+alt+arrow_right=resize_split:right,100
 
-# Per-machine overrides. Optional (`?`) so it is a no-op
-# wherever it does not exist. Loaded last, so it wins over everything above.
+# Per-machine overrides; `?` makes the file optional. Loaded last, so it wins.
 config-file = ?"~/.config/ghostty/config.local"

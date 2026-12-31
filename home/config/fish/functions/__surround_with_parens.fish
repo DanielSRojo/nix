@@ -3,9 +3,8 @@ function __surround_with_parens --description 'Wrap the command under the cursor
     set -l body (string trim -l -- $proc)
     test -n "$body"; or return
 
-    # Whatever separator preceded the command (the space after a |) stays
-    # outside the parens, normalised to exactly one space so there is always
-    # room to type the outer command the parens are being opened for.
+    # Exactly one space stays before the parens, so there is room to type the outer
+    # command.
     set -l lead (string sub -l (math (string length -- $proc) - (string length -- $body)) -- $proc)
     set -l prefix (string replace -r '[ \t]*$' ' ' -- $lead)
 

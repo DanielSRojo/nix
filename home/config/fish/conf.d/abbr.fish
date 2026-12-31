@@ -1,4 +1,3 @@
-# System
 abbr -a l 'eza -l --icons'
 abbr -a ll 'eza -l'
 abbr -a la 'eza -la --icons'
@@ -13,7 +12,6 @@ abbr -a cat 'bat -p'
 abbr -a cy 'bat --language=yaml'
 abbr -a fvim 'fzf --print0 | xargs -0 -o vim'
 
-# Copy stdin to the clipboard: pbcopy on macOS, wl-copy under Wayland.
 if command -q pbcopy
     abbr -a clip pbcopy
 else if command -q wl-copy
@@ -27,10 +25,8 @@ abbr -a untar 'tar -zxvf'
 abbr -a wget 'wget -c'
 abbr -a .. 'cd ..'
 
-# Go
 abbr -a gr 'go run .'
 
-# Jujutsu
 abbr -a j jj
 abbr -a js 'jj st'
 abbr -a jl 'jj log'
@@ -62,7 +58,6 @@ abbr -a jbv 'jj bookmark list --all-remotes'
 abbr -a jswm 'jj new "trunk()"'
 abbr -a jrbm 'jj rebase -b @ -d "trunk()"'
 
-# Terraform
 abbr -a tf terragrunt
 abbr -a tfi 'terragrunt init'
 abbr -a tfv 'terragrunt validate'
@@ -71,7 +66,6 @@ abbr -a tfa 'terragrunt apply'
 abbr -a tfr 'terragrunt refresh'
 abbr -a tff 'terragrunt fmt'
 
-# Kubernetes
 abbr -a k kubectl
 abbr -a ka 'kubectl get --all-namespaces'
 abbr -a kg 'kubectl get pods --all-namespaces | grep'
@@ -92,5 +86,4 @@ abbr -a ekc 'set -x KUBECONFIG ~/.kube/config.d/local'
 abbr -a kcn 'kubectl config set-context --current --namespace'
 abbr -a kgn 'kubectl get namespace'
 
-# Others
 abbr -a oc opencode

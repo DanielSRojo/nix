@@ -20,11 +20,8 @@
   # No swap partition: compressed swap in RAM, never touching the SSD.
   zramSwap.enable = true;
 
-  # Anything that ignores SIGTERM holds shutdown for the full stop timeout,
-  # 90s by default -- cosmic-settings has. 10s is plenty for anything that does
-  # shut down cleanly.
-  # The system manager covers the login session scope, the user manager the
-  # app scopes a terminal or launcher runs in.
+  # cosmic-settings ignores SIGTERM and held shutdown for the full 90s. Both the
+  # system and user managers need the shorter timeout.
   systemd.settings.Manager.DefaultTimeoutStopSec = "10s";
   systemd.user.settings.Manager.DefaultTimeoutStopSec = "10s";
 }

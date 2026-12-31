@@ -75,10 +75,8 @@
     ];
   };
 
-  # --- Containers ------------------------------------------------------------
   virtualisation.podman.enable = true;
 
-  # --- Users ------------------------------------------------------------
   users.users.dsrojo = {
     isNormalUser = true;
     description = "Daniel S. Rojo";
@@ -92,8 +90,6 @@
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAF/Yi4lNORvtsSPgr8idJ7j+kGaEmaMSLx47h/rua0d" # max
     ];
   };
-
-  # --- System toolchain ------------------------------------------------------
 
   # Bare minimum for home-manager or a shell to be able to do anything useful.
   # Everything else lives in home/.

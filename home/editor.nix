@@ -19,21 +19,16 @@ in
   home.packages =
     with pkgs;
     [
-      # --- Editor -------------------------------------------------------------
-      # The config is LazyVim, in home/config/nvim. Everything in the
-      # language-server block below exists to serve it.
+      # LazyVim, configured in home/config/nvim. The language servers below serve it.
       neovim
 
-      # --- Language toolchains -------------------------------------------------
       go
       python3
 
-      # --- Language servers, formatters, linters ------------------------------
-      # Mason is disabled in home/config/nvim/lua/plugins/mason.lua; LazyVim
-      # configures whatever it finds on PATH, so this list replaces it and is
-      # pinned by flake.lock rather than living as mutable state in ~/.local.
+      # Mason is disabled in home/config/nvim/lua/plugins/mason.lua; LazyVim uses
+      # whatever is on PATH, pinned by flake.lock.
       #
-      # Grouped by the lazyvim.json extra that pulls each one in.
+      # Grouped by the LazyVim extra that needs each one.
 
       # core / lua
       lua-language-server
