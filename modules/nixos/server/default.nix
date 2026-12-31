@@ -26,7 +26,7 @@ in
 
     lanInterfaces = lib.mkOption {
       type = lib.types.listOf lib.types.str;
-      default = [ "enp6s0" ];
+      default = [ ];
       description = ''
         Interfaces the services are reachable on. Tailscale is already trusted
         in networking.nix, so remote access needs no entry here.

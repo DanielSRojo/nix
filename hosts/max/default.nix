@@ -1,5 +1,6 @@
 {
   pkgs,
+  self,
   username,
   ...
 }:
@@ -7,6 +8,8 @@
 {
   imports = [
     ../../modules/darwin
+    self.darwinModules.fish
+    self.darwinModules.homebrew
     ./packages.nix
     ./homebrew.nix
   ];

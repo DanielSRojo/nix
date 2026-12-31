@@ -86,6 +86,7 @@
       ];
 
       imports = [
+        ./parts/modules.nix
         ./parts/hosts.nix
         ./parts/darwin.nix
         ./parts/packages.nix

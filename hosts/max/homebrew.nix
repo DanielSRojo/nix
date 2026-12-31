@@ -8,6 +8,7 @@
 
   homebrew = {
     taps = builtins.attrNames config.nix-homebrew.taps;
+    onActivation.cleanup = "zap";
 
     brews = [
       # Not in nix: pulls python3.14-ecdsa, which nixpkgs marks insecure.

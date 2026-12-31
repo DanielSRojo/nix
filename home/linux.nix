@@ -9,8 +9,6 @@ _:
     ./agents.nix
     ./desktop.nix
     ./clipboard.nix
-    ./guitar.nix
-    ./gaming.nix
   ];
 
   home = {

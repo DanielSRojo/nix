@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, self, ... }:
 
 {
   imports = [
@@ -7,10 +7,10 @@
     ../../modules/nixos/boot.nix
     ../../modules/nixos/networking.nix
     ../../modules/nixos/desktop.nix
-    ../../modules/nixos/low-latency.nix
-    ../../modules/nixos/gaming.nix
-    ../../modules/nixos/guitar.nix
-    ../../modules/nixos/server
+    self.nixosModules.low-latency
+    self.nixosModules.gaming
+    self.nixosModules.guitar
+    self.nixosModules.server
   ];
 
   networking.hostName = "bluebox";
@@ -22,6 +22,7 @@
 
     server = {
       enable = true;
+      lanInterfaces = [ "enp6s0" ];
       immich.enable = true;
       navidrome.enable = true;
       jellyfin.enable = true;

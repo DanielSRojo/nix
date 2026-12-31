@@ -1,10 +1,18 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  options,
+  ...
+}:
 
 {
   options.local.guitar.enable = lib.mkEnableOption "the system side of the guitar setup, plus the user-side tools";
 
-  config = lib.mkIf config.local.guitar.enable {
-    home-manager.sharedModules = [ { local.guitar.enable = true; } ];
+  config = lib.mkIf config.local.guitar.enable (
+    lib.optionalAttrs (options ? home-manager) {
+      home-manager.sharedModules = [ { local.guitar.enable = true; } ];
+    }
+    // {
 
     services = {
       pipewire.jack.enable = true;
@@ -26,9 +34,10 @@
     # the per-user profile, so that is the path that matters; the other two are
     # for anything installed system-wide or dropped in by hand.
     environment.sessionVariables.LV2_PATH = [
-      "/home/dsrojo/.lv2"
-      "/etc/profiles/per-user/dsrojo/lib/lv2"
+      "$HOME/.lv2"
+      "/etc/profiles/per-user/$USER/lib/lv2"
       "/run/current-system/sw/lib/lv2"
     ];
-  };
+    }
+  );
 }

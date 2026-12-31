@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  options,
   pkgs,
   ...
 }:
@@ -8,8 +9,11 @@
 {
   options.local.gaming.enable = lib.mkEnableOption "Steam, Proton and the gaming tweaks, plus the user-side tools";
 
-  config = lib.mkIf config.local.gaming.enable {
-    home-manager.sharedModules = [ { local.gaming.enable = true; } ];
+  config = lib.mkIf config.local.gaming.enable (
+    lib.optionalAttrs (options ? home-manager) {
+      home-manager.sharedModules = [ { local.gaming.enable = true; } ];
+    }
+    // {
 
     # headsetcontrol talks to the Arctis 7+ over hidraw, which is root-only by
     # default -- without these rules it finds the headset and then fails with
@@ -46,5 +50,6 @@
       # nice -10, which also replaces what system76-scheduler used to give games.
       gamemode.settings.general.renice = 10;
     };
-  };
+    }
+  );
 }

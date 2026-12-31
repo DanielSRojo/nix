@@ -1,8 +1,8 @@
+{ brewSrc }:
 {
   config,
   lib,
   pkgs,
-  inputs,
   ...
 }:
 
@@ -12,7 +12,7 @@ let
   # upstream fixes it. --replace-fail so the build breaks loudly once
   # upstream lands a guard, instead of silently carrying a dead patch.
   patchedBrewSrc = pkgs.runCommand "brew-nil-fix" { } ''
-    cp -r ${inputs.nix-homebrew.inputs.brew-src} $out
+    cp -r ${brewSrc} $out
     chmod -R u+w $out/Library/Homebrew/api
     substituteInPlace $out/Library/Homebrew/api/cask/cask_struct_generator.rb \
       --replace-fail '.first[:type].to_sym ==' '.first[:type]&.to_sym =='
@@ -28,8 +28,8 @@ in
       enable = true;
       enableRosetta = true;
       inherit user;
-      autoMigrate = true;
-      mutableTaps = false;
+      autoMigrate = lib.mkDefault true;
+      mutableTaps = lib.mkDefault false;
       package = patchedBrewSrc;
     };
 
@@ -44,7 +44,6 @@ in
         # version, and `just brew-diff` (which only previews adds and zaps) would
         # not show it. Upgrade explicitly with `just brew-upgrade`.
         upgrade = false;
-        cleanup = "zap";
       };
     };
 

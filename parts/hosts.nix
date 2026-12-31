@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, self, ... }:
 
 let
   system = "x86_64-linux";
@@ -6,6 +6,7 @@ in
 {
   flake.nixosConfigurations.bluebox = inputs.nixpkgs.lib.nixosSystem {
     inherit system;
+    specialArgs = { inherit self; };
     modules = [
       ../hosts/bluebox
 
