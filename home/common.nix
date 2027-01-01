@@ -10,6 +10,7 @@
     self.homeModules.packages
     self.homeModules.starship
     ./dotfiles.nix
+    ./opencode.nix
     ./git.nix
     ./jujutsu.nix
   ];
