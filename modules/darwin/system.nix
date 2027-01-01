@@ -1,8 +1,6 @@
 { self, ... }:
 
 {
-  nixpkgs.config.allowUnfree = true;
-
   system.configurationRevision = self.rev or self.dirtyRev or null;
 
   # `just switch` runs darwin-rebuild under sudo; authenticate with Touch ID

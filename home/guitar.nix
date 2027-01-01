@@ -42,7 +42,7 @@ in
       alsa-scarlett-gui # 48V, Air and Inst switches on the 2i2, without amixer
 
       ardour # DAW; native JACK, so it lands on PipeWire's JACK layer directly
-      reaper # DAW; unfree, see the predicate in modules/nixos/nix.nix
+      reaper # DAW; unfree, see the predicate in modules/unfree.nix
 
       mpv
       klick # metronome

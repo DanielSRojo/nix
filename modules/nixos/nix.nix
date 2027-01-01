@@ -1,14 +1,5 @@
-{ lib, ... }:
-
 {
-  nixpkgs.config.allowUnfreePredicate =
-    pkg:
-    builtins.elem (lib.getName pkg) [
-      "steam"
-      "steam-unwrapped"
-      "obsidian"
-      "reaper"
-    ];
+  imports = [ ../unfree.nix ];
 
   # gtk2 is marked broken ahead of its removal before NixOS 27.05, but
   # onlyoffice-desktopeditors still bundles it in its FHS env. Drop this once
