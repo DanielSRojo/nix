@@ -22,29 +22,29 @@ tests on macOS.
 
 ## Layout
 
-| Path             | Owns                                                        |
-| ---------------- | ----------------------------------------------------------- |
-| `hosts/bluebox/` | The machine: disks, locale, users, generated hardware       |
-| `hosts/max/`     | The laptop: enabled features, packages, casks               |
-| `modules/nixos/` | System features: boot, desktop, audio, gaming, networking   |
-| `modules/darwin/` | macOS features: Homebrew, fish, system basics              |
-| `home/`          | The user, via home-manager: `linux.nix` and `darwin.nix`, sharing `common.nix` |
-| `pkgs/`           | Packages that are not in nixpkgs                            |
-| `tests/`          | NixOS VM tests, run by `nix flake check`                    |
-| `parts/`         | flake-parts modules: hosts, packages, formatting, devshell  |
+| Path              | Owns                                                                           |
+| ----------------- | ------------------------------------------------------------------------------ |
+| `hosts/bluebox/`  | The machine: disks, locale, users, generated hardware                          |
+| `hosts/max/`      | The laptop: enabled features, packages, casks                                  |
+| `modules/nixos/`  | System features: boot, desktop, audio, gaming, networking                      |
+| `modules/darwin/` | macOS features: Homebrew, fish, system basics                                  |
+| `home/`           | The user, via home-manager: `linux.nix` and `darwin.nix`, sharing `common.nix` |
+| `pkgs/`           | Packages that are not in nixpkgs                                               |
+| `tests/`          | NixOS VM tests, run by `nix flake check`                                       |
+| `parts/`          | flake-parts modules: hosts, packages, formatting, devshell                     |
 
 ## Using these modules
 
 The flake exports single features to import into your own configuration. It
 does not export the hosts, my git and jj identity, or my dotfiles.
 
-| Output          | Modules |
-| --------------- | ------- |
-| `nixosModules`  | `gaming`, `guitar`, `low-latency`, `server` |
-| `darwinModules` | `fish`, `homebrew` |
+| Output                         | Modules                                                                                                            |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| `nixosModules`                 | `gaming`, `guitar`, `low-latency`, `server`                                                                        |
+| `darwinModules`                | `fish`, `homebrew`                                                                                                 |
 | `homeModules`, Linux and macOS | `agents`, `bat`, `cloud`, `editor`, `fish`, `git-tools`, `kubernetes`, `packages`, `rex`, `starship`, `toolchains` |
-| `homeModules`, Linux only | `clipboard`, `desktop`, `gaming`, `guitar`, `shell` |
-| `homeModules`, macOS only | `containers` |
+| `homeModules`, Linux only      | `clipboard`, `desktop`, `gaming`, `guitar`, `shell`                                                                |
+| `homeModules`, macOS only      | `containers`                                                                                                       |
 
 ```nix
 inputs.dsrojo.url = "github:danielsrojo/nix";
@@ -139,8 +139,6 @@ there yet:
 sudo mv /etc/nix/nix.custom.conf /etc/nix/nix.custom.conf.before-nix-darwin
 sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake .#max
 ```
-
-[docs/ai-clis.md](docs/ai-clis.md) covers `claude-code` and `opencode`.
 
 ## Licence
 
